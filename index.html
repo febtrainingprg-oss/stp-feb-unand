@@ -519,6 +519,7 @@
         </div>
       </div>
       <div class="footer-links">
+        <a href="absen.html">Scanner Absensi Panitia</a>
         <a href="instruktur.html">Portal Instruktur</a>
         <a href="admin.html">Panel Admin</a>
       </div>
@@ -620,6 +621,7 @@
         <img src="assets/logo-unand.png" alt="Logo Unand" style="height:48px; margin-bottom:8px;" />
         <h2 class="serif" id="receiptHeadline" style="font-size:22px; color:var(--unand-dark);">Pendaftaran Berhasil</h2>
         <div class="ticket-code" id="receiptCode">-</div>
+        <img id="receiptQr" alt="QR Code Absensi" style="width:170px;height:170px;margin:0 auto 12px;display:block;border:1px solid var(--border);border-radius:10px;padding:6px;background:#fff;" />
         <div class="alert-ok" id="emailSentNote" style="text-align:left;"></div>
         <div class="summary-box" style="text-align:left;" id="receiptDetail"></div>
         <button class="btn btn-primary btn-full" onclick="closeConfirmModal(); switchView('passport');">Lihat di Competency Passport Saya</button>
@@ -642,6 +644,20 @@
           <button type="submit" class="btn btn-primary" id="cpBtn">Simpan Kata Sandi</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  
+  <!-- POP-UP MODAL: QR CODE ABSENSI MAHASISWA -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal" style="text-align:center; max-width:380px;">
+      <button class="modal-close" onclick="document.getElementById('qrModal').classList.remove('open')">&times;</button>
+      <img src="assets/logo-unand.png" alt="Logo Unand" style="height:42px; margin-bottom:6px;" />
+      <h2 class="serif" style="font-size:20px; color:var(--unand-dark);">QR Code Absensi Kelas</h2>
+      <p id="qrClassInfo" style="font-size:12.5px; color:var(--muted); margin:4px 0 12px;"></p>
+      <img id="qrModalImg" alt="QR Code" style="width:210px;height:210px;border:1px solid var(--border);border-radius:12px;padding:8px;background:#fff;margin-bottom:10px;" />
+      <div class="ticket-code" id="qrModalCode" style="font-size:20px; padding:8px;">-</div>
+      <p style="font-size:12px; color:var(--muted);">Tunjukkan QR Code ini kepada Panitia Ormawa saat masuk ruangan pelatihan.</p>
     </div>
   </div>
 
@@ -993,7 +1009,7 @@
               <div><div class="m-l">Predikat Capaian</div><div class="m-v">${esc(it.predikat)}</div></div>
             </div>
             ${it.catatanInstruktur ? `<div class="inst-note"><strong>Catatan Instruktur:</strong> ${esc(it.catatanInstruktur)}</div>` : ''}
-            ${it.linkSertifikat ? `<a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:10px;">Unduh Sertifikat</a>` : ''}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">${it.statusDaftar === 'TERDAFTAR' ? `<button class="btn btn-outline btn-sm" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} • ${esc(it.ruangan)}')">Tampilkan QR Absensi</button>` : ''}${it.linkSertifikat ? `<a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Unduh Sertifikat</a>` : ''}</div>
           </div>
         `;
       }).join('');
@@ -1050,6 +1066,7 @@
       document.getElementById('receiptBody').style.display = 'block';
       document.getElementById('receiptHeadline').textContent = t.statusDaftar === 'WAITLIST' ? 'Masuk Daftar Tunggu' : 'Pendaftaran Berhasil';
       document.getElementById('receiptCode').textContent = t.kodeTiket;
+      document.getElementById('receiptQr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=' + encodeURIComponent(t.kodeTiket);
       const en = document.getElementById('emailSentNote');
       if (t.emailSent) { en.innerHTML = 'Bukti tiket pendaftaran telah dikirim otomatis ke <strong>' + esc(t.email || CURRENT_USER.email) + '</strong>.'; en.style.display = 'block'; }
       else en.style.display = 'none';
@@ -1098,6 +1115,14 @@
       <script>window.onload=function(){setTimeout(function(){window.print();},300);};</scr` + `ipt></body></html>`;
       const win = window.open('', '_blank', 'width=920,height=720');
       if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+    }
+
+
+    function openQrModal(kode, namaKelas, jadwal) {
+      document.getElementById('qrModalCode').textContent = kode;
+      document.getElementById('qrClassInfo').innerHTML = '<strong>' + esc(namaKelas) + '</strong><br/>' + esc(jadwal);
+      document.getElementById('qrModalImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(kode);
+      document.getElementById('qrModal').classList.add('open');
     }
 
     function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }

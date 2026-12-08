@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanner Absensi QR Panitia — STP FEB Unand 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --unand: #0B462B; --unand-dark: #07301D; --unand-mid: #126640; --unand-soft: #ECF5F0;
+      --gold: #C5962C; --gold-soft: #FBF6E9; --bg: #F6F7F5; --surface: #FFFFFF;
+      --ink: #111827; --ink-2: #374151; --muted: #6B7280; --border: #E5E7EB;
+      --danger: #B91C1C; --danger-soft: #FEF2F2; --radius: 12px;
+      --shadow: 0 2px 10px rgba(7, 48, 29, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; }
+    .top-stripe { height: 3px; background: linear-gradient(90deg, var(--unand), var(--gold), var(--unand)); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand img { height: 38px; }
+    .brand .u { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: var(--unand); text-transform: uppercase; }
+    .brand .f { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    .btn { padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-primary { background: var(--unand); color: #fff; }
+    .btn-primary:hover { background: var(--unand-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink-2); border-color: #D1D5DB; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-full { width: 100%; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .login-card { max-width: 420px; margin: 40px auto; text-align: center; padding: 28px; }
+    .login-card img { height: 54px; margin-bottom: 10px; }
+    .login-card h2 { font-family: "Newsreader", Georgia, serif; font-size: 22px; margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .login-card form { text-align: left; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: #fff; }
+    .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+
+    /* Scanner Viewport */
+    #qrReader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px dashed #C6E2D4;
+      background: #0B1F16;
+      min-height: 220px;
+      margin: 12px 0;
+    }
+
+    /* Status Result Banner */
+    .result-banner {
+      display: none;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .res-ok { background: var(--unand-soft); border: 1px solid #99D5C4; border-left: 5px solid var(--unand); color: var(--unand-dark); }
+    .res-warn { background: var(--gold-soft); border: 1px solid #EBD7A7; border-left: 5px solid var(--gold); color: #7A5200; }
+    .res-err { background: var(--danger-soft); border: 1px solid #FECACA; border-left: 5px solid var(--danger); color: var(--danger); }
+
+    .err-box { display: none; background: var(--danger-soft); color: var(--danger); padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+
+    /* Manual Fallback */
+    .manual-row { display: flex; gap: 8px; margin-top: 8px; }
+    .manual-row input { flex: 1; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 14px; text-transform: uppercase; }
+
+    /* Scan Log */
+    .log-list { display: grid; gap: 8px; margin-top: 10px; }
+    .log-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; font-size: 13px;
+    }
+    .tag-ok { background: var(--unand-soft); color: var(--unand-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <div><div class="u">Scanner Absensi QR • Panitia Ormawa</div><div class="f">Student Training Program FEB Unand 2027</div></div>
+    </a>
+    <div style="display:flex; gap:8px;">
+      <a href="admin.html" class="btn btn-outline btn-sm">Panel Admin</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="logoutScanner()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN PANITIA -->
+    <section id="loginGate" class="card login-card">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <h2>Login Panitia Absensi</h2>
+      <p>Masukkan Password Admin / Panitia untuk mengaktifkan kamera pemindai QR Code kehadiran peserta.</p>
+      <div id="loginErr" class="err-box"></div>
+      <form onsubmit="handleScannerLogin(event)">
+        <div class="form-group">
+          <label for="scanPass">Password Admin / Panitia</label>
+          <input type="password" id="scanPass" required placeholder="Masukkan password panitia" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Aktifkan Scanner Absensi</button>
+      </form>
+    </section>
+
+    <!-- SCANNER APP -->
+    <section id="scannerApp" style="display:none;">
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sKelas">Filter Kelas Pelatihan Hari Ini</label>
+            <select id="sKelas"><option value="ALL">Semua Kelas (Verifikasi Otomatis)</option></select>
+          </div>
+          <div class="form-group">
+            <label for="sHari">Sesi Absensi</label>
+            <select id="sHari">
+              <option value="1">Hari 1 (50% / 100%)</option>
+              <option value="2">Hari 2 (Melengkapi 100%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" id="startCamBtn" onclick="startCamera()">Mulai Scan Kamera HP</button>
+          <button class="btn btn-danger" style="display:none; flex:1;" id="stopCamBtn" onclick="stopCamera()">Hentikan Kamera</button>
+        </div>
+
+        <div id="qrReader"></div>
+        <div id="resultBanner" class="result-banner"></div>
+      </div>
+
+      <div class="card">
+        <label style="font-size:13px; font-weight:700; color:var(--ink-2);">Input Manual Kode Tiket (Jika Layar HP Peserta Sulit Dipindai)</label>
+        <div class="manual-row">
+          <input type="text" id="manualCode" placeholder="Contoh: STP-08-7K2M" onkeydown="if(event.key==='Enter') submitManualCode()" />
+          <button class="btn btn-gold" onclick="submitManualCode()">Catat Hadir</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:15px; color:var(--unand-dark);">Riwayat Scan Sesi Ini (<span id="scanCount">0</span>)</h3>
+        </div>
+        <div id="scanLog" class="log-list">
+          <div style="font-size:13px; color:var(--muted); padding:8px 0;">Belum ada peserta yang dipindai pada sesi ini.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    let ADMIN_KEY = '';
+    let qrScanner = null;
+    let isProcessing = false;
+    let lastScannedCode = '';
+    let lastScannedAt = 0;
+    let SCAN_LOGS = [];
+
+    async function handleScannerLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('scanPass').value.trim();
+      const err = document.getElementById('loginErr'), btn = document.getElementById('loginBtn');
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memverifikasi...';
+      try {
+        const res = await window.callStpApi('adminLogin', { password: pass });
+        if (!res.ok) { err.textContent = res.message; err.style.display = 'block'; return; }
+        ADMIN_KEY = pass;
+        const sel = document.getElementById('sKelas');
+        sel.innerHTML = '<option value="ALL">Semua Kelas (Verifikasi Otomatis)</option>' +
+          res.data.classes.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) — ${esc(c.nama)}</option>`).join('');
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('scannerApp').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-flex';
+      } catch (e2) {
+        err.textContent = e2.message; err.style.display = 'block';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Aktifkan Scanner Absensi';
+      }
+    }
+
+    async function startCamera() {
+      const startBtn = document.getElementById('startCamBtn'), stopBtn = document.getElementById('stopCamBtn');
+      if (!qrScanner) qrScanner = new Html5Qrcode('qrReader');
+      try {
+        startBtn.disabled = true; startBtn.textContent = 'Membuka kamera...';
+        await qrScanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 240, height: 240 } },
+          onQrDetected
+        );
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'inline-flex';
+      } catch (err) {
+        showBanner('err', 'Tidak dapat membuka kamera: ' + err + '. Pastikan izin kamera di browser sudah disetujui.');
+      } finally {
+        startBtn.disabled = false; startBtn.textContent = 'Mulai Scan Kamera HP';
+      }
+    }
+
+    async function stopCamera() {
+      if (qrScanner) {
+        try { await qrScanner.stop(); } catch (e) {}
+      }
+      document.getElementById('startCamBtn').style.display = 'inline-flex';
+      document.getElementById('stopCamBtn').style.display = 'none';
+    }
+
+    function onQrDetected(decodedText) {
+      const code = String(decodedText || '').trim().toUpperCase();
+      const now = Date.now();
+      if (!code || isProcessing) return;
+      if (code === lastScannedCode && (now - lastScannedAt) < 3500) return;
+      lastScannedCode = code; lastScannedAt = now;
+      processAttendance(code);
+    }
+
+    function submitManualCode() {
+      const inp = document.getElementById('manualCode');
+      const code = inp.value.trim().toUpperCase();
+      if (!code) return;
+      processAttendance(code);
+      inp.value = '';
+    }
+
+    async function processAttendance(kodeTiket) {
+      isProcessing = true;
+      showBanner('warn', 'Memverifikasi tiket <strong>' + esc(kodeTiket) + '</strong> ke database...');
+      try {
+        const res = await window.callStpApi('recordAttendanceScan', {
+          adminKey: ADMIN_KEY,
+          kodeTiket: kodeTiket,
+          expectedKelasId: document.getElementById('sKelas').value,
+          hari: document.getElementById('sHari').value
+        });
+        if (res.ok) {
+          playBeep(true);
+          const s = res.student;
+          showBanner('ok', `<strong>ABSENSI BERHASIL (Hari ${s.hari})</strong><br/>${esc(s.nama)} (${esc(s.nim)}) — ${esc(s.prodi)}<br/>Kelas: <strong>${esc(s.kelas)}</strong> • Kehadiran tercatat: <strong>${esc(s.kehadiran)}</strong>`);
+          SCAN_LOGS.unshift(s);
+          renderScanLogs();
+        } else if (res.duplicate) {
+          playBeep(false);
+          showBanner('warn', '<strong>SUDAH ABSEN SEBELUMNYA:</strong> ' + esc(res.message));
+        } else {
+          playBeep(false);
+          showBanner('err', '<strong>DITOLAK:</strong> ' + esc(res.message));
+        }
+      } catch (err) {
+        playBeep(false);
+        showBanner('err', 'Gagal menghubungi server: ' + esc(err.message));
+      } finally {
+        setTimeout(() => { isProcessing = false; }, 1200);
+      }
+    }
+
+    function renderScanLogs() {
+      document.getElementById('scanCount').textContent = SCAN_LOGS.length;
+      document.getElementById('scanLog').innerHTML = SCAN_LOGS.map(s => `
+        <div class="log-item">
+          <div><strong>${esc(s.nama)}</strong> (${esc(s.nim)})<br/><span style="font-size:12px;color:var(--muted);">${esc(s.kodeTiket)} • Hari ${s.hari} • ${esc(s.timestamp)}</span></div>
+          <span class="tag-ok">Hadir ${esc(s.kehadiran)}</span>
+        </div>
+      `).join('');
+    }
+
+    function showBanner(type, html) {
+      const b = document.getElementById('resultBanner');
+      b.className = 'result-banner ' + (type === 'ok' ? 'res-ok' : (type === 'warn' ? 'res-warn' : 'res-err'));
+      b.innerHTML = html;
+      b.style.display = 'block';
+    }
+
+    function playBeep(success) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = success ? 880 : 300;
+        gain.gain.value = 0.12;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, success ? 140 : 260);
+      } catch (e) {}
+    }
+
+    async function logoutScanner() {
+      await stopCamera();
+      ADMIN_KEY = '';
+      document.getElementById('loginGate').style.display = 'block';
+      document.getElementById('scannerApp').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+    }
+
+    function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  </script>
+</body>
+</html>
