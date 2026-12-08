@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Penilaian Instruktur — STP FEB Unand 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --unand: #0B462B; --unand-dark: #07301D; --unand-mid: #126640; --unand-soft: #ECF5F0;
+      --gold: #C5962C; --gold-soft: #FBF6E9; --bg: #F6F7F5; --surface: #FFFFFF;
+      --ink: #111827; --ink-2: #374151; --muted: #6B7280; --border: #E5E7EB;
+      --danger: #B91C1C; --danger-soft: #FEF2F2; --radius: 10px;
+      --shadow: 0 2px 10px rgba(7, 48, 29, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; }
+    .top-stripe { height: 3px; background: linear-gradient(90deg, var(--unand), var(--gold), var(--unand)); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { height: 40px; }
+    .brand .u { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--unand); text-transform: uppercase; }
+    .brand .f { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px; }
+
+    .btn { padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--unand); color: #fff; }
+    .btn-primary:hover { background: var(--unand-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink-2); border-color: #D1D5DB; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+    .login-card { max-width: 430px; margin: 48px auto; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: var(--shadow); text-align: center; }
+    .login-card img { height: 56px; margin-bottom: 10px; }
+    .login-card h2 { font-family: "Newsreader", Georgia, serif; font-size: 23px; margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .login-card form { text-align: left; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink-2); }
+    .form-group input { width: 100%; padding: 9px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13.5px; }
+    .err-box { display: none; background: var(--danger-soft); color: var(--danger); padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+
+    .toolbar { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+    .class-select-wrap { flex: 1; min-width: 280px; }
+    .class-select-wrap label { display: block; font-size: 11.5px; font-weight: 700; color: var(--unand); text-transform: uppercase; margin-bottom: 5px; }
+    .class-select-wrap select { width: 100%; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13.5px; font-weight: 600; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi .val { font-size: 22px; font-weight: 800; color: var(--unand-dark); margin-top: 2px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .rule-note { font-size: 12.5px; color: var(--unand-dark); background: var(--unand-soft); border: 1px solid #B7D8C7; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--bg); color: var(--unand-dark); font-weight: 700; white-space: nowrap; }
+    td input, td select { padding: 6px 8px; border: 1px solid #D1D5DB; border-radius: 6px; font-family: inherit; font-size: 13px; }
+    .num-in { width: 76px; text-align: center; font-weight: 600; }
+    .note-in { width: 210px; }
+    .status-lulus { color: var(--unand-dark); background: var(--unand-soft); border-color: #99D5C4; font-weight: 700; }
+    .status-tidak { color: var(--danger); background: var(--danger-soft); border-color: #FECACA; font-weight: 700; }
+    .toast { display: none; position: fixed; bottom: 20px; right: 20px; background: var(--unand-dark); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <div><div class="u">Portal Penilaian Instruktur • FEB Unand</div><div class="f">Student Training Program 2027</div></div>
+    </a>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a href="index.html" class="btn btn-outline btn-sm">Portal Mahasiswa</a>
+      <div id="topActions" style="display:none; align-items:center; gap:8px;">
+        <span id="instBadge" style="font-size:12.5px; font-weight:700; color:var(--unand-dark);"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginGate" class="login-card">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <h2>Login Akun Instruktur</h2>
+      <p>Masuk menggunakan akun dari panitia FEB Unand. Hanya kelas yang ditugaskan kepada Anda yang akan ditampilkan.</p>
+      <div id="loginErr" class="err-box"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group"><label for="instUser">Username / Email</label><input type="text" id="instUser" required placeholder="Contoh: instruktur.demo" /></div>
+        <div class="form-group"><label for="instPass">Password</label><input type="password" id="instPass" required placeholder="Masukkan password dari panitia" /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" id="loginBtn">Masuk ke Kelas Saya</button>
+      </form>
+    </section>
+
+    <section id="appSection" style="display:none;">
+      <div class="toolbar">
+        <div class="class-select-wrap">
+          <label for="classSelect">Kelas yang Ditugaskan kepada Anda</label>
+          <select id="classSelect" onchange="renderStudentRows()"></select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="printAttendancePdf()">PDF Daftar Hadir</button>
+          <button class="btn btn-outline" onclick="printGradesPdf()">PDF Rekap Nilai</button>
+          <button class="btn btn-gold" onclick="exportClassGradesCsv()">Export Excel</button>
+          <button class="btn btn-primary" id="saveAllBtn" onclick="saveAllGrades()">Simpan Semua Nilai</button>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Peserta Aktif</div><div class="val" id="kTotal">0</div></div>
+        <div class="kpi"><div class="lbl">Sudah Dinilai</div><div class="val" id="kDinilai">0</div></div>
+        <div class="kpi"><div class="lbl">Lulus Pelatihan</div><div class="val" id="kLulus" style="color:var(--unand-mid);">0</div></div>
+        <div class="kpi"><div class="lbl">Rata-Rata Nilai</div><div class="val" id="kAvg">-</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 id="classHeading" style="font-size:16px;">Daftar Peserta Kelas</h3>
+          <input type="text" id="qSearch" placeholder="Cari NIM atau nama..." style="padding:7px 11px; border:1px solid #D1D5DB; border-radius:8px; font-size:13px;" oninput="renderStudentRows()" />
+        </div>
+        <div class="rule-note"><strong>Aturan Otomatis Proposal (Bab VI):</strong> Status kelulusan otomatis terisi <strong>LULUS</strong> jika Kehadiran ≥ 80% dan Nilai ≥ 65 (tetap dapat diubah manual). Klik <strong>Simpan Semua Nilai</strong> setelah selesai.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No</th><th>NIM &amp; Nama</th><th>Prodi</th><th>Hadir (%)</th><th>Nilai (0–100)</th><th>Predikat</th><th>Kelulusan</th><th>Catatan Instruktur</th></tr></thead>
+            <tbody id="studentTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script>
+  <script>
+    let CRED = { username: '', password: '' }, INSTRUCTOR = null, DATA = null;
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('instUser').value.trim().toLowerCase(), password = document.getElementById('instPass').value.trim();
+      const err = document.getElementById('loginErr'), btn = document.getElementById('loginBtn');
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memverifikasi...';
+      try {
+        const res = await window.callStpApi('instrukturLogin', { username, password });
+        if (!res.ok) { err.textContent = res.message; err.style.display = 'block'; return; }
+        CRED = { username, password }; INSTRUCTOR = res.instructor; DATA = res.data;
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('appSection').style.display = 'block';
+        document.getElementById('topActions').style.display = 'flex';
+        document.getElementById('instBadge').textContent = INSTRUCTOR.nama;
+        document.getElementById('classSelect').innerHTML = DATA.classes.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) — ${esc(c.nama)} • ${esc(c.tanggal)}</option>`).join('');
+        renderStudentRows();
+      } catch (e2) { err.textContent = e2.message; err.style.display = 'block'; }
+      finally { btn.disabled = false; btn.textContent = 'Masuk ke Kelas Saya'; }
+    }
+
+    function logout() { CRED = { username:'', password:'' }; INSTRUCTOR = null; DATA = null; document.getElementById('loginGate').style.display = 'block'; document.getElementById('appSection').style.display = 'none'; document.getElementById('topActions').style.display = 'none'; }
+    function getCurrentClass() { const id = document.getElementById('classSelect').value; return DATA.classes.find(c => c.id === id) || null; }
+    function getCurrentClassStudents() { const id = document.getElementById('classSelect').value; return DATA.students.filter(s => s.idKelas === id); }
+
+    function renderStudentRows() {
+      const cls = getCurrentClass(), q = document.getElementById('qSearch').value.trim().toLowerCase(), all = getCurrentClassStudents();
+      document.getElementById('classHeading').textContent = cls ? `${cls.id} (${cls.kampus}) — ${cls.nama}` : 'Daftar Peserta';
+      const dinilai = all.filter(s => s.nilaiProyek !== '' && s.nilaiProyek !== null).length;
+      const lulus = all.filter(s => s.statusLulus === 'LULUS').length;
+      const sc = all.map(s => Number(s.nilaiProyek)).filter((v, i) => all[i].nilaiProyek !== '' && !isNaN(v));
+      document.getElementById('kTotal').textContent = all.length; document.getElementById('kDinilai').textContent = dinilai;
+      document.getElementById('kLulus').textContent = lulus; document.getElementById('kAvg').textContent = sc.length ? (sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1) : '-';
+
+      const vis = all.filter(s => !q || (s.nim+' '+s.nama+' '+s.prodi).toLowerCase().includes(q));
+      document.getElementById('studentTbody').innerHTML = vis.length ? vis.map((s, i) => `
+        <tr data-tiket="${esc(s.kodeTiket)}">
+          <td>${i+1}</td>
+          <td><strong>${esc(s.nama)}</strong><br/><span style="color:var(--muted);font-size:12px;">${esc(s.nim)} • ${esc(s.kodeTiket)}</span></td>
+          <td>${esc(s.prodi)}</td>
+          <td><input type="number" class="num-in in-hadir" min="0" max="100" value="${esc(s.kehadiran)}" oninput="autoEval(this)" /></td>
+          <td><input type="number" class="num-in in-nilai" min="0" max="100" value="${esc(s.nilaiProyek)}" oninput="autoEval(this)" /></td>
+          <td><select class="in-predikat"><option value="-" ${s.predikat==='-'?'selected':''}>-</option><option value="Sangat Baik" ${s.predikat==='Sangat Baik'?'selected':''}>Sangat Baik</option><option value="Baik" ${s.predikat==='Baik'?'selected':''}>Baik</option><option value="Cukup" ${s.predikat==='Cukup'?'selected':''}>Cukup</option><option value="Kurang" ${s.predikat==='Kurang'?'selected':''}>Kurang</option></select></td>
+          <td><select class="in-lulus ${s.statusLulus==='LULUS'?'status-lulus':(s.statusLulus==='TIDAK LULUS'?'status-tidak':'')}" onchange="styleSt(this)"><option value="PROSES" ${s.statusLulus==='PROSES'?'selected':''}>PROSES</option><option value="LULUS" ${s.statusLulus==='LULUS'?'selected':''}>LULUS</option><option value="TIDAK LULUS" ${s.statusLulus==='TIDAK LULUS'?'selected':''}>TIDAK LULUS</option></select></td>
+          <td><input type="text" class="note-in in-catatan" value="${esc(s.catatanInstruktur)}" placeholder="Catatan evaluasi..." /></td>
+        </tr>
+      `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Belum ada peserta terdaftar di kelas ini.</td></tr>';
+    }
+
+    function autoEval(el) {
+      const tr = el.closest('tr'), h = tr.querySelector('.in-hadir').value, n = tr.querySelector('.in-nilai').value;
+      const p = tr.querySelector('.in-predikat'), l = tr.querySelector('.in-lulus');
+      if (n !== '') { const nv = Number(n); p.value = nv>=85?'Sangat Baik':(nv>=75?'Baik':(nv>=65?'Cukup':'Kurang')); }
+      if (h !== '' && n !== '') { l.value = (Number(h)>=80 && Number(n)>=65) ? 'LULUS' : 'TIDAK LULUS'; styleSt(l); }
+    }
+    function styleSt(sel) { sel.classList.remove('status-lulus','status-tidak'); if(sel.value==='LULUS') sel.classList.add('status-lulus'); if(sel.value==='TIDAK LULUS') sel.classList.add('status-tidak'); }
+
+    async function saveAllGrades() {
+      const rows = document.querySelectorAll('#studentTbody tr[data-tiket]'); if (!rows.length) return;
+      const grades = Array.from(rows).map(tr => ({
+        kodeTiket: tr.getAttribute('data-tiket'), kehadiran: tr.querySelector('.in-hadir').value,
+        nilaiProyek: tr.querySelector('.in-nilai').value, predikat: tr.querySelector('.in-predikat').value,
+        statusLulus: tr.querySelector('.in-lulus').value, catatanInstruktur: tr.querySelector('.in-catatan').value
+      }));
+      const btn = document.getElementById('saveAllBtn'); btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await window.callStpApi('instrukturSaveGrades', { username: CRED.username, password: CRED.password, grades });
+        if (res.ok) { DATA = res.data; renderStudentRows(); } showToast(res.message);
+      } catch (e) { showToast(e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Simpan Semua Nilai'; }
+    }
+
+    function printAttendancePdf() {
+      const cls = getCurrentClass(), list = getCurrentClassStudents(); if (!cls) return;
+      const today = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+      const rows = list.length ? list.map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${esc(s.nim)}</td><td><strong>${esc(s.nama)}</strong></td><td>${esc(s.prodi)}</td><td style="height:26px;"></td><td style="height:26px;"></td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;padding:18px;">Belum ada peserta.</td></tr>';
+      openPrint(`Daftar Hadir — ${cls.id}`, `
+        <h3 style="text-align:center;color:#0B462B;margin:10px 0 14px;">DAFTAR HADIR PESERTA STUDENT TRAINING PROGRAM 2027</h3>
+        <table class="meta"><tr><td><strong>Pelatihan</strong></td><td>: ${esc(cls.id)} — ${esc(cls.nama)}</td><td><strong>Kampus / Ruang</strong></td><td>: ${esc(cls.kampus)} • ${esc(cls.ruangan)}</td></tr><tr><td><strong>Instruktur</strong></td><td>: ${esc(INSTRUCTOR.nama)}</td><td><strong>Tanggal</strong></td><td>: ${esc(cls.tanggal)}</td></tr></table>
+        <table class="data"><thead><tr><th>No</th><th>NIM</th><th>Nama Mahasiswa</th><th>Prodi</th><th>Paraf Hari 1</th><th>Paraf Hari 2</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="signs"><div><div>Mengetahui,</div><div><strong>Panitia Pelaksana (Ormawa FEB)</strong></div><div class="sp"></div><div>(...........................................)</div></div><div><div>Padang, ${today}</div><div><strong>Instruktur Pelatihan</strong></div><div class="sp"></div><div><strong>${esc(INSTRUCTOR.nama)}</strong></div></div></div>
+      `);
+    }
+
+    function printGradesPdf() {
+      const cls = getCurrentClass(), list = getCurrentClassStudents(); if (!cls) return;
+      const today = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+      const rows = list.length ? list.map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${esc(s.nim)}</td><td><strong>${esc(s.nama)}</strong></td><td>${esc(s.prodi)}</td><td style="text-align:center;">${s.kehadiran?esc(s.kehadiran)+'%':'-'}</td><td style="text-align:center;font-weight:bold;">${s.nilaiProyek!==''?esc(s.nilaiProyek):'-'}</td><td style="text-align:center;">${esc(s.predikat)}</td><td style="text-align:center;font-weight:bold;">${esc(s.statusLulus)}</td></tr>`).join('') : '<tr><td colspan="8" style="text-align:center;padding:18px;">Belum ada peserta.</td></tr>';
+      openPrint(`Rekap Nilai — ${cls.id}`, `
+        <h3 style="text-align:center;color:#0B462B;margin:10px 0 14px;">BERITA ACARA &amp; REKAP PENILAIAN STUDENT TRAINING PROGRAM 2027</h3>
+        <table class="meta"><tr><td><strong>Pelatihan</strong></td><td>: ${esc(cls.id)} — ${esc(cls.nama)}</td><td><strong>Kampus / Ruang</strong></td><td>: ${esc(cls.kampus)} • ${esc(cls.ruangan)}</td></tr><tr><td><strong>Instruktur</strong></td><td>: ${esc(INSTRUCTOR.nama)}</td><td><strong>Tanggal</strong></td><td>: ${esc(cls.tanggal)}</td></tr></table>
+        <table class="data"><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Hadir</th><th>Nilai</th><th>Predikat</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="signs"><div><div>Mengetahui,</div><div><strong>Manajer Pendidikan, Kemahasiswaan &amp; Alumni</strong></div><div class="sp"></div><div>(...........................................)</div></div><div><div>Padang, ${today}</div><div><strong>Instruktur Pelatihan</strong></div><div class="sp"></div><div><strong>${esc(INSTRUCTOR.nama)}</strong></div></div></div>
+      `);
+    }
+
+    function openPrint(title, bodyHtml) {
+      const logoAbs = new URL('assets/logo-unand.png', window.location.href).href;
+      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+      <style>@page{size:A4;margin:15mm;}body{font-family:Arial,sans-serif;color:#111;line-height:1.4;margin:0;}.kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #0B462B;padding-bottom:8px;margin-bottom:12px;}.kop img{height:58px;}.kop .u{font-size:11.5px;font-weight:bold;color:#0B462B;}.kop .f{font-size:15px;font-weight:800;}table.meta{width:100%;font-size:12px;margin-bottom:12px;border-collapse:collapse;}table.meta td{padding:3px 4px;}table.data{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px;}table.data th,table.data td{border:1px solid #374151;padding:6px 5px;}table.data th{background:#0B462B;color:#fff;}.signs{display:flex;justify-content:space-between;margin-top:22px;font-size:12px;}.sp{height:56px;}.no-print{text-align:right;margin-bottom:10px;}@media print{.no-print{display:none;}}</style></head><body>
+      <div class="no-print"><button onclick="window.print()" style="padding:7px 14px;background:#0B462B;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Cetak / Simpan PDF</button></div>
+      <div class="kop"><img src="${logoAbs}" alt="Unand"/><div><div class="u">UNIVERSITAS ANDALAS • FAKULTAS EKONOMI DAN BISNIS</div><div class="f">STUDENT TRAINING PROGRAM 2027</div></div></div>
+      ${bodyHtml}
+      <script>window.onload=function(){setTimeout(function(){window.print();},300);};</scr` + `ipt></body></html>`;
+      const w = window.open('', '_blank', 'width=920,height=720');
+      if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+    }
+
+    function exportClassGradesCsv() {
+      const clsId = document.getElementById('classSelect').value, list = getCurrentClassStudents(); if (!list.length) return;
+      const lines = [['Kode_Tiket','NIM','Nama','Prodi','Kehadiran','Nilai','Predikat','Status_Lulus','Catatan'].join(',')];
+      list.forEach(s => lines.push([s.kodeTiket,s.nim,s.nama,s.prodi,s.kehadiran?s.kehadiran+'%':'',s.nilaiProyek,s.predikat,s.statusLulus,s.catatanInstruktur].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `Nilai_${clsId}_FEB_Unand.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); }
+    function esc(s) { return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  </script>
+</body>
+</html>

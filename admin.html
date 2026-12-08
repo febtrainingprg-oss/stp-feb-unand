@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Student Training Program FEB Unand 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --unand: #0B462B; --unand-dark: #07301D; --unand-mid: #126640; --unand-soft: #ECF5F0;
+      --gold: #C5962C; --gold-soft: #FBF6E9; --bg: #F6F7F5; --surface: #FFFFFF;
+      --ink: #111827; --ink-2: #374151; --muted: #6B7280; --border: #E5E7EB;
+      --danger: #B91C1C; --danger-soft: #FEF2F2; --radius: 10px;
+      --shadow: 0 2px 10px rgba(7, 48, 29, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; }
+    .top-stripe { height: 3px; background: linear-gradient(90deg, var(--unand), var(--gold), var(--unand)); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { height: 40px; }
+    .brand .u { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--unand); text-transform: uppercase; }
+    .brand .f { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px; }
+
+    .btn { padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--unand); color: #fff; }
+    .btn-primary:hover { background: var(--unand-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink-2); border-color: #D1D5DB; }
+    .btn-outline:hover { border-color: var(--unand); color: var(--unand); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .login-card { max-width: 420px; margin: 48px auto; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: var(--shadow); text-align: center; }
+    .login-card img { height: 56px; margin-bottom: 10px; }
+    .login-card h2 { font-family: "Newsreader", Georgia, serif; font-size: 23px; margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .login-card form { text-align: left; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); }
+    .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi .val { font-size: 24px; font-weight: 800; color: var(--unand-dark); margin-top: 2px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab { background: transparent; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .tab.active { background: var(--unand); color: #fff; }
+
+    .panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .panel.active { display: block; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter-input { padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13px; min-width: 210px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--bg); color: var(--unand-dark); font-weight: 700; white-space: nowrap; }
+    tr:hover td { background: #FAFAFA; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; }
+    .b-open { background: var(--unand-soft); color: var(--unand-dark); }
+    .b-closed { background: var(--danger-soft); color: var(--danger); }
+    .b-warn { background: var(--gold-soft); color: #8A6211; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink-2); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13.5px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 10px; background: var(--bg); }
+    .err-box { display: none; background: var(--danger-soft); color: var(--danger); padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7,28,18,0.6); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.22); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+    .toast { display: none; position: fixed; bottom: 20px; right: 20px; background: var(--unand-dark); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; }
+    .toast.show { display: block; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <div><div class="u">Panel Admin • FEB Unand</div><div class="f">Student Training Program 2027</div></div>
+    </a>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a href="index.html" class="btn btn-outline btn-sm">Portal Mahasiswa</a>
+      <div id="topActions" style="display:none; gap:8px;">
+        <button class="btn btn-gold btn-sm" onclick="refreshAll()">Segarkan Data</button>
+        <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginGate" class="login-card">
+      <img src="assets/logo-unand.png" alt="Logo Unand" />
+      <h2>Login Admin / Panitia</h2>
+      <p>Masukkan Password Admin yang diatur pada sheet <strong>Pengaturan</strong> (default: <code>adminfeb2027</code>).</p>
+      <div id="loginErr" class="err-box"></div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group"><label for="adminPass">Password Admin</label><input type="password" id="adminPass" required placeholder="Masukkan password admin" /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" id="loginBtn">Masuk ke Panel Admin</button>
+      </form>
+    </section>
+
+    <section id="adminApp" style="display:none;">
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Akun Mahasiswa</div><div class="val" id="kAkun">0</div></div>
+        <div class="kpi"><div class="lbl">Total Kursi 2027</div><div class="val" id="kKuota">0</div></div>
+        <div class="kpi"><div class="lbl">Peserta Terdaftar</div><div class="val" id="kDaftar" style="color:var(--unand-mid);">0</div></div>
+        <div class="kpi"><div class="lbl">Waitlist</div><div class="val" id="kWait" style="color:var(--gold);">0</div></div>
+        <div class="kpi"><div class="lbl">Keterisian (Target ≥90%)</div><div class="val" id="kPersen">0%</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tKelas" onclick="switchTab('kelas')">Kelola Kelas &amp; Ruangan</button>
+        <button class="tab" id="tPeserta" onclick="switchTab('peserta')">Peserta &amp; Nilai</button>
+        <button class="tab" id="tInstruktur" onclick="switchTab('instruktur')">Kelola Instruktur</button>
+        <button class="tab" id="tSetting" onclick="switchTab('setting')">Pengaturan Sistem</button>
+      </div>
+
+      <!-- TAB 1: KELAS -->
+      <div id="panelKelas" class="panel active">
+        <div class="panel-head">
+          <input type="text" id="qKelas" class="filter-input" placeholder="Cari kelas, kampus, ruangan..." oninput="renderClassTable()" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="exportClassesCsv()">Export Rekap Kelas (Excel)</button>
+            <button class="btn btn-primary" onclick="openAddClassModal()">+ Tambah Kelas Baru</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Kampus &amp; Tahap</th><th>Nama Pelatihan</th><th>Tanggal</th><th>Ruangan</th><th>Kuota</th><th>Terisi</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="classTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PESERTA -->
+      <div id="panelPeserta" class="panel">
+        <div class="panel-head">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="qPeserta" class="filter-input" placeholder="Cari NIM, nama, tiket..." oninput="renderRegTable()" />
+            <select id="fKelasPeserta" class="filter-input" onchange="renderRegTable()"><option value="ALL">Semua Kelas</option></select>
+          </div>
+          <button class="btn btn-gold" onclick="exportRegsCsv()">Export Peserta (Excel)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tiket</th><th>NIM &amp; Nama</th><th>Kelas &amp; Ruangan</th><th>Status</th><th>Hadir</th><th>Nilai</th><th>Lulus</th><th>Aksi</th></tr></thead>
+            <tbody id="regTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: INSTRUKTUR -->
+      <div id="panelInstruktur" class="panel">
+        <div class="panel-head">
+          <div><h3 style="font-size:16px;">Akun Instruktur (Terkunci per Kelas)</h3><p style="font-size:12.5px; color:var(--muted);">Instruktur hanya dapat melihat dan menilai kelas yang dicentang untuk akunnya.</p></div>
+          <button class="btn btn-primary" onclick="openInstModal(null)">+ Tambah Instruktur Baru</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Nama Instruktur</th><th>Username</th><th>Kelas Diampu</th><th>Aksi</th></tr></thead>
+            <tbody id="instTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: PENGATURAN -->
+      <div id="panelSetting" class="panel">
+        <div style="max-width:660px;">
+          <div class="form-group">
+            <label for="sTahunDasar">Tahun Akademik Dasar (Acuan Hitung Tahun Studi dari NIM)</label>
+            <input type="number" id="sTahunDasar" value="2026" min="2024" max="2030" />
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">2026 = TA 2026/2027 (Angkatan 2026=Th1, 2025=Th2, 2024=Th3). Ubah ke 2027 saat Maba 2027 masuk.</div>
+          </div>
+          <div class="switch-row"><div><strong>Mode Prioritas (Maks. 1 Pelatihan Aktif 2027)</strong><div style="font-size:12px;color:var(--muted);">Matikan saat fase umum dibuka.</div></div><input type="checkbox" id="sPrioritas" style="width:20px;height:20px;" /></div>
+          <div class="switch-row"><div><strong>Wajib Email Kampus (@student.unand.ac.id)</strong><div style="font-size:12px;color:var(--muted);">Matikan sementara untuk uji coba Gmail.</div></div><input type="checkbox" id="sEmailUnand" style="width:20px;height:20px;" /></div>
+          <div class="switch-row"><div><strong>Kirim Email Konfirmasi Otomatis</strong><div style="font-size:12px;color:var(--muted);">Kirim bukti tiket HTML ke email pendaftar.</div></div><input type="checkbox" id="sEmailAuto" style="width:20px;height:20px;" /></div>
+          <div class="form-group"><label for="sPengumuman">Banner Pengumuman Portal Mahasiswa</label><textarea id="sPengumuman" rows="3"></textarea></div>
+          <div class="form-group"><label for="sKontak">Kontak Panitia (Footer &amp; Email)</label><input type="text" id="sKontak" /></div>
+          <button class="btn btn-primary" id="saveSetBtn" onclick="saveSettings()">Simpan Pengaturan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="editClassModal"><div class="modal">
+    <div class="modal-head"><h3 id="ecTitle">Edit Kelas</h3><button class="close-btn" onclick="closeModal('editClassModal')">&times;</button></div>
+    <form onsubmit="saveClassEdit(event)">
+      <input type="hidden" id="ecId" />
+      <div class="form-row">
+        <div class="form-group"><label for="ecRuangan">Ruangan</label><select id="ecRuangan"><option value="R2.5">R2.5 (60)</option><option value="Ruang Komputer">Ruang Komputer (80)</option><option value="Ruang Seminar FEB">Ruang Seminar FEB (80)</option><option value="Lab Komputer Payakumbuh">Lab Komputer Payakumbuh (50)</option><option value="Ruang Seminar Payakumbuh">Ruang Seminar Payakumbuh (50)</option></select></div>
+        <div class="form-group"><label for="ecKuota">Kuota</label><input type="number" id="ecKuota" min="1" required /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="ecTanggal">Tanggal</label><input type="text" id="ecTanggal" required /></div>
+        <div class="form-group"><label for="ecDurasi">Durasi</label><input type="text" id="ecDurasi" required /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="ecStatus">Status</label><select id="ecStatus"><option value="BUKA">BUKA</option><option value="TUTUP">TUTUP</option></select></div>
+        <div class="form-group"><label for="ecSasaran">Sasaran</label><input type="text" id="ecSasaran" /></div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal('editClassModal')">Batal</button><button type="submit" class="btn btn-primary" id="ecSaveBtn">Simpan</button></div>
+    </form>
+  </div></div>
+
+  <div class="modal-backdrop" id="addClassModal"><div class="modal">
+    <div class="modal-head"><h3>Tambah Kelas Baru</h3><button class="close-btn" onclick="closeModal('addClassModal')">&times;</button></div>
+    <form onsubmit="saveNewClass(event)">
+      <div class="form-row">
+        <div class="form-group"><label for="acKampus">Kampus</label><select id="acKampus"><option value="Padang">Kampus Padang</option><option value="Payakumbuh">Kampus Payakumbuh</option></select></div>
+        <div class="form-group"><label for="acTahap">Tahap</label><select id="acTahap"><option value="Tahap I">Tahap I</option><option value="Tahap II">Tahap II</option><option value="Tahap III">Tahap III</option><option value="Lintas Tahap">Lintas Tahap (Payakumbuh)</option></select></div>
+      </div>
+      <div class="form-group"><label for="acNama">Nama Pelatihan *</label><input type="text" id="acNama" required /></div>
+      <div class="form-row">
+        <div class="form-group"><label for="acRuangan">Ruangan</label><select id="acRuangan"><option value="R2.5">R2.5</option><option value="Ruang Komputer">Ruang Komputer</option><option value="Ruang Seminar FEB">Ruang Seminar FEB</option><option value="Lab Komputer Payakumbuh">Lab Komputer Payakumbuh</option><option value="Ruang Seminar Payakumbuh">Ruang Seminar Payakumbuh</option></select></div>
+        <div class="form-group"><label for="acKuota">Kuota *</label><input type="number" id="acKuota" value="50" min="1" required /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="acTanggal">Tanggal *</label><input type="text" id="acTanggal" required /></div>
+        <div class="form-group"><label for="acDurasi">Durasi</label><input type="text" id="acDurasi" value="2 hari" /></div>
+      </div>
+      <div class="form-group"><label for="acSasaran">Sasaran</label><input type="text" id="acSasaran" value="Lintas prodi" /></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal('addClassModal')">Batal</button><button type="submit" class="btn btn-primary" id="acSaveBtn">Tambahkan</button></div>
+    </form>
+  </div></div>
+
+  <div class="modal-backdrop" id="editRegModal"><div class="modal">
+    <div class="modal-head"><h3 id="erTitle">Kelola Peserta</h3><button class="close-btn" onclick="closeModal('editRegModal')">&times;</button></div>
+    <form onsubmit="saveRegEdit(event)">
+      <input type="hidden" id="erTiket" />
+      <div class="form-group"><label for="erKelas">Kelas Pelatihan</label><select id="erKelas"></select></div>
+      <div class="form-row">
+        <div class="form-group"><label for="erStatusDaftar">Status Daftar</label><select id="erStatusDaftar"><option value="TERDAFTAR">TERDAFTAR</option><option value="WAITLIST">WAITLIST</option><option value="SELESAI">SELESAI</option><option value="BATAL">BATAL</option></select></div>
+        <div class="form-group"><label for="erStatusLulus">Kelulusan</label><select id="erStatusLulus"><option value="PROSES">PROSES</option><option value="LULUS">LULUS</option><option value="TIDAK LULUS">TIDAK LULUS</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="erHadir">Kehadiran</label><input type="text" id="erHadir" placeholder="100%" /></div>
+        <div class="form-group"><label for="erNilai">Nilai (0–100)</label><input type="number" id="erNilai" min="0" max="100" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="erPredikat">Predikat</label><input type="text" id="erPredikat" /></div>
+        <div class="form-group"><label for="erCert">Link Sertifikat</label><input type="url" id="erCert" /></div>
+      </div>
+      <div class="form-group"><label for="erCatatan">Catatan Instruktur</label><textarea id="erCatatan" rows="2"></textarea></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal('editRegModal')">Batal</button><button type="submit" class="btn btn-primary" id="erSaveBtn">Simpan</button></div>
+    </form>
+  </div></div>
+
+  <div class="modal-backdrop" id="instModal"><div class="modal">
+    <div class="modal-head"><h3 id="imTitle">Tambah Instruktur</h3><button class="close-btn" onclick="closeModal('instModal')">&times;</button></div>
+    <form onsubmit="saveInstructor(event)">
+      <input type="hidden" id="imId" />
+      <div class="form-group"><label for="imNama">Nama Lengkap &amp; Gelar *</label><input type="text" id="imNama" required /></div>
+      <div class="form-row">
+        <div class="form-group"><label for="imUser">Username *</label><input type="text" id="imUser" required /></div>
+        <div class="form-group"><label for="imPass" id="imPassLabel">Password *</label><input type="text" id="imPass" /></div>
+      </div>
+      <div class="form-group">
+        <label>Centang Kelas yang Diampu *</label>
+        <input type="text" id="imClassSearch" placeholder="Cari kelas..." oninput="filterInstClassChecklist()" style="margin-bottom:8px;" />
+        <div id="imClassList" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;gap:6px;font-size:12.5px;"></div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="closeModal('instModal')">Batal</button><button type="submit" class="btn btn-primary" id="imSaveBtn">Simpan</button></div>
+    </form>
+  </div></div>
+
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script>
+  <script>
+    let ADMIN_KEY = '', DATA = null;
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPass').value.trim(), err = document.getElementById('loginErr'), btn = document.getElementById('loginBtn');
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memverifikasi...';
+      try {
+        const res = await window.callStpApi('adminLogin', { password: pass });
+        if (!res.ok) { err.textContent = res.message; err.style.display = 'block'; return; }
+        ADMIN_KEY = pass; DATA = res.data;
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        document.getElementById('topActions').style.display = 'flex';
+        renderAll();
+      } catch (e2) { err.textContent = e2.message; err.style.display = 'block'; }
+      finally { btn.disabled = false; btn.textContent = 'Masuk ke Panel Admin'; }
+    }
+
+    async function refreshAll() {
+      const res = await window.callStpApi('adminRefresh', { adminKey: ADMIN_KEY });
+      if (res.ok) { DATA = res.data; renderAll(); showToast('Data diperbarui.'); }
+    }
+    function logoutAdmin() { ADMIN_KEY = ''; DATA = null; document.getElementById('loginGate').style.display = 'block'; document.getElementById('adminApp').style.display = 'none'; document.getElementById('topActions').style.display = 'none'; }
+    function switchTab(name) { ['kelas','peserta','instruktur','setting'].forEach(t => { document.getElementById('panel'+cap(t)).classList.toggle('active', t===name); document.getElementById('t'+cap(t)).classList.toggle('active', t===name); }); }
+
+    function renderAll() {
+      const s = DATA.stats;
+      document.getElementById('kAkun').textContent = s.totalAkun;
+      document.getElementById('kKuota').textContent = s.totalKuota.toLocaleString('id-ID');
+      document.getElementById('kDaftar').textContent = s.totalTerdaftar;
+      document.getElementById('kWait').textContent = s.totalWaitlist;
+      document.getElementById('kPersen').textContent = s.keterisianPersen + '%';
+
+      const sel = document.getElementById('fKelasPeserta'), prev = sel.value;
+      sel.innerHTML = '<option value="ALL">Semua Kelas</option>' + DATA.classes.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) — ${esc(c.nama)}</option>`).join('');
+      sel.value = prev || 'ALL';
+
+      document.getElementById('sTahunDasar').value = DATA.settings.tahunAkademikDasar || 2026;
+      document.getElementById('sPrioritas').checked = DATA.settings.modePrioritas;
+      document.getElementById('sEmailUnand').checked = DATA.settings.wajibEmailUnand;
+      document.getElementById('sEmailAuto').checked = DATA.settings.kirimEmailOtomatis;
+      document.getElementById('sPengumuman').value = DATA.settings.pesanPengumuman;
+      document.getElementById('sKontak').value = DATA.settings.kontakPanitia;
+      renderClassTable(); renderRegTable(); renderInstTable();
+    }
+
+    function renderClassTable() {
+      const q = document.getElementById('qKelas').value.trim().toLowerCase();
+      const rows = DATA.classes.filter(c => !q || (c.id+' '+c.kampus+' '+c.tahap+' '+c.nama+' '+c.ruangan).toLowerCase().includes(q));
+      document.getElementById('classTbody').innerHTML = rows.map(c => `
+        <tr><td><strong>${esc(c.id)}</strong></td><td><span class="badge b-warn">${esc(c.kampus)}</span><br/>${esc(c.tahap)}</td><td>${esc(c.nama)}</td><td>${esc(c.tanggal)}</td><td><strong>${esc(c.ruangan)}</strong></td><td>${c.kuota}</td><td>${c.terdaftar} (+${c.waitlist} WL)</td><td><span class="badge ${c.statusBuka==='BUKA'?'b-open':'b-closed'}">${esc(c.statusBuka)}</span></td><td><button class="btn btn-primary btn-sm" onclick="openEditClass('${esc(c.id)}')">Edit</button></td></tr>
+      `).join('');
+    }
+    function renderRegTable() {
+      const q = document.getElementById('qPeserta').value.trim().toLowerCase(), fk = document.getElementById('fKelasPeserta').value;
+      const rows = DATA.registrations.filter(r => (fk==='ALL'||r.idKelas===fk) && (!q||(r.kodeTiket+' '+r.nim+' '+r.nama+' '+r.namaPelatihan).toLowerCase().includes(q)));
+      document.getElementById('regTbody').innerHTML = rows.length ? rows.map(r => `
+        <tr><td><strong>${esc(r.kodeTiket)}</strong></td><td><strong>${esc(r.nama)}</strong><br/><span style="color:var(--muted);font-size:12px;">${esc(r.nim)} • ${esc(r.kampus)}</span></td><td>${esc(r.idKelas)} — ${esc(r.namaPelatihan)}<br/><span style="color:var(--muted);font-size:12px;">${esc(r.tanggal)} • ${esc(r.ruangan)}</span></td><td><span class="badge ${r.statusDaftar==='TERDAFTAR'?'b-open':(r.statusDaftar==='BATAL'?'b-closed':'b-warn')}">${esc(r.statusDaftar)}</span></td><td>${esc(r.kehadiran||'-')}</td><td><strong>${esc(r.nilaiProyek===''?'-':r.nilaiProyek)}</strong></td><td><span class="badge ${r.statusLulus==='LULUS'?'b-open':(r.statusLulus==='TIDAK LULUS'?'b-closed':'b-warn')}">${esc(r.statusLulus)}</span></td><td><button class="btn btn-primary btn-sm" onclick="openEditReg('${esc(r.kodeTiket)}')">Kelola</button></td></tr>
+      `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:22px;">Belum ada data peserta.</td></tr>';
+    }
+    function renderInstTable() {
+      const list = DATA.instructors || [];
+      document.getElementById('instTbody').innerHTML = list.length ? list.map(ins => `
+        <tr><td><strong>${esc(ins.id)}</strong></td><td><strong>${esc(ins.nama)}</strong></td><td><code>${esc(ins.username)}</code></td><td>${ins.kelasIds.map(id=>`<span class="badge b-open" style="margin:2px;">${esc(id)}</span>`).join('')}</td><td><button class="btn btn-primary btn-sm" onclick="openInstModal('${esc(ins.id)}')">Edit</button> <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteInstructor('${esc(ins.id)}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:22px;">Belum ada akun instruktur.</td></tr>';
+    }
+
+    function openEditClass(id) {
+      const c = DATA.classes.find(x => x.id === id); if (!c) return;
+      document.getElementById('ecTitle').textContent = 'Edit ' + c.id;
+      document.getElementById('ecId').value = c.id; document.getElementById('ecRuangan').value = c.ruangan;
+      document.getElementById('ecKuota').value = c.kuota; document.getElementById('ecTanggal').value = c.tanggal;
+      document.getElementById('ecDurasi').value = c.durasi; document.getElementById('ecStatus').value = c.statusBuka;
+      document.getElementById('ecSasaran').value = c.sasaran;
+      document.getElementById('editClassModal').classList.add('open');
+    }
+    async function saveClassEdit(e) {
+      e.preventDefault(); const btn = document.getElementById('ecSaveBtn'); btn.disabled = true;
+      const res = await window.callStpApi('adminUpdateClass', {
+        adminKey: ADMIN_KEY, id: document.getElementById('ecId').value, ruangan: document.getElementById('ecRuangan').value,
+        kuota: Number(document.getElementById('ecKuota').value), tanggal: document.getElementById('ecTanggal').value,
+        durasi: document.getElementById('ecDurasi').value, statusBuka: document.getElementById('ecStatus').value, sasaran: document.getElementById('ecSasaran').value
+      });
+      btn.disabled = false; if (res.ok) { DATA = res.data; renderAll(); closeModal('editClassModal'); } showToast(res.message);
+    }
+    function openAddClassModal() { document.getElementById('addClassModal').classList.add('open'); }
+    async function saveNewClass(e) {
+      e.preventDefault(); const btn = document.getElementById('acSaveBtn'); btn.disabled = true;
+      const res = await window.callStpApi('adminAddClass', {
+        adminKey: ADMIN_KEY, kampus: document.getElementById('acKampus').value, tahap: document.getElementById('acTahap').value,
+        nama: document.getElementById('acNama').value, ruangan: document.getElementById('acRuangan').value,
+        kuota: Number(document.getElementById('acKuota').value), tanggal: document.getElementById('acTanggal').value,
+        durasi: document.getElementById('acDurasi').value, sasaran: document.getElementById('acSasaran').value
+      });
+      btn.disabled = false; if (res.ok) { DATA = res.data; renderAll(); closeModal('addClassModal'); } showToast(res.message);
+    }
+    function openEditReg(tiket) {
+      const r = DATA.registrations.find(x => x.kodeTiket === tiket); if (!r) return;
+      document.getElementById('erTitle').textContent = r.nama + ' (' + r.nim + ')';
+      document.getElementById('erTiket').value = r.kodeTiket;
+      document.getElementById('erKelas').innerHTML = DATA.classes.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) — ${esc(c.nama)}</option>`).join('');
+      document.getElementById('erKelas').value = r.idKelas;
+      document.getElementById('erStatusDaftar').value = r.statusDaftar; document.getElementById('erStatusLulus').value = r.statusLulus;
+      document.getElementById('erHadir').value = r.kehadiran; document.getElementById('erNilai').value = r.nilaiProyek;
+      document.getElementById('erPredikat').value = r.predikat === '-' ? '' : r.predikat;
+      document.getElementById('erCert').value = r.linkSertifikat; document.getElementById('erCatatan').value = r.catatanInstruktur;
+      document.getElementById('editRegModal').classList.add('open');
+    }
+    async function saveRegEdit(e) {
+      e.preventDefault(); const btn = document.getElementById('erSaveBtn'); btn.disabled = true;
+      const res = await window.callStpApi('adminUpdateRegistration', {
+        adminKey: ADMIN_KEY, kodeTiket: document.getElementById('erTiket').value, idKelas: document.getElementById('erKelas').value,
+        statusDaftar: document.getElementById('erStatusDaftar').value, statusLulus: document.getElementById('erStatusLulus').value,
+        kehadiran: document.getElementById('erHadir').value, nilaiProyek: document.getElementById('erNilai').value,
+        predikat: document.getElementById('erPredikat').value || '-', linkSertifikat: document.getElementById('erCert').value,
+        catatanInstruktur: document.getElementById('erCatatan').value
+      });
+      btn.disabled = false; if (res.ok) { DATA = res.data; renderAll(); closeModal('editRegModal'); } showToast(res.message);
+    }
+    function openInstModal(id) {
+      const ins = id ? (DATA.instructors||[]).find(x => x.id === id) : null;
+      document.getElementById('imTitle').textContent = ins ? ('Edit ' + ins.id) : 'Tambah Instruktur Baru';
+      document.getElementById('imId').value = ins ? ins.id : ''; document.getElementById('imNama').value = ins ? ins.nama : '';
+      document.getElementById('imUser').value = ins ? ins.username : ''; document.getElementById('imPass').value = '';
+      document.getElementById('imPass').required = !ins;
+      document.getElementById('imPassLabel').textContent = ins ? 'Reset Password (opsional)' : 'Password Awal (min. 6) *';
+      const set = new Set(ins ? ins.kelasIds : []);
+      document.getElementById('imClassList').innerHTML = DATA.classes.map(c => `<label class="im-cls-item" data-search="${esc((c.id+' '+c.kampus+' '+c.nama).toLowerCase())}" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" class="im-cls-cb" value="${esc(c.id)}" ${set.has(c.id)?'checked':''} style="width:auto;"/><span><strong>${esc(c.id)}</strong> (${esc(c.kampus)}) — ${esc(c.nama)}</span></label>`).join('');
+      document.getElementById('instModal').classList.add('open');
+    }
+    function filterInstClassChecklist() { const q = document.getElementById('imClassSearch').value.trim().toLowerCase(); document.querySelectorAll('#imClassList .im-cls-item').forEach(el => { el.style.display = (!q || el.getAttribute('data-search').includes(q)) ? 'flex' : 'none'; }); }
+    async function saveInstructor(e) {
+      e.preventDefault(); const kelasIds = Array.from(document.querySelectorAll('.im-cls-cb:checked')).map(cb => cb.value);
+      if (!kelasIds.length) { showToast('Centang minimal 1 kelas.'); return; }
+      const btn = document.getElementById('imSaveBtn'); btn.disabled = true;
+      const res = await window.callStpApi('adminSaveInstructor', {
+        adminKey: ADMIN_KEY, id: document.getElementById('imId').value, nama: document.getElementById('imNama').value.trim(),
+        username: document.getElementById('imUser').value.trim(), password: document.getElementById('imPass').value.trim(), kelasIds
+      });
+      btn.disabled = false; if (res.ok) { DATA = res.data; renderAll(); closeModal('instModal'); } showToast(res.message);
+    }
+    async function deleteInstructor(id) {
+      if (!confirm('Hapus akun instruktur ' + id + '?')) return;
+      const res = await window.callStpApi('adminDeleteInstructor', { adminKey: ADMIN_KEY, id });
+      if (res.ok) { DATA = res.data; renderAll(); } showToast(res.message);
+    }
+    async function saveSettings() {
+      const btn = document.getElementById('saveSetBtn'); btn.disabled = true;
+      const res = await window.callStpApi('adminUpdateSettings', {
+        adminKey: ADMIN_KEY, tahunAkademikDasar: Number(document.getElementById('sTahunDasar').value) || 2026,
+        modePrioritas: document.getElementById('sPrioritas').checked, wajibEmailUnand: document.getElementById('sEmailUnand').checked,
+        kirimEmailOtomatis: document.getElementById('sEmailAuto').checked, pesanPengumuman: document.getElementById('sPengumuman').value,
+        kontakPanitia: document.getElementById('sKontak').value
+      });
+      btn.disabled = false; if (res.ok) { DATA = res.data; renderAll(); } showToast(res.message);
+    }
+    function exportClassesCsv() {
+      const lines = [['ID_Kelas','Kampus','Tahap','Nama_Pelatihan','Tanggal','Durasi','Ruangan','Sasaran','Kuota','Terdaftar','Waitlist','Sisa','Status'].join(',')];
+      DATA.classes.forEach(c => lines.push([c.id,c.kampus,c.tahap,c.nama,c.tanggal,c.durasi,c.ruangan,c.sasaran,c.kuota,c.terdaftar,c.waitlist,c.sisa,c.statusBuka].map(csvCell).join(',')));
+      dlCsv(lines.join('\r\n'), 'Rekap_Kelas_STP_FEB_Unand_2027.csv');
+    }
+    function exportRegsCsv() {
+      const fk = document.getElementById('fKelasPeserta').value, rows = DATA.registrations.filter(r => fk==='ALL'||r.idKelas===fk);
+      const lines = [['Kode_Tiket','NIM','Nama','Kampus','Prodi','Tahun','ID_Kelas','Pelatihan','Tanggal','Ruangan','Status','Hadir','Nilai','Predikat','Lulus','Catatan'].join(',')];
+      rows.forEach(r => lines.push([r.kodeTiket,r.nim,r.nama,r.kampus,r.prodi,r.tahunStudi,r.idKelas,r.namaPelatihan,r.tanggal,r.ruangan,r.statusDaftar,r.kehadiran,r.nilaiProyek,r.predikat,r.statusLulus,r.catatanInstruktur].map(csvCell).join(',')));
+      dlCsv(lines.join('\r\n'), `Peserta_${fk}_STP_FEB_Unand_2027.csv`);
+    }
+    function csvCell(v) { return '"' + String(v===null||v===undefined?'':v).replace(/"/g,'""') + '"'; }
+    function dlCsv(txt, fn) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+txt],{type:'text/csv;charset=utf-8;'})); a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); }
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function esc(s) { return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  </script>
+</body>
+</html>
