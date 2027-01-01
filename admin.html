@@ -418,6 +418,65 @@
       .login-form-pane { padding: 30px 26px; }
       .modal-grid-2 { grid-template-columns: 1fr; }
     }
+  
+    /* 3-Button Mode Akses Kelas */
+    .access-mode-box {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .access-mode-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .access-mode-head strong { font-size: 14.5px; color: #0F172A; }
+    .access-mode-badge {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #EEF2FF; color: #3730A3;
+    }
+    .access-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mode-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mode-btn:hover { border-color: #94A3B8; transform: translateY(-2px); }
+    .mode-btn .m-num {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748B;
+    }
+    .mode-btn .m-title { font-size: 14px; font-weight: 800; color: #0F172A; }
+    .mode-btn .m-desc { font-size: 12px; line-height: 1.45; color: #475569; }
+    .mode-btn.active-transisi {
+      border-color: #4F46E5; background: #EEF2FF; box-shadow: 0 8px 20px rgba(79,70,229,0.16);
+    }
+    .mode-btn.active-transisi .m-num { color: #4F46E5; }
+    .mode-btn.active-strict {
+      border-color: #D97706; background: #FFFBEB; box-shadow: 0 8px 20px rgba(217,119,6,0.16);
+    }
+    .mode-btn.active-strict .m-num { color: #B45309; }
+    .mode-btn.active-open {
+      border-color: #059669; background: #ECFDF5; box-shadow: 0 8px 20px rgba(5,150,105,0.16);
+    }
+    .mode-btn.active-open .m-num { color: #047857; }
+    @media (max-width: 820px) { .access-mode-grid { grid-template-columns: 1fr; } }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -678,6 +737,30 @@
             <h2>Pengaturan</h2>
             <button class="btn btn-amber" id="saveSetBtn" onclick="saveSettings()">Simpan Pengaturan</button>
           </div>
+          <div class="access-mode-box">
+            <div class="access-mode-head">
+              <strong>Mode Akses Pendaftaran Kelas (Aturan Tahun Studi)</strong>
+              <span class="access-mode-badge" id="activeModeBadge">Aktif: Transisi 2026</span>
+            </div>
+            <input type="hidden" id="sModeAkses" value="TRANSISI_2026" />
+            <div class="access-mode-grid">
+              <button type="button" class="mode-btn active-transisi" id="btnMode_TRANSISI_2026" onclick="selectAccessMode('TRANSISI_2026', true)">
+                <span class="m-num">Mode 1 · Tahun 2026</span>
+                <span class="m-title">Transisi 2026</span>
+                <span class="m-desc">Tahun 1 ambil Tahun 1, Tahun 2 ambil Tahun 1 &amp; 2, Tahun 3+ ambil semua kelas.</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnMode_STRICT_2027" onclick="selectAccessMode('STRICT_2027', true)">
+                <span class="m-num">Mode 2 · Agustus 2027+</span>
+                <span class="m-title">Mode Ketat</span>
+                <span class="m-desc">Tahun 1 ambil Tahun 1, Tahun 2 ambil Tahun 2, Tahun 3+ ambil Tahun 3+.</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnMode_TERBUKA_SEMUA" onclick="selectAccessMode('TERBUKA_SEMUA', true)">
+                <span class="m-num">Mode 3 · Bebas</span>
+                <span class="m-title">Dibuka Semuanya</span>
+                <span class="m-desc">Semua mahasiswa bebas memilih seluruh kelas yang tersedia di kampusnya.</span>
+              </button>
+            </div>
+          </div>
           <div class="settings-grid">
             <div>
               <div class="form-group">
@@ -701,7 +784,7 @@
               </div>
               <div class="switch-row">
                 <div>
-                  <strong>Kirim Email Konfirmasi Otomatis</strong>
+                  <strong>Email Otomatis (Hanya untuk Lupa Sandi)</strong>
                   
                 </div>
                 <input type="checkbox" id="sEmailAuto" style="width:20px; height:20px; accent-color:var(--amber);" />
@@ -738,9 +821,20 @@
       <form onsubmit="saveClassEdit(event)">
         <input type="hidden" id="ecId" />
         <div class="modal-grid-2">
-          <div class="form-group"><label>Tanggal Pelaksanaan</label><input type="text" id="ecTanggal" class="input" style="width:100%;" required /></div>
+          <div class="form-group">
+            <label>Tanggal Mulai (Pilih Kalender)</label>
+            <input type="date" id="ecTglMulai" class="input" style="width:100%;" onchange="syncDateRangeToText('ec')" required />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Selesai (Kosongkan jika 1 hari)</label>
+            <input type="date" id="ecTglSelesai" class="input" style="width:100%;" onchange="syncDateRangeToText('ec')" />
+          </div>
+        </div>
+        <input type="hidden" id="ecTanggal" />
+        <div style="font-size:12px;font-weight:700;color:#4F46E5;background:#EEF2FF;padding:7px 11px;border-radius:10px;margin:-4px 0 12px;" id="ecDatePreview">Jadwal tersimpan: -</div>
+        <div class="modal-grid-2">
           <div class="form-group"><label>Durasi</label><input type="text" id="ecDurasi" class="input" style="width:100%;" required /></div>
-          <div class="form-group"><label>Ruangan</label><input type="text" id="ecRuangan" class="input" style="width:100%;" required /></div>
+          <div class="form-group"><label>Ruangan (Opsional)</label><input type="text" id="ecRuangan" class="input" style="width:100%;" placeholder="Kosongkan jika belum ditentukan" /></div>
           <div class="form-group"><label>Kuota Kursi</label><input type="number" id="ecKuota" class="input" style="width:100%;" min="1" required /></div>
         </div>
         <div class="form-group"><label>Sasaran Peserta</label><input type="text" id="ecSasaran" class="input" style="width:100%;" /></div>
@@ -776,9 +870,20 @@
         </div>
         <div class="form-group"><label>Nama Pelatihan</label><input type="text" id="acNama" class="input" style="width:100%;" required /></div>
         <div class="modal-grid-2">
-          <div class="form-group"><label>Tanggal</label><input type="text" id="acTanggal" class="input" style="width:100%;" placeholder="12-13 Sep 2027" required /></div>
+          <div class="form-group">
+            <label>Tanggal Mulai (Pilih Kalender)</label>
+            <input type="date" id="acTglMulai" class="input" style="width:100%;" onchange="syncDateRangeToText('ac')" required />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Selesai (Opsional)</label>
+            <input type="date" id="acTglSelesai" class="input" style="width:100%;" onchange="syncDateRangeToText('ac')" />
+          </div>
+        </div>
+        <input type="hidden" id="acTanggal" />
+        <div style="font-size:12px;font-weight:700;color:#4F46E5;background:#EEF2FF;padding:7px 11px;border-radius:10px;margin:-4px 0 12px;" id="acDatePreview">Jadwal tersimpan: -</div>
+        <div class="modal-grid-2">
           <div class="form-group"><label>Durasi</label><input type="text" id="acDurasi" class="input" style="width:100%;" value="2 hari" required /></div>
-          <div class="form-group"><label>Ruangan</label><input type="text" id="acRuangan" class="input" style="width:100%;" value="Ruang Komputer" required /></div>
+          <div class="form-group"><label>Ruangan (Opsional)</label><input type="text" id="acRuangan" class="input" style="width:100%;" placeholder="Kosongkan jika menyusul" /></div>
           <div class="form-group"><label>Kuota</label><input type="number" id="acKuota" class="input" style="width:100%;" value="60" min="1" required /></div>
         </div>
         <div class="form-group"><label>Sasaran Peserta</label><input type="text" id="acSasaran" class="input" style="width:100%;" value="Lintas prodi" /></div>
@@ -931,6 +1036,7 @@
       const s = DATA.settings || {};
       document.getElementById('sTahunDasar').value = s.tahunAkademikDasar || 2026;
       document.getElementById('sPrioritas').checked = Boolean(s.modePrioritas);
+      selectAccessMode(s.modeAksesKelas || 'TRANSISI_2026', false);
       document.getElementById('sEmailUnand').checked = Boolean(s.wajibEmailUnand);
       document.getElementById('sEmailAuto').checked = Boolean(s.kirimEmailOtomatis);
       document.getElementById('sPengumuman').value = s.pesanPengumuman || '';
@@ -1541,12 +1647,79 @@
     }
 
     /* ==================== MODALS CRUD ==================== */
+    
+    const ID_BULAN_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+    const ID_HARI_SHORT = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+    const ID_BULAN_PARSE = { jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5, jul:6, agt:7, agu:7, aug:7, sep:8, okt:9, oct:9, nov:10, des:11, dec:11 };
+
+    function toIsoDate(y, m, d) {
+      return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function parseIndonesianRangeToIso(str) {
+      const s = String(str || '').toLowerCase();
+      const yM = s.match(/(202\d)/);
+      const year = yM ? parseInt(yM[1], 10) : 2027;
+      let mIdx = -1;
+      for (const [k, v] of Object.entries(ID_BULAN_PARSE)) {
+        if (new RegExp('\\b' + k).test(s)) { mIdx = v; break; }
+      }
+      if (mIdx === -1) return { start: '', end: '' };
+      const clean = s.replace(/202\d/g, '');
+      const rangeM = clean.match(/(\d{1,2})\s*[–\-]\s*(\d{1,2})/);
+      if (rangeM) {
+        return { start: toIsoDate(year, mIdx, parseInt(rangeM[1], 10)), end: toIsoDate(year, mIdx, parseInt(rangeM[2], 10)) };
+      }
+      const singleM = clean.match(/(\d{1,2})/);
+      if (singleM) {
+        return { start: toIsoDate(year, mIdx, parseInt(singleM[1], 10)), end: '' };
+      }
+      return { start: '', end: '' };
+    }
+
+    function syncDateRangeToText(prefix) {
+      const sVal = document.getElementById(prefix + 'TglMulai').value;
+      const eVal = document.getElementById(prefix + 'TglSelesai').value;
+      const hidden = document.getElementById(prefix + 'Tanggal');
+      const prev = document.getElementById(prefix + 'DatePreview');
+      const durInp = document.getElementById(prefix + 'Durasi');
+      if (!sVal) {
+        if (hidden) hidden.value = '';
+        if (prev) prev.textContent = 'Jadwal tersimpan: -';
+        return;
+      }
+      const [sy, sm, sd] = sVal.split('-').map(Number);
+      const d1 = new Date(sy, sm - 1, sd);
+      let formatted = '';
+      let daysCount = 1;
+      if (eVal && eVal >= sVal && eVal !== sVal) {
+        const [ey, em, ed] = eVal.split('-').map(Number);
+        const d2 = new Date(ey, em - 1, ed);
+        daysCount = Math.round((d2 - d1) / 86400000) + 1;
+        if (sy === ey && sm === em) {
+          formatted = `${sd}–${ed} ${ID_BULAN_SHORT[sm - 1]} ${sy}`;
+        } else {
+          formatted = `${sd} ${ID_BULAN_SHORT[sm - 1]}–${ed} ${ID_BULAN_SHORT[em - 1]} ${ey}`;
+        }
+      } else {
+        formatted = `${ID_HARI_SHORT[d1.getDay()]}, ${sd} ${ID_BULAN_SHORT[sm - 1]} ${sy}`;
+        daysCount = 1;
+      }
+      if (hidden) hidden.value = formatted;
+      if (prev) prev.textContent = 'Jadwal tersimpan: ' + formatted + ' (' + daysCount + ' hari)';
+      if (durInp) durInp.value = daysCount + ' hari';
+    }
+
     function openEditClass(id) {
       const c = (DATA.classes || []).find(x => x.id === id);
       if (!c) return;
       document.getElementById('ecTitle').textContent = 'Edit Kelas ' + c.id + ' (' + c.kampus + ')';
       document.getElementById('ecId').value = c.id;
       document.getElementById('ecTanggal').value = c.tanggal;
+      const parsedDt = parseIndonesianRangeToIso(c.tanggal);
+      document.getElementById('ecTglMulai').value = parsedDt.start;
+      document.getElementById('ecTglSelesai').value = parsedDt.end;
+      document.getElementById('ecDatePreview').textContent = 'Jadwal tersimpan: ' + (c.tanggal || '-');
       document.getElementById('ecDurasi').value = c.durasi;
       document.getElementById('ecRuangan').value = c.ruangan;
       document.getElementById('ecKuota').value = c.kuota;
@@ -1630,12 +1803,36 @@
       showToast(res.message || 'Selesai');
     }
 
+    
+    function selectAccessMode(mode, autoSave) {
+      const m = String(mode || 'TRANSISI_2026').toUpperCase();
+      const inp = document.getElementById('sModeAkses');
+      if (inp) inp.value = m;
+      const b1 = document.getElementById('btnMode_TRANSISI_2026');
+      const b2 = document.getElementById('btnMode_STRICT_2027');
+      const b3 = document.getElementById('btnMode_TERBUKA_SEMUA');
+      [b1, b2, b3].forEach(b => { if (b) b.className = 'mode-btn'; });
+      const badge = document.getElementById('activeModeBadge');
+      if (m === 'STRICT_2027') {
+        if (b2) b2.classList.add('active-strict');
+        if (badge) { badge.textContent = 'Aktif: Mode Ketat (Agustus 2027+)'; badge.style.background = '#FEF3C7'; badge.style.color = '#92400E'; }
+      } else if (m === 'TERBUKA_SEMUA') {
+        if (b3) b3.classList.add('active-open');
+        if (badge) { badge.textContent = 'Aktif: Dibuka Semuanya'; badge.style.background = '#D1FAE5'; badge.style.color = '#065F46'; }
+      } else {
+        if (b1) b1.classList.add('active-transisi');
+        if (badge) { badge.textContent = 'Aktif: Transisi 2026'; badge.style.background = '#EEF2FF'; badge.style.color = '#3730A3'; }
+      }
+      if (autoSave) saveSettings();
+    }
+
     async function saveSettings() {
       const btn = document.getElementById('saveSetBtn'); btn.disabled = true;
       const res = await window.callStpApi('adminUpdateSettings', {
         adminKey: ADMIN_KEY,
         tahunAkademikDasar: Number(document.getElementById('sTahunDasar').value) || 2026,
         modePrioritas: document.getElementById('sPrioritas').checked,
+        modeAksesKelas: document.getElementById('sModeAkses').value || 'TRANSISI_2026',
         wajibEmailUnand: document.getElementById('sEmailUnand').checked,
         kirimEmailOtomatis: document.getElementById('sEmailAuto').checked,
         pesanPengumuman: document.getElementById('sPengumuman').value,

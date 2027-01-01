@@ -6,7 +6,7 @@
   <title>Student Training Program FEB Universitas Andalas 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --unand: #0B3D26;
@@ -1353,6 +1353,835 @@
       border-radius: 999px;
     }
 
+  
+    /* ===== MULTI-TONE EDITORIAL INNOVATION THEME (NAVY + INDIGO + TEAL + AMBER + VIOLET) ===== */
+    :root {
+      --unand: #0F766E;
+      --unand-dark: #0F172A;
+      --unand-mid: #4F46E5;
+      --unand-soft: #EEF2FF;
+      --gold: #D97706;
+      --gold-soft: #FFFBEB;
+      --canvas: #F5F7FC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --accent-indigo: #4F46E5;
+      --accent-violet: #7C3AED;
+      --accent-teal: #0891B2;
+      --accent-emerald: #059669;
+      --accent-amber: #D97706;
+      --accent-rose: #E11D48;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 100% 15%, rgba(8, 145, 178, 0.05) 0%, transparent 36%),
+        var(--canvas);
+    }
+
+    /* Header & Drawer */
+    header { background: rgba(255, 255, 255, 0.88); }
+    header.on-hero { background: rgba(15, 23, 42, 0.36); border-bottom-color: rgba(255, 255, 255, 0.14); }
+    .brand-univ { color: var(--accent-indigo); }
+    header.on-hero .brand-univ { color: #FCD34D; }
+    .nav-item:hover { background: #EEF2FF; color: var(--accent-indigo); }
+    .nav-item.active { background: linear-gradient(135deg, #EEF2FF, #ECFEFF); color: var(--accent-indigo); }
+    .user-pill { background: linear-gradient(135deg, #EEF2FF, #F5F3FF); color: var(--accent-indigo); border: 1px solid #C7D2FE; }
+    .mobile-drawer { background: linear-gradient(160deg, #0F172A 0%, #1E1B4B 55%, #0F766E 100%); }
+
+    /* Hero: Rich Midnight Navy + Indigo + Teal + Warm Amber Glow */
+    .hero { background: #0B1220; }
+    .hero::after, .hero-scrim, .hero-overlay {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(99, 102, 241, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 14% 78%, rgba(245, 158, 11, 0.24) 0%, transparent 42%),
+        linear-gradient(180deg, rgba(11, 18, 32, 0.52) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(11, 18, 32, 0.92) 100%) !important;
+    }
+    .hero-eyebrow, .hero-kicker { color: #FCD34D !important; }
+
+    /* Buttons: Multi-Color Gradients */
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5 0%, #0891B2 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338CA 0%, #0E7490 100%);
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.32);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.26);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #B45309 0%, #C2410C 100%);
+      box-shadow: 0 12px 26px rgba(217, 119, 6, 0.34);
+    }
+    .btn-outline:hover { border-color: var(--accent-indigo); color: var(--accent-indigo); background: #EEF2FF; }
+
+    /* Editorial Kickers & Headings */
+    .ed-kicker { color: var(--accent-indigo) !important; }
+
+    /* Subpage Header Banner with Soft Multi-Tone Mesh */
+    .subpage-top {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(79, 70, 229, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 38%),
+        #FFFFFF;
+    }
+
+    /* Story / Pillars / Dark Sections */
+    .story-section, .dark-band, .cta-band, .editorial-dark {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 88% 80%, rgba(13, 148, 136, 0.24) 0%, transparent 44%),
+        #0F172A !important;
+    }
+
+    /* Numbered Steps: Each Step Gets Its Own Signature Accent Color */
+    .step-row:nth-child(1) .step-num { color: #4F46E5; }
+    .step-row:nth-child(2) .step-num { color: #0891B2; }
+    .step-row:nth-child(3) .step-num { color: #059669; }
+    .step-row:nth-child(4) .step-num { color: #D97706; }
+    .step-row:nth-child(5) .step-num { color: #E11D48; }
+
+    /* Filter Pills */
+    .pill-btn.active, .tab-pill.active, .chip-btn.active {
+      background: linear-gradient(135deg, #4F46E5, #0891B2) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+    }
+
+    /* Catalog Cards: Subtle Colorful Top Accent & Crisp Hover */
+    .card {
+      border-top: 3px solid transparent;
+      background-image: linear-gradient(#fff, #fff), linear-gradient(90deg, #4F46E5, #0891B2, #059669);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+    }
+    .card:nth-child(3n+2) {
+      background-image: linear-gradient(#fff, #fff), linear-gradient(90deg, #0891B2, #059669, #10B981);
+    }
+    .card:nth-child(3n+3) {
+      background-image: linear-gradient(#fff, #fff), linear-gradient(90deg, #D97706, #F59E0B, #E11D48);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09); }
+
+    /* Tags & Progress Bars */
+    .tag-padang { background: #EEF2FF; color: #4338CA; }
+    .tag-pyk { background: #FEF3C7; color: #B45309; }
+    .tag-open { background: #DCFCE7; color: #166534; }
+    .tag-warn { background: #FFEDD5; color: #C2410C; }
+    .tag-full { background: #FFE4E6; color: #BE123C; }
+    .quota-fill, .bar-fill { background: linear-gradient(90deg, #4F46E5, #06B6D4); }
+    .quota-fill.warn { background: linear-gradient(90deg, #D97706, #F59E0B); }
+    .quota-fill.full { background: linear-gradient(90deg, #E11D48, #F43F5E); }
+
+    /* Competency Passport Card: Premium Midnight-Indigo-Teal-Gold Mesh */
+    .passport-card {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(6, 182, 212, 0.30) 0%, transparent 45%),
+        linear-gradient(135deg, #0F172A 0%, #312E81 52%, #0F766E 100%) !important;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Passport KPI Cards: Multi-Accent Top Borders */
+    .kpi-grid .kpi-card:nth-child(1) { border-top: 4px solid #4F46E5; }
+    .kpi-grid .kpi-card:nth-child(2) { border-top: 4px solid #059669; }
+    .kpi-grid .kpi-card:nth-child(3) { border-top: 4px solid #D97706; }
+    .kpi-grid .kpi-card:nth-child(4) { border-top: 4px solid #0891B2; }
+
+    /* Pathway Recommendation Box */
+    .pathway-box {
+      background: linear-gradient(135deg, #EEF2FF 0%, #ECFEFF 50%, #FFFBEB 100%) !important;
+      border-color: #C7D2FE !important;
+    }
+    .pathway-kicker { color: #4F46E5 !important; }
+    .pathway-from { color: #0891B2 !important; }
+
+    /* Assessment Accent */
+    .assess-progress-fill, .prog-fill { background: linear-gradient(90deg, #4F46E5, #7C3AED, #06B6D4) !important; }
+    .opt-card.selected, .assess-opt.selected, .scale-btn.active, .chip-opt.selected {
+      border-color: #4F46E5 !important;
+      background: #EEF2FF !important;
+      color: #312E81 !important;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #0F172A 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+  
+    /* ===== SCROLL-REACTIVE COLOR AMBIENCE & PROGRESS BAR ===== */
+    #scrollColorBar {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%; z-index: 120;
+      background: linear-gradient(90deg, #4F46E5 0%, #0891B2 35%, #10B981 68%, #F59E0B 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+    body, #homeView {
+      transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    body[data-scroll-mood="default"] { background: #F5F7FC !important; }
+    body[data-scroll-mood="indigo"]  { background: #DCE6FF !important; }
+    body[data-scroll-mood="amber"]   { background: #FCECC9 !important; }
+    body[data-scroll-mood="teal"]    { background: #C8F5EB !important; }
+
+    body[data-scroll-mood="indigo"] header:not(.on-hero) { background: rgba(220, 230, 255, 0.88) !important; }
+    body[data-scroll-mood="amber"]  header:not(.on-hero) { background: rgba(252, 236, 201, 0.88) !important; }
+    body[data-scroll-mood="teal"]   header:not(.on-hero) { background: rgba(200, 245, 235, 0.88) !important; }
+
+    .ed-section, .ed-section.alt {
+      background: transparent !important;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    /* ===== MOBILE-FIRST POLISH (<= 760px) ===== */
+    @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 62px; gap: 10px; }
+      .brand { gap: 9px; min-width: 0; }
+      .brand img { height: 32px; }
+      .brand-univ { font-size: 9px; letter-spacing: 0.8px; }
+      .brand-fak { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
+      .mobile-menu-btn { padding: 7px 13px; font-size: 11.5px; flex-shrink: 0; }
+
+      /* Hero Mobile */
+      .hero { min-height: auto; padding: 96px 0 38px; }
+      .hero h1 { font-size: clamp(28px, 8.2vw, 38px) !important; line-height: 1.14 !important; letter-spacing: -0.02em !important; }
+      .hero p, .hero-lead { font-size: 14.5px !important; line-height: 1.55 !important; }
+      .hero-actions { flex-direction: column; width: 100%; gap: 10px !important; }
+      .hero-actions .btn { width: 100%; justify-content: center; padding: 13px 16px; font-size: 14px; }
+      .hero-specs { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-top: 28px !important; }
+      .hero-spec, .spec-item {
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .hero-spec strong, .spec-val { font-size: 22px !important; }
+
+      /* Sections & Story Mobile */
+      .ed-section { padding: 48px 0; }
+      .ed-title, .ed-section h2 { font-size: clamp(24px, 7vw, 30px) !important; line-height: 1.2 !important; }
+      .story-media img, .story-visual img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; border-radius: 16px; }
+      .step-row {
+        grid-template-columns: 1fr !important; gap: 6px !important;
+        padding: 16px !important; border-radius: 14px; background: #fff;
+        border: 1px solid var(--line); border-left: 4px solid #4F46E5; margin-bottom: 10px;
+      }
+      .step-row:nth-child(2) { border-left-color: #0891B2; }
+      .step-row:nth-child(3) { border-left-color: #059669; }
+      .step-row:nth-child(4) { border-left-color: #D97706; }
+      .step-row:nth-child(5) { border-left-color: #E11D48; }
+      .step-desc { grid-column: 1 !important; font-size: 13.5px; }
+      .step-num { font-size: 20px !important; }
+      .closing-banner { padding: 28px 20px !important; border-radius: 18px; }
+
+      /* Subpages & Filter Strip Mobile */
+      .subpage-top { padding: 82px 0 22px; }
+      .subpage-head h1 { font-size: 26px !important; line-height: 1.2 !important; }
+      .subpage-head p { font-size: 13.5px !important; }
+      .filter-bar, .filter-pills, .campus-tabs, .tahap-tabs {
+        flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px; scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar, .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-bar button, .filter-pills button { flex-shrink: 0; white-space: nowrap; }
+
+      /* Cards & Passport Mobile */
+      .card { padding: 18px; gap: 14px; }
+      .card h3 { font-size: 17px !important; }
+      .passport-card { padding: 20px !important; border-radius: 18px; gap: 16px; }
+      .passport-id { flex-direction: column; align-items: flex-start !important; gap: 10px; }
+      .passport-id img { height: 42px !important; }
+      .passport-card h2 { font-size: 22px !important; }
+      .passport-card > div:last-child { width: 100%; }
+      .passport-card > div:last-child .btn { width: 100%; justify-content: center; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .kpi-card { padding: 14px !important; }
+      .kpi-card .val { font-size: 22px !important; }
+      .passport-qr-box { flex-direction: column; text-align: center; padding: 16px; }
+      .passport-qr-thumb { width: 156px; height: 156px; }
+      .passport-qr-info { width: 100%; }
+      .passport-qr-info > div:last-child { justify-content: center; }
+      .pathway-box { padding: 18px 16px; margin: 18px 0 22px; }
+      .pathway-grid { grid-template-columns: 1fr; }
+
+      /* Assessment Mobile */
+      .assess-shell { padding: 20px 16px !important; border-radius: 18px; }
+      .scale-row { gap: 6px !important; }
+      .scale-btn { padding: 10px 4px !important; font-size: 14px !important; }
+
+      /* Modals Mobile */
+      .modal-backdrop { padding: 12px; align-items: flex-end; }
+      .modal {
+        width: 100% !important; max-width: 100% !important; max-height: 90vh;
+        overflow-y: auto; border-radius: 20px 20px 14px 14px !important; padding: 22px 18px !important;
+      }
+
+      /* Footer Mobile */
+      footer { padding: 30px 0 76px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+
+  
+    /* === v10.4 Clean Modern Typography, Special Daftar & Masuk Effects, Interactive Calendar & Tahun Labels === */
+    :root {
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    body[data-scroll-mood="rose"] { background: #FCE4EC !important; }
+    body[data-scroll-mood="rose"] header:not(.on-hero) { background: rgba(252, 228, 236, 0.90) !important; border-bottom-color: rgba(225, 29, 72, 0.22); }
+
+    .accent-highlight {
+      color: #4F46E5;
+      font-weight: 800;
+    }
+    .hero-minimal .hero-eyebrow {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      margin-bottom: 20px;
+    }
+    .hero-minimal .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6.8vw, 78px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero-title-accent {
+      background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 45%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-year-pill {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.34em;
+      font-weight: 700;
+      vertical-align: middle;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #F8FAFC;
+      -webkit-text-fill-color: #F8FAFC;
+      letter-spacing: 0.05em;
+      margin-left: 10px;
+      transform: translateY(-5px);
+    }
+    .hero-minimal .hero-lead {
+      font-size: 17.5px;
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.86);
+      max-width: 560px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    /* Special Signature Button: Daftar Sekarang / Daftar Kelas */
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+    @keyframes daftarGlow {
+      0%, 100% { box-shadow: 0 10px 26px rgba(79, 70, 229, 0.40), 0 0 0 0 rgba(99, 102, 241, 0.45); }
+      50% { box-shadow: 0 14px 34px rgba(79, 70, 229, 0.56), 0 0 0 7px rgba(99, 102, 241, 0); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+    }
+    .btn-special-daftar {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4F46E5 0%, #6366F1 48%, #2563EB 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(165, 180, 252, 0.65) !important;
+      font-weight: 700 !important;
+      animation: daftarGlow 2.8s ease-in-out infinite;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    }
+    .btn-special-daftar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 48%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+      animation: sheenSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-special-daftar:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.06);
+    }
+    .btn-special-daftar:active { transform: translateY(0) scale(0.98); }
+    .btn-special-daftar .spark-ic {
+      display: inline-block;
+      margin-right: 6px;
+      color: #FDE68A;
+      animation: sparklePop 2.4s ease-in-out infinite;
+    }
+
+    /* Complementary Colored Hero Buttons */
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-cta-rekomendasi {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(253, 186, 116, 0.5) !important;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cta-rekomendasi:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(234, 88, 12, 0.4); }
+
+    .btn-cta-passport {
+      background: linear-gradient(135deg, #0D9488 0%, #059669 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(94, 234, 212, 0.45) !important;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cta-passport:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13, 148, 136, 0.4); }
+
+    /* Special Welcome Entry Toast when Logging In */
+    @keyframes welcomeSlide {
+      0% { opacity: 0; transform: translate(-50%, -22px) scale(0.94); }
+      12%, 85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.97); }
+    }
+    .welcome-burst {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: linear-gradient(135deg, #0F172A 0%, #312E81 55%, #0D9488 100%);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.38), 0 0 0 1px rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: calc(100vw - 28px);
+      animation: welcomeSlide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    .welcome-burst-icon {
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      display: grid; place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .welcome-burst strong { display: block; font-size: 14.5px; font-family: var(--font-display); }
+    .welcome-burst span { display: block; font-size: 12.5px; color: rgba(241,245,249,0.85); }
+
+    /* Interactive Kalender Pelatihan 2027 */
+    .cal-shell {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(15,23,42,0.09);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.06);
+    }
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cal-months {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cal-months::-webkit-scrollbar { display: none; }
+    .cal-month-btn {
+      border: 1px solid rgba(15,23,42,0.12);
+      background: #F8FAFC;
+      color: #334155;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .cal-month-btn.active {
+      background: #4F46E5;
+      border-color: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79,70,229,0.28);
+    }
+    .cal-campus-filter {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-campus-btn {
+      border: 1px solid rgba(15,23,42,0.12);
+      background: #FFFFFF;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cal-campus-btn.active {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .cal-board {
+      background: #F8FAFC;
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .cal-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .cal-board-head h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .cal-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .cal-dot-pdg { width: 8px; height: 8px; border-radius: 50%; background: #4F46E5; display: inline-block; }
+    .cal-dot-pyk { width: 8px; height: 8px; border-radius: 50%; background: #0D9488; display: inline-block; }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #64748B;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: default;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .cal-day.has-ev {
+      background: #EEF2FF;
+      color: #3730A3;
+      border-color: rgba(79,70,229,0.22);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cal-day.has-ev.has-pyk {
+      background: #CCFBF1;
+      color: #115E59;
+      border-color: rgba(13,148,136,0.28);
+    }
+    .cal-day.has-ev.selected {
+      background: #4F46E5;
+      color: #FFFFFF;
+      border-color: #4F46E5;
+      box-shadow: 0 6px 14px rgba(79,70,229,0.32);
+    }
+    .cal-day-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .cal-agenda {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .cal-agenda-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .cal-agenda-head h4 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .cal-ev-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15,23,42,0.09);
+      border-left: 4px solid #4F46E5;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cal-ev-card.pyk { border-left-color: #0D9488; }
+    .cal-ev-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cal-ev-date { color: #4F46E5; background: #EEF2FF; padding: 3px 9px; border-radius: 999px; }
+    .cal-ev-card.pyk .cal-ev-date { color: #0F766E; background: #CCFBF1; }
+    .cal-ev-tahun { color: #92400E; background: #FEF3C7; padding: 3px 9px; border-radius: 999px; }
+    .cal-ev-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .cal-ev-sub { font-size: 13.5px; color: #64748B; }
+
+    /* Rich Landing Sections */
+    .ed-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .ed-sub { font-size: 16.5px; line-height: 1.65; }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .stage-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .stage-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1); }
+    .stage-pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .stage-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #0F172A; line-height: 1.3; }
+    .stage-card p { font-size: 15px; line-height: 1.6; color: #475569; }
+    .stage-topics { font-size: 13.5px; color: #334155; font-weight: 500; padding-top: 10px; margin-top: auto; border-top: 1px dashed rgba(15,23,42,0.12); }
+
+    .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+    .pillar-card { background: #FFFFFF; border-radius: 16px; padding: 20px 18px; border: 1px solid rgba(15, 23, 42, 0.08); border-top: 4px solid #4F46E5; }
+    .pillar-card.c2 { border-top-color: #EA580C; }
+    .pillar-card.c3 { border-top-color: #0D9488; }
+    .pillar-card.c4 { border-top-color: #E11D48; }
+    .pillar-card h4 { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
+    .pillar-card p { font-size: 14.5px; line-height: 1.55; color: #475569; }
+
+    .campus-compare { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .campus-box { background: rgba(15, 23, 42, 0.92); color: #F8FAFC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .campus-box.pyk { background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); }
+    .campus-box .c-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FDE68A; }
+    .campus-box h4 { font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+    .campus-box p { font-size: 15px; line-height: 1.6; color: rgba(241, 245, 249, 0.85); }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; max-width: 820px; }
+    .faq-item { background: rgba(255,255,255,0.92); border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 16px; overflow: hidden; }
+    .faq-item[open] { box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 18px 20px; font-family: var(--font-display);
+      font-size: 16.5px; font-weight: 700; color: #0F172A; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-size: 22px; font-weight: 500; color: #4F46E5; flex-shrink: 0; transition: transform 0.2s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-body { padding: 0 20px 18px; font-size: 15.5px; line-height: 1.65; color: #475569; }
+
+    @media (max-width: 980px) {
+      .stage-grid { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+      .campus-compare { grid-template-columns: 1fr; }
+      .cal-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .hero-minimal { min-height: auto; padding: 92px 0 42px; }
+      .hero-minimal .hero-eyebrow { font-size: 11px; padding: 6px 12px; margin-bottom: 18px; }
+      .hero-minimal .hero-title { font-size: clamp(34px, 10vw, 46px) !important; line-height: 1.08 !important; }
+      .hero-year-pill { font-size: 13px; padding: 4px 10px; transform: translateY(-3px); }
+      .hero-minimal .hero-lead { font-size: 15.5px !important; line-height: 1.6 !important; margin-bottom: 24px; }
+      .hero-cta-row { flex-direction: column !important; width: 100%; gap: 11px !important; }
+      .hero-cta-row .btn { width: 100% !important; justify-content: center; padding: 14px 18px !important; font-size: 15px !important; font-weight: 700 !important; border-radius: 14px !important; }
+      .spec-label { font-size: 12.5px !important; }
+      .spec-val { font-size: 21px !important; }
+
+      .notice-inner { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.55; }
+      .ed-section { padding: 52px 0 !important; }
+      .ed-kicker { font-size: 12.5px !important; }
+      .ed-h2, .ed-section h2 { font-size: clamp(25px, 7vw, 31px) !important; line-height: 1.2 !important; }
+      .ed-sub { font-size: 15.5px !important; line-height: 1.6 !important; }
+      .story-tab h3 { font-size: 17.5px !important; }
+      .story-tab p { font-size: 14.5px !important; line-height: 1.55 !important; }
+      .step-title { font-size: 18px !important; }
+      .step-desc { font-size: 15px !important; line-height: 1.6 !important; }
+      .step-num { font-size: 22px !important; }
+      .pillar-grid { grid-template-columns: 1fr !important; }
+      .stage-card { padding: 22px 18px; }
+      .stage-card h3 { font-size: 19px; }
+      .stage-card p { font-size: 15px; }
+      .campus-box { padding: 20px 18px; }
+      .campus-box h4 { font-size: 19px; }
+      .campus-box p { font-size: 14.5px; }
+      .cal-shell { padding: 16px; border-radius: 18px; }
+      .cal-board { padding: 12px; }
+      .cal-day { font-size: 13px; border-radius: 9px; }
+      .cal-ev-card { flex-direction: column; align-items: flex-start; }
+      .cal-ev-card .btn { width: 100%; justify-content: center; }
+      .cal-agenda { max-height: none; }
+      .faq-item summary { font-size: 15.5px; padding: 16px 18px; }
+      .faq-body { font-size: 14.5px; padding: 0 18px 16px; }
+      .closing-banner h2 { font-size: 24px !important; }
+      .closing-banner p { font-size: 15px !important; }
+      .closing-actions { flex-direction: column; width: 100%; }
+      .closing-actions .btn { width: 100%; justify-content: center; }
+    }
+
+  
+    /* === v10.5 Elegant Rumpun Topik Card Colors & Muted Locked Cards === */
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid #4F46E5;
+      background: #FFFFFF;
+    }
+    .card-topic-data { border-top-color: #4F46E5; }
+    .card-topic-data .topic-badge { background: #EEF2FF; color: #3730A3; }
+    .card-topic-data .bar-fill:not(.warn):not(.full) { background: linear-gradient(90deg, #4F46E5, #6366F1); }
+
+    .card-topic-marketing { border-top-color: #E11D48; }
+    .card-topic-marketing .topic-badge { background: #FFF1F2; color: #9F1239; }
+    .card-topic-marketing .bar-fill:not(.warn):not(.full) { background: linear-gradient(90deg, #E11D48, #FB7185); }
+
+    .card-topic-finance { border-top-color: #059669; }
+    .card-topic-finance .topic-badge { background: #ECFDF5; color: #065F46; }
+    .card-topic-finance .bar-fill:not(.warn):not(.full) { background: linear-gradient(90deg, #059669, #10B981); }
+
+    .card-topic-research { border-top-color: #0891B2; }
+    .card-topic-research .topic-badge { background: #ECFEFF; color: #155E75; }
+    .card-topic-research .bar-fill:not(.warn):not(.full) { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+
+    .card-topic-mgmt { border-top-color: #D97706; }
+    .card-topic-mgmt .topic-badge { background: #FFFBEB; color: #92400E; }
+    .card-topic-mgmt .bar-fill:not(.warn):not(.full) { background: linear-gradient(90deg, #D97706, #F59E0B); }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    /* Muted Locked Card (auto-sorted to bottom) */
+    .card.card-locked {
+      background: #F1F5F9 !important;
+      border: 1.5px dashed #CBD5E1 !important;
+      border-top: 4px solid #94A3B8 !important;
+      opacity: 0.76;
+      box-shadow: none !important;
+    }
+    .card.card-locked:hover {
+      transform: none !important;
+      opacity: 0.90;
+      border-color: #94A3B8 !important;
+    }
+    .card.card-locked h3 { color: #475569; }
+    .card.card-locked .topic-badge { background: #E2E8F0; color: #475569; }
+    .card.card-locked .bar-fill { background: #94A3B8 !important; }
+    .tag-locked {
+      background: #E2E8F0 !important;
+      color: #475569 !important;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
@@ -1384,7 +2213,7 @@
         <button class="btn btn-outline btn-sm roll-trigger" onclick="openAuthModal('login')">
           <span class="roll-wrap"><span>Masuk</span><span>Masuk</span></span>
         </button>
-        <button class="btn btn-primary btn-sm roll-trigger" onclick="openAuthModal('register')">
+        <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('register')">
           <span class="roll-wrap"><span>Daftar Akun</span><span>Daftar Akun</span></span>
         </button>
       </div>
@@ -1413,43 +2242,42 @@
   <main class="view-stage">
     <!-- ==================== VIEW 1: BERANDA (LANDING PAGE) ==================== -->
     <div id="homeView" class="app-view active visible">
-      <section class="hero" id="heroSection">
+      <section class="hero hero-minimal" id="heroSection">
         <div class="hero-bg"></div>
         <div class="container">
           <div class="hero-content">
-            <div class="hero-eyebrow"><span class="hero-dot"></span> Student Training Program 2027 · FEB Universitas Andalas</div>
             <h1 class="hero-title">
-              <span class="mask-line"><span>Bekal Keterampilan Nyata</span></span>
-              <span class="mask-line"><span>untuk Mahasiswa FEB Unand</span></span>
+              <span class="mask-line"><span>Student Training</span></span>
+              <span class="mask-line"><span class="hero-title-accent">Program</span></span>
             </h1>
-            <p class="hero-lead">Portal resmi pendaftaran pelatihan dan pencatatan kompetensi bagi mahasiswa Sarjana dan Vokasi di Kampus Padang dan Kampus Payakumbuh</p>
+            <p class="hero-lead">Pelatihan keterampilan praktis dan pencatatan kompetensi resmi untuk mahasiswa FEB Universitas Andalas.</p>
             <div class="hero-cta-row">
-              <button class="btn btn-hero-light btn-lg roll-trigger" onclick="switchView('catalog')">
-                <span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
+              <button class="btn btn-special-daftar btn-lg roll-trigger" onclick="switchView('catalog')">
+                <span class="spark-ic">✦</span><span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
               </button>
-              <button class="btn btn-hero-ghost btn-lg roll-trigger" onclick="openAssessment()">
-                <span class="roll-wrap"><span>Cek Rekomendasi Kelas</span><span>Cek Rekomendasi Kelas</span></span>
+              <button class="btn btn-cta-rekomendasi btn-lg roll-trigger" onclick="openAssessment()">
+                <span class="roll-wrap"><span>Bingung Pilih Kelas? Cek di Sini</span><span>Bingung Pilih Kelas? Cek di Sini</span></span>
               </button>
-              <button class="btn btn-hero-ghost btn-lg roll-trigger" onclick="openPassportOrAuth()">
+              <button class="btn btn-cta-passport btn-lg roll-trigger" onclick="openPassportOrAuth()">
                 <span class="roll-wrap"><span>Competency Passport</span><span>Competency Passport</span></span>
               </button>
             </div>
           </div>
 
           <div class="hero-specs">
-            <div>
+            <div class="hero-spec">
               <div class="spec-label">Total Kelas 2027</div>
-              <div class="spec-val" id="statKelas">44 Kelas</div>
+              <div class="spec-val" id="statKelas">43 Kelas</div>
             </div>
-            <div>
+            <div class="hero-spec">
               <div class="spec-label">Kapasitas Tahunan</div>
-              <div class="spec-val" id="statKuota">2.880 Kursi</div>
+              <div class="spec-val" id="statKuota">2.669 Kursi</div>
             </div>
-            <div>
+            <div class="hero-spec">
               <div class="spec-label">Sisa Kursi Tersedia</div>
-              <div class="spec-val" id="statSisa">2.880 Kursi</div>
+              <div class="spec-val" id="statSisa">2.669 Kursi</div>
             </div>
-            <div>
+            <div class="hero-spec">
               <div class="spec-label">Skema Pendaftaran</div>
               <div class="spec-val" id="statMode">Prioritas 1x</div>
             </div>
@@ -1461,19 +2289,129 @@
         <div class="container notice-inner">
           <div class="notice-pill"><span class="notice-dot"></span> Informasi Program</div>
           <div id="announcementText" style="flex:1;">Pendaftaran Student Training Program FEB Universitas Andalas 2027 dibuka untuk Kampus Padang dan Kampus Payakumbuh</div>
-          <button class="btn btn-outline btn-sm roll-trigger" onclick="switchView('catalog')">
-            <span class="roll-wrap"><span>Lihat Jadwal</span><span>Lihat Jadwal</span></span>
+          <button class="btn btn-outline btn-sm roll-trigger" onclick="document.getElementById('kalenderSection').scrollIntoView({behavior:'smooth'})">
+            <span class="roll-wrap"><span>Lihat Kalender</span><span>Lihat Kalender</span></span>
           </button>
         </div>
       </div>
 
-      <!-- INTERACTIVE SHOWCASE -->
+      <!-- SECTION 1 (INDIGO): KALENDER PELATIHAN 2027 -->
+      <section class="ed-section" id="kalenderSection">
+        <div class="container">
+          <div class="reveal">
+            <div class="ed-kicker">Kalender Pelatihan 2027</div>
+            <h2 class="ed-h2">Cek <span class="accent-highlight">tanggal pelaksanaan</span> setiap kelas dalam satu kalender</h2>
+            <p class="ed-sub">Pilih bulan dan klik tanggal yang ditandai untuk melihat daftar pelatihan yang berjalan, kuota tersisa, serta tombol daftar langsung.</p>
+          </div>
+
+          <div class="cal-shell reveal">
+            <div class="cal-controls">
+              <div class="cal-months" id="calMonths"></div>
+              <div class="cal-campus-filter">
+                <button class="cal-campus-btn active" onclick="setCalCampus('ALL', this)">Semua</button>
+                <button class="cal-campus-btn" onclick="setCalCampus('Padang', this)">Padang</button>
+                <button class="cal-campus-btn" onclick="setCalCampus('Payakumbuh', this)">Payakumbuh</button>
+              </div>
+            </div>
+            <div class="cal-layout">
+              <div class="cal-board">
+                <div class="cal-board-head">
+                  <h3 id="calMonthTitle">Februari 2027</h3>
+                  <div class="cal-legend">
+                    <span><i class="cal-dot-pdg"></i> Padang</span>
+                    <span><i class="cal-dot-pyk"></i> Payakumbuh</span>
+                  </div>
+                </div>
+                <div class="cal-weekdays">
+                  <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                </div>
+                <div class="cal-days" id="calDaysGrid"></div>
+              </div>
+              <div>
+                <div class="cal-agenda-head">
+                  <h4 id="calAgendaTitle">Jadwal Bulan Ini</h4>
+                  <button class="btn btn-outline btn-sm" id="calShowAllBtn" style="display:none;" onclick="clearCalDayFilter()">Lihat Semua di Bulan Ini</button>
+                </div>
+                <div class="cal-agenda" id="calAgendaList">
+                  <div class="empty-state">Memuat kalender pelatihan 2027...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 (AMBER): PETA 3 TAHUN & RUMPUN KEAHLIAN -->
+      <section class="ed-section">
+        <div class="container">
+          <div class="reveal">
+            <div class="ed-kicker">Kurikulum Berjenjang</div>
+            <h2 class="ed-h2">Peta kompetensi dari <span class="accent-highlight">Tahun 1 sampai siap kerja</span></h2>
+            <p class="ed-sub">Materi disusun bertahap mengikuti tahun studi mahasiswa agar keterampilan berkembang rapi dari fondasi sampai proyek terapan.</p>
+          </div>
+
+          <div class="stage-grid reveal">
+            <div class="stage-card">
+              <span class="stage-pill" style="background:#E0E7FF;color:#3730A3;">Tahun 1</span>
+              <h3>Fondasi Akademik dan Profesional</h3>
+              <p>Membentuk kebiasaan kerja modern, komunikasi efektif, literasi keuangan, dan etika penggunaan AI sejak semester awal.</p>
+              <div class="stage-topics">Topik: Teknik Presentasi, Basic Office, Critical Thinking, Leadership, AI Literacy, Financial Literacy</div>
+            </div>
+            <div class="stage-card">
+              <span class="stage-pill" style="background:#FEF3C7;color:#92400E;">Tahun 2</span>
+              <h3>Keterampilan Teknis Terapan</h3>
+              <p>Mulai menguasai pengolahan data bisnis, laporan keuangan, riset survei, dan pemasaran digital tingkat dasar.</p>
+              <div class="stage-topics">Topik: Advanced Excel, Business Data Analytics, Digital Marketing, Financial Reporting, Research Skills</div>
+            </div>
+            <div class="stage-card">
+              <span class="stage-pill" style="background:#CCFBF1;color:#115E59;">Tahun 3+</span>
+              <h3>Spesialisasi dan Proyek Nyata</h3>
+              <p>Memperdalam keahlian sesuai minat karier melalui proyek analitik, perangkat statistik, manajemen SDM, dan manajemen proyek.</p>
+              <div class="stage-topics">Topik: Digital Marketing Pro, Accounting Analytics, HR Management, Statistical Software, Project Management</div>
+            </div>
+          </div>
+
+          <div class="pillar-grid reveal">
+            <div class="pillar-card">
+              <h4>Analitik Data &amp; Excel</h4>
+              <p>Olah data bisnis, dasbor interaktif, dan pemodelan keputusan berbasis angka.</p>
+            </div>
+            <div class="pillar-card c2">
+              <h4>Pemasaran Digital</h4>
+              <p>Strategi konten, kampanye terukur, dan optimasi kanal digital untuk bisnis.</p>
+            </div>
+            <div class="pillar-card c3">
+              <h4>Akuntansi &amp; Keuangan</h4>
+              <p>Analisis laporan keuangan, literasi finansial konvensional dan syariah.</p>
+            </div>
+            <div class="pillar-card c4">
+              <h4>Riset &amp; Manajemen</h4>
+              <p>Perangkat lunak statistik, survei lapangan, kepemimpinan, dan pengelolaan proyek.</p>
+            </div>
+          </div>
+
+          <div class="campus-compare reveal">
+            <div class="campus-box">
+              <span class="c-tag">Kampus Limau Manis Padang</span>
+              <h4>36 Kelas · 2.480 Kursi per Tahun</h4>
+              <p>Tersedia lengkap untuk Tahun 1, Tahun 2, hingga Tahun 3+ bagi seluruh program studi Sarjana dan Vokasi di Padang.</p>
+            </div>
+            <div class="campus-box pyk">
+              <span class="c-tag">Kampus II Payakumbuh</span>
+              <h4>7 Kelas · 189 Kursi per Tahun</h4>
+              <p>Tersedia untuk Tahun 1 (Basic Office, Teknik Presentasi, Financial Literacy Hybrid), Tahun 2 (Advanced Excel, Business Data Analytics), dan Tahun 3+ (Project Management, BDA Applied Project).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 (TEAL): PENGALAMAN BELAJAR -->
       <section class="ed-section">
         <div class="container">
           <div class="reveal">
             <div class="ed-kicker">Pengalaman Belajar</div>
-            <h2 class="ed-h2">Dirancang dekat dengan kebutuhan kerja nyata di dunia ekonomi dan bisnis</h2>
-            <p class="ed-sub">Setiap kelas dilaksanakan di akhir pekan agar tidak berbenturan dengan jadwal kuliah rutin, dipandu langsung oleh praktisi dan dosen kompeten</p>
+            <h2 class="ed-h2">Dirancang dekat dengan <span class="accent-highlight">kebutuhan kerja nyata</span> di dunia ekonomi dan bisnis</h2>
+            <p class="ed-sub">Setiap kelas berjalan di akhir pekan agar tidak berbenturan dengan jadwal kuliah rutin, dipandu langsung oleh praktisi dan dosen kompeten.</p>
           </div>
 
           <div class="story-grid reveal">
@@ -1482,42 +2420,42 @@
                 <div class="num">01</div>
                 <div>
                   <h3>Praktik Langsung di Laboratorium</h3>
-                  <p>Mahasiswa mengolah data keuangan, Excel tingkat lanjut, hingga perangkat analisis bisnis langsung di komputer ruang lab</p>
+                  <p>Mahasiswa mengolah data keuangan, Excel tingkat lanjut, hingga perangkat analisis bisnis langsung di komputer ruang lab.</p>
                 </div>
               </button>
               <button class="story-tab" onclick="setStorySlide(1, this)">
                 <div class="num">02</div>
                 <div>
                   <h3>Sesi Seminar dan Studi Kasus</h3>
-                  <p>Pembahasan terarah di ruang seminar bersama narasumber industri untuk mengasah analisis dan komunikasi profesional</p>
+                  <p>Pembahasan terarah di ruang seminar bersama narasumber industri untuk mengasah analisis dan komunikasi profesional.</p>
                 </div>
               </button>
               <button class="story-tab" onclick="setStorySlide(2, this)">
                 <div class="num">03</div>
                 <div>
                   <h3>Terpadu di Padang dan Payakumbuh</h3>
-                  <p>Mencakup 36 kelas di Kampus Limau Manis Padang dan 8 kelas di Kampus II Payakumbuh dalam satu sistem pencatatan resmi</p>
+                  <p>Mencakup 36 kelas di Kampus Limau Manis Padang dan 7 kelas di Kampus II Payakumbuh dalam satu sistem pencatatan resmi.</p>
                 </div>
               </button>
             </div>
 
             <div class="story-visual">
               <div class="story-slide active" id="storySlide0">
-                <img src="assets/lab-komputer.jpg" alt="Suasana praktik laboratorium komputer" />
+                <img loading="lazy" src="assets/lab-komputer.jpg" alt="Suasana praktik laboratorium komputer" />
                 <div class="story-caption">
                   <strong>Praktik Laboratorium Komputer</strong>
                   <span>Latihan langsung berbasis proyek terukur dengan evaluasi instruktur</span>
                 </div>
               </div>
               <div class="story-slide" id="storySlide1">
-                <img src="assets/seminar-kelas.jpg" alt="Suasana seminar dan pemaparan materi" />
+                <img loading="lazy" src="assets/seminar-kelas.jpg" alt="Suasana seminar dan pemaparan materi" />
                 <div class="story-caption">
                   <strong>Sesi Seminar dan Diskusi Terarah</strong>
                   <span>Wawasan aplikatif dari praktisi dan akademisi FEB Universitas Andalas</span>
                 </div>
               </div>
               <div class="story-slide" id="storySlide2">
-                <img src="assets/gedung-feb.jpg" alt="Gedung Dekanat FEB Universitas Andalas" />
+                <img loading="lazy" src="assets/gedung-feb.jpg" alt="Gedung Dekanat FEB Universitas Andalas" />
                 <div class="story-caption">
                   <strong>Satu Portal untuk Dua Kampus</strong>
                   <span>Kampus Limau Manis Padang dan Kampus II Payakumbuh terintegrasi</span>
@@ -1528,40 +2466,70 @@
         </div>
       </section>
 
-      <!-- NUMBERED STEPS 01-05 -->
+      <!-- SECTION 4 (ROSE): ALUR 5 LANGKAH -->
       <section class="ed-section alt">
         <div class="container">
           <div class="reveal">
             <div class="ed-kicker">Alur Pendaftaran</div>
-            <h2 class="ed-h2">Lima langkah sederhana dari daftar hingga paspor kompetensi</h2>
+            <h2 class="ed-h2">Lima langkah sederhana menuju <span class="accent-highlight">Competency Passport</span></h2>
           </div>
 
           <div class="steps-list reveal">
             <div class="step-row">
               <div class="step-num">01</div>
               <div class="step-title">Buat akun memakai NIM</div>
-              <div class="step-desc">Masukkan sepuluh digit NIM Anda. Sistem otomatis mengenali kampus, program studi, angkatan, dan jalur masuk tanpa pengisian berulang</div>
+              <div class="step-desc">Masukkan sepuluh digit NIM Anda. Sistem otomatis mengenali kampus, program studi, angkatan, dan jalur masuk tanpa pengisian berulang.</div>
             </div>
             <div class="step-row">
               <div class="step-num">02</div>
-              <div class="step-title">Pilih pelatihan sesuai tahap</div>
-              <div class="step-desc">Buka halaman Program Pelatihan, cek sisa kursi yang tersedia secara langsung, lalu daftar kelas pilihan Anda dalam satu klik</div>
+              <div class="step-title">Pilih pelatihan sesuai tahun studi</div>
+              <div class="step-desc">Buka halaman Program Pelatihan, cek sisa kursi secara langsung, atau pakai fitur Rekomendasi Kelas untuk melihat 3 kelas paling cocok.</div>
             </div>
             <div class="step-row">
               <div class="step-num">03</div>
               <div class="step-title">Simpan kode tiket dan QR absensi</div>
-              <div class="step-desc">Kode tiket dan QR Code langsung muncul di layar dan tersimpan di Competency Passport, disertai salinan konfirmasi ke email Anda</div>
+              <div class="step-desc">Kode tiket dan QR Code langsung muncul di layar dan tersimpan di Competency Passport, tanpa perlu menunggu email masuk.</div>
             </div>
             <div class="step-row">
               <div class="step-num">04</div>
               <div class="step-title">Pindai kehadiran di ruangan</div>
-              <div class="step-desc">Tunjukkan QR Code kepada panitia saat registrasi ulang. Persentase kehadiran tercatat otomatis untuk syarat kelulusan minimal 80 persen</div>
+              <div class="step-desc">Tunjukkan QR Code kepada panitia saat registrasi ulang. Persentase kehadiran tercatat otomatis untuk syarat kelulusan minimal 80 persen.</div>
             </div>
             <div class="step-row">
               <div class="step-num">05</div>
-              <div class="step-title">Cetak FEB Competency Passport</div>
-              <div class="step-desc">Setelah instruktur mengunggah nilai proyek dan predikat capaian, Anda dapat mengunduh sertifikat serta mencetak transkrip kompetensi resmi</div>
+              <div class="step-title">Cetak kartu hasil &amp; paspor kompetensi</div>
+              <div class="step-desc">Pantau nilai proyek dan predikat di Kartu Hasil Sementara tiap tahun, lalu cetak FEB Competency Passport resmi saat memasuki Tahun 4.</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 (INDIGO): FAQ SINGKAT -->
+      <section class="ed-section">
+        <div class="container">
+          <div class="reveal">
+            <div class="ed-kicker">Pertanyaan Umum</div>
+            <h2 class="ed-h2">Hal yang paling sering ditanyakan mahasiswa</h2>
+            <p class="ed-sub">Ringkasan aturan penting sebelum kamu memilih jadwal pelatihan.</p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item" open>
+              <summary>Apakah pelatihan STP FEB UNAND 2027 gratis?</summary>
+              <div class="faq-body">Ya, seluruh kelas Student Training Program difasilitasi resmi oleh FEB Universitas Andalas tanpa pungutan biaya pendaftaran bagi mahasiswa aktif.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Bingung memilih kelas yang paling cocok, harus mulai dari mana?</summary>
+              <div class="faq-body">Gunakan tombol Bingung Pilih Kelas? Cek di Sini di bagian atas halaman. Cukup jawab beberapa pertanyaan singkat sekitar 2 menit untuk mendapatkan 3 rekomendasi kelas terbaik sesuai minat dan tahun studimu.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Bagaimana cara absensi saat hari pelaksanaan pelatihan?</summary>
+              <div class="faq-body">Buka halaman Competency Passport atau Katalog Kelas di HP kamu, lalu tunjukkan QR Code tiketmu ke panitia di pintu masuk untuk langsung dipindai pada Hari 1 dan Hari 2.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Kapan FEB Competency Passport resmi bisa dicetak?</summary>
+              <div class="faq-body">Mahasiswa Tahun 1 sampai Tahun 3 sudah bisa mencetak Kartu Hasil Sementara kapan saja untuk memantau progres nilai. Dokumen FEB Competency Passport resmi terbuka otomatis saat mahasiswa memasuki Tahun 4 ke atas.</div>
+            </details>
           </div>
         </div>
       </section>
@@ -1572,14 +2540,14 @@
           <div class="closing-banner reveal">
             <div>
               <h2>Siap memilih jadwal pelatihan Anda tahun ini?</h2>
-              <p>Lihat ketersediaan kursi di Kampus Padang maupun Kampus Payakumbuh dan amankan tempat Anda lebih awal</p>
+              <p>Lihat ketersediaan kursi di Kampus Padang maupun Kampus Payakumbuh dan amankan tempat Anda lebih awal.</p>
             </div>
             <div class="closing-actions">
-              <button class="btn btn-hero-light btn-lg roll-trigger" onclick="switchView('catalog')">
-                <span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
+              <button class="btn btn-special-daftar btn-lg roll-trigger" onclick="switchView('catalog')">
+                <span class="spark-ic">✦</span><span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
               </button>
-              <button class="btn btn-hero-ghost btn-lg roll-trigger" onclick="openAuthModal('register')">
-                <span class="roll-wrap"><span>Buat Akun Mahasiswa</span><span>Buat Akun Mahasiswa</span></span>
+              <button class="btn btn-cta-rekomendasi btn-lg roll-trigger" onclick="openAssessment()">
+                <span class="roll-wrap"><span>Bingung Pilih Kelas? Cek di Sini</span><span>Bingung Pilih Kelas? Cek di Sini</span></span>
               </button>
             </div>
           </div>
@@ -1626,11 +2594,11 @@
           </div>
 
           <div class="pill-row" id="tahapPills">
-            <button class="pill active" onclick="setTahap('ALL', this)">Semua Tahap</button>
-            <button class="pill" onclick="setTahap('Tahap I', this)">Tahap I</button>
-            <button class="pill" onclick="setTahap('Tahap II', this)">Tahap II</button>
-            <button class="pill" onclick="setTahap('Tahap III', this)">Tahap III</button>
-            <button class="pill" onclick="setTahap('Lintas Tahap', this)">Lintas Tahap</button>
+            <button class="pill active" onclick="setTahap('ALL', this)">Semua Tahun</button>
+            <button class="pill" onclick="setTahap('Tahap I', this)">Tahun 1</button>
+            <button class="pill" onclick="setTahap('Tahap II', this)">Tahun 2</button>
+            <button class="pill" onclick="setTahap('Tahap III', this)">Tahun 3+</button>
+            
           </div>
         </div>
 
@@ -1746,11 +2714,7 @@
           <span style="font-size:12.5px;" id="footerContact">Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program 2027</span>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="absen.html">Scanner Absensi</a>
-        <a href="instruktur.html">Portal Instruktur</a>
-        <a href="admin.html">Panel Admin</a>
-      </div>
+      
     </div>
   </footer>
 
@@ -1772,49 +2736,56 @@
       <div class="alert-err" id="authError"></div>
       <div class="alert-ok" id="authSuccess"></div>
 
-      <form id="loginForm" onsubmit="handleLogin(event)">
+      <form id="loginForm" method="post" action="#" autocomplete="on" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label for="lNim">Nomor Induk Mahasiswa (NIM)</label>
-          <input type="text" id="lNim" required maxlength="10" placeholder="Contoh 2410532001" />
+          <input type="text" id="lNim" name="username" autocomplete="username" inputmode="numeric" required maxlength="10" placeholder="Contoh 2410532001" />
         </div>
         <div class="form-group">
           <label for="lPass">Kata Sandi</label>
-          <input type="password" id="lPass" required placeholder="Masukkan kata sandi Anda" />
+          <input type="password" id="lPass" name="password" autocomplete="current-password" required placeholder="Masukkan kata sandi Anda" />
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Masuk ke Portal</button>
+        <button type="submit" class="btn btn-special-daftar btn-full" id="loginBtn">Masuk ke Portal</button>
         <div style="text-align:center;">
           <button type="button" class="link-muted" onclick="setAuthTab('forgot')">Lupa kata sandi? Kirim ulang lewat email</button>
         </div>
       </form>
 
-      <form id="registerForm" style="display:none;" onsubmit="handleRegisterAccount(event)">
+      <form id="registerForm" method="post" action="#" autocomplete="on" style="display:none;" onsubmit="handleRegisterAccount(event)">
         <div class="form-group">
           <label for="rNim">Nomor Induk Mahasiswa (10 Digit NIM)</label>
-          <input type="text" id="rNim" required maxlength="10" placeholder="Contoh 2410532001 atau 2410552001" oninput="previewNimClient()" />
+          <input type="text" id="rNim" name="username" autocomplete="username" inputmode="numeric" required maxlength="10" placeholder="Contoh 2410532001 atau 2410552001" oninput="previewNimClient()" />
           <div class="hint">Kampus, program studi, angkatan, dan jalur masuk terdeteksi otomatis</div>
         </div>
         <div id="nimPreviewBox" class="nim-detect"></div>
 
         <div class="form-group">
           <label for="rNama">Nama Lengkap sesuai KTM</label>
-          <input type="text" id="rNama" required placeholder="Nama lengkap mahasiswa" />
+          <input type="text" id="rNama" name="name" autocomplete="name" required placeholder="Nama lengkap mahasiswa" />
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="rEmail">Email Kampus</label>
-            <input type="email" id="rEmail" required placeholder="nama@student.unand.ac.id" />
+            <label for="rEmail">Email Kampus (Untuk Lupa Sandi)</label>
+            <input type="email" id="rEmail" name="email" autocomplete="email" required placeholder="nama@student.unand.ac.id" />
             <div class="hint" id="emailHint">Wajib @student.unand.ac.id</div>
           </div>
           <div class="form-group">
             <label for="rWa">Nomor WhatsApp</label>
-            <input type="tel" id="rWa" required placeholder="08xxxxxxxxxx" />
+            <input type="tel" id="rWa" name="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx" />
           </div>
         </div>
-        <div class="form-group">
-          <label for="rPass">Buat Kata Sandi (minimal 6 karakter)</label>
-          <input type="password" id="rPass" required minlength="6" placeholder="Minimal 6 karakter" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rPass">Buat Kata Sandi</label>
+            <input type="password" id="rPass" name="new-password" autocomplete="new-password" required minlength="6" placeholder="Minimal 6 karakter" oninput="checkPasswordMatch()" />
+          </div>
+          <div class="form-group">
+            <label for="rPassConfirm">Konfirmasi Kata Sandi</label>
+            <input type="password" id="rPassConfirm" name="confirm-password" autocomplete="new-password" required minlength="6" placeholder="Ulangi kata sandi" oninput="checkPasswordMatch()" />
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="regAccBtn">Buat Akun dan Masuk</button>
+        <div class="hint" id="passMatchHint" style="margin:-6px 0 12px; font-weight:600;"></div>
+        <button type="submit" class="btn btn-special-daftar btn-full" id="regAccBtn"><span class="spark-ic">✦</span>Buat Akun dan Masuk</button>
       </form>
 
       <form id="forgotForm" style="display:none;" onsubmit="handleForgotPassword(event)">
@@ -1889,7 +2860,7 @@
   <script>
     let ALL_CLASSES = [];
     let SETTINGS = {
-      tahunAkademikDasar: 2026, modePrioritas: true, wajibEmailUnand: true, kirimEmailOtomatis: true,
+      tahunAkademikDasar: 2026, modePrioritas: true, modeAksesKelas: 'TRANSISI_2026', wajibEmailUnand: true, kirimEmailOtomatis: true,
       pesanPengumuman: 'Pendaftaran Student Training Program FEB Universitas Andalas 2027 dibuka untuk Kampus Padang dan Kampus Payakumbuh',
       kontakPanitia: 'Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program 2027'
     };
@@ -2037,19 +3008,233 @@
 
     /* ===== API INIT & RENDER ===== */
     async function initApp() {
+      // Tampilkan cache lokal secara instan sambil menyegarkan data terbaru di latar belakang
+      let hasCached = false;
+      try {
+        const raw = localStorage.getItem('STP_FEB_CACHE_V10');
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.settings && Array.isArray(cached.classes) && cached.classes.length) {
+            SETTINGS = cached.settings;
+            ALL_CLASSES = cached.classes;
+            applySettingsAndRender();
+            hasCached = true;
+          }
+        }
+      } catch (ce) {}
+
       try {
         const res = await window.callStpApi('getInitialData', {});
         if (res && res.ok && res.data) {
           SETTINGS = res.data.settings;
           ALL_CLASSES = res.data.classes;
+          try {
+            localStorage.setItem('STP_FEB_CACHE_V10', JSON.stringify({
+              ts: Date.now(), settings: SETTINGS, classes: ALL_CLASSES
+            }));
+          } catch (se) {}
           applySettingsAndRender();
           return;
         }
         throw new Error(res && res.message ? res.message : 'Gagal memuat data');
       } catch (err) {
-        document.getElementById('classGrid').innerHTML =
-          '<div class="empty-state">Belum dapat terhubung ke Google Sheets API.<br/><span style="font-size:12.5px;">Pastikan <strong>Code_v9_API.gs</strong> sudah di-deploy sebagai versi baru dengan akses siapa saja</span></div>';
+        if (!hasCached) {
+          document.getElementById('classGrid').innerHTML =
+            '<div class="empty-state">Belum dapat terhubung ke Google Sheets API.<br/><span style="font-size:12.5px;">Pastikan <strong>Code_v9_API.gs</strong> sudah di-deploy sebagai versi baru dengan akses siapa saja</span></div>';
+        }
       }
+    }
+
+    
+    /* === v10.4 FORMAT TAHUN, WELCOME ENTRY BURST & INTERACTIVE KALENDER 2027 === */
+    
+    
+    function getTopicTheme(nama) {
+      const s = String(nama || '').toLowerCase();
+      if (/excel|analytics|data|office|ai literacy/.test(s)) return { cls: 'card-topic-data', label: 'Data & Excel' };
+      if (/marketing|digital|presentasi/.test(s)) return { cls: 'card-topic-marketing', label: 'Pemasaran & Komunikasi' };
+      if (/financial|accounting|keuangan|islamic/.test(s)) return { cls: 'card-topic-finance', label: 'Akuntansi & Keuangan' };
+      if (/statistical|research|survey|economic/.test(s)) return { cls: 'card-topic-research', label: 'Riset & Statistik' };
+      return { cls: 'card-topic-mgmt', label: 'Manajemen & Kepemimpinan' };
+    }
+
+    function isClassAllowedForUser(user, c) {
+      if (!user || !c) return true;
+      if (c.kampus !== user.kampus) return false;
+      if (c.tahap === 'Lintas Tahap') return true;
+      const mode = String((SETTINGS && SETTINGS.modeAksesKelas) || 'TRANSISI_2026').toUpperCase();
+      if (mode === 'TERBUKA_SEMUA') return true;
+      const thn = String(user.tahunStudi || '');
+      if (mode === 'STRICT_2027') {
+        if (thn === 'Tahun 1') return c.tahap === 'Tahap I';
+        if (thn === 'Tahun 2') return c.tahap === 'Tahap II';
+        return c.tahap === 'Tahap III';
+      }
+      if (thn === 'Tahun 1') return c.tahap === 'Tahap I';
+      if (thn === 'Tahun 2') return c.tahap === 'Tahap I' || c.tahap === 'Tahap II';
+      return true;
+    }
+
+    function formatTahun(val) {
+      const s = String(val || '').trim();
+      if (s === 'Tahap I') return 'Tahun 1';
+      if (s === 'Tahap II') return 'Tahun 2';
+      if (s === 'Tahap III') return 'Tahun 3+';
+      if (s === 'Lintas Tahap') return 'Lintas Tahun';
+      return s.replace(/Tahap I\b/g, 'Tahun 1').replace(/Tahap II\b/g, 'Tahun 2').replace(/Tahap III\b/g, 'Tahun 3+').replace(/Lintas Tahap/g, 'Lintas Tahun');
+    }
+
+    function showWelcomeBurst(user) {
+      if (!user || !user.nama) return;
+      const old = document.getElementById('welcomeBurstToast');
+      if (old) old.remove();
+      const div = document.createElement('div');
+      div.id = 'welcomeBurstToast';
+      div.className = 'welcome-burst';
+      const thn = user.tahunStudi ? ('Tahun ' + user.tahunStudi) : '';
+      div.innerHTML = `<div class="welcome-burst-icon">✦</div><div><strong>Selamat datang, ${esc(user.nama)}!</strong><span>${esc(user.kampus || 'FEB UNAND')}${thn ? ' · ' + esc(thn) : ''} · Siap pilih pelatihan 2027</span></div>`;
+      document.body.appendChild(div);
+      setTimeout(() => { if (div.parentNode) div.remove(); }, 3800);
+    }
+
+    const CAL_MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const CAL_MONTH_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+    const CAL_MONTH_MAP = { jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5, jul:6, agt:7, agu:7, aug:7, sep:8, okt:9, oct:9, nov:10, des:11, dec:11 };
+    let CAL_ACTIVE_MONTH = 1; // Default Feb 2027
+    let CAL_CAMPUS = 'ALL';
+    let CAL_SELECTED_DAY = null;
+
+    function parseClassDates(tanggalStr) {
+      const s = String(tanggalStr || '').toLowerCase();
+      let monthIdx = -1;
+      for (const [k, v] of Object.entries(CAL_MONTH_MAP)) {
+        if (new RegExp('\\b' + k).test(s)) { monthIdx = v; break; }
+      }
+      if (monthIdx === -1) return { month: -1, days: [] };
+      const cleaned = s.replace(/202\d/g, '');
+      const crossM = cleaned.match(/(\d{1,2})\s+([a-z]+)\s*[–\-]\s*(\d{1,2})\s+([a-z]+)/);
+      if (crossM) {
+        const d1 = parseInt(crossM[1], 10);
+        return { month: monthIdx, days: [d1] };
+      }
+      const rangeM = cleaned.match(/(\d{1,2})\s*[–\-]\s*(\d{1,2})/);
+      if (rangeM) {
+        const d1 = parseInt(rangeM[1], 10), d2 = parseInt(rangeM[2], 10);
+        const days = [];
+        for (let d = d1; d <= d2 && d <= 31; d++) days.push(d);
+        return { month: monthIdx, days };
+      }
+      const singleM = cleaned.match(/(\d{1,2})/);
+      if (singleM) return { month: monthIdx, days: [parseInt(singleM[1], 10)] };
+      return { month: monthIdx, days: [] };
+    }
+
+    function setCalMonth(mIdx) {
+      CAL_ACTIVE_MONTH = mIdx;
+      CAL_SELECTED_DAY = null;
+      renderTrainingCalendar();
+    }
+    function setCalCampus(campus, btn) {
+      CAL_CAMPUS = campus;
+      CAL_SELECTED_DAY = null;
+      document.querySelectorAll('.cal-campus-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTrainingCalendar();
+    }
+    function selectCalDay(day) {
+      CAL_SELECTED_DAY = (CAL_SELECTED_DAY === day) ? null : day;
+      renderTrainingCalendar();
+    }
+    function clearCalDayFilter() {
+      CAL_SELECTED_DAY = null;
+      renderTrainingCalendar();
+    }
+
+    function renderTrainingCalendar() {
+      const monthsWrap = document.getElementById('calMonths');
+      const daysGrid = document.getElementById('calDaysGrid');
+      const agendaList = document.getElementById('calAgendaList');
+      if (!monthsWrap || !daysGrid || !agendaList) return;
+
+      const scoped = ALL_CLASSES.filter(c => CAL_CAMPUS === 'ALL' || c.kampus === CAL_CAMPUS);
+      const parsed = scoped.map(c => ({ c, info: parseClassDates(c.tanggal) })).filter(x => x.info.month >= 0);
+
+      // Build month buttons (Feb - Nov or any month with classes)
+      const activeMonths = [];
+      for (let m = 1; m <= 10; m++) activeMonths.push(m);
+      monthsWrap.innerHTML = activeMonths.map(m => {
+        const cnt = parsed.filter(x => x.info.month === m).length;
+        return `<button class="cal-month-btn ${m === CAL_ACTIVE_MONTH ? 'active' : ''}" onclick="setCalMonth(${m})">${CAL_MONTH_SHORT[m]} ${cnt ? '(' + cnt + ')' : ''}</button>`;
+      }).join('');
+
+      document.getElementById('calMonthTitle').textContent = CAL_MONTH_NAMES[CAL_ACTIVE_MONTH] + ' 2027';
+
+      // Build 2027 calendar grid for CAL_ACTIVE_MONTH
+      const firstDow = new Date(2027, CAL_ACTIVE_MONTH, 1).getDay();
+      const daysInMonth = new Date(2027, CAL_ACTIVE_MONTH + 1, 0).getDate();
+      const monthEvents = parsed.filter(x => x.info.month === CAL_ACTIVE_MONTH);
+
+      const dayMap = {};
+      monthEvents.forEach(x => {
+        x.info.days.forEach(d => {
+          if (!dayMap[d]) dayMap[d] = [];
+          dayMap[d].push(x.c);
+        });
+      });
+
+      let gridHtml = '';
+      for (let i = 0; i < firstDow; i++) gridHtml += '<div class="cal-day"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const evs = dayMap[d] || [];
+        if (evs.length) {
+          const hasPdg = evs.some(c => c.kampus === 'Padang');
+          const hasPyk = evs.some(c => c.kampus === 'Payakumbuh');
+          const selCls = (CAL_SELECTED_DAY === d) ? ' selected' : '';
+          const pykCls = (!hasPdg && hasPyk) ? ' has-pyk' : '';
+          const dots = (hasPdg ? '<i class="cal-dot-pdg"></i>' : '') + (hasPyk ? '<i class="cal-dot-pyk"></i>' : '');
+          gridHtml += `<button class="cal-day has-ev${pykCls}${selCls}" onclick="selectCalDay(${d})" title="${evs.length} kelas pelatihan">${d}<span class="cal-day-dots">${dots}</span></button>`;
+        } else {
+          gridHtml += `<div class="cal-day">${d}</div>`;
+        }
+      }
+      daysGrid.innerHTML = gridHtml;
+
+      // Render agenda list
+      const showAllBtn = document.getElementById('calShowAllBtn');
+      let listEvents = monthEvents.map(x => x.c);
+      if (CAL_SELECTED_DAY && dayMap[CAL_SELECTED_DAY]) {
+        listEvents = dayMap[CAL_SELECTED_DAY];
+        document.getElementById('calAgendaTitle').textContent = `Jadwal ${CAL_SELECTED_DAY} ${CAL_MONTH_NAMES[CAL_ACTIVE_MONTH]} 2027 (${listEvents.length} Kelas)`;
+        if (showAllBtn) showAllBtn.style.display = 'inline-flex';
+      } else {
+        document.getElementById('calAgendaTitle').textContent = `Jadwal ${CAL_MONTH_NAMES[CAL_ACTIVE_MONTH]} 2027 (${listEvents.length} Kelas)`;
+        if (showAllBtn) showAllBtn.style.display = 'none';
+      }
+
+      if (!listEvents.length) {
+        agendaList.innerHTML = '<div class="empty-state" style="padding:28px 16px;">Belum ada jadwal pelatihan pada bulan ini untuk filter kampus terpilih.</div>';
+        return;
+      }
+
+      agendaList.innerHTML = listEvents.map(c => {
+        const isPyk = c.kampus === 'Payakumbuh';
+        const sisaTxt = c.sisa > 0 ? `Sisa ${c.sisa} kursi` : 'Waitlist';
+        return `
+          <div class="cal-ev-card ${isPyk ? 'pyk' : ''}">
+            <div>
+              <div class="cal-ev-meta">
+                <span class="cal-ev-date">📅 ${esc(c.tanggal)} · ${esc(c.durasi || "2 hari")}</span>
+                <span class="cal-ev-tahun">${esc(formatTahun(c.tahap))}</span>
+                <span style="color:#475569;padding:3px 6px;">${esc(c.kampus)}</span>
+              </div>
+              <div class="cal-ev-title">${esc(c.nama)}</div>
+              <div class="cal-ev-sub">${esc(c.ruangan || 'Ruangan menyusul')} · ${sisaTxt}</div>
+            </div>
+            ${(CURRENT_USER && !isClassAllowedForUser(CURRENT_USER, c))
+              ? `<button class="btn btn-disabled btn-sm" disabled style="flex-shrink:0;">Khusus ${esc(formatTahun(c.tahap))}</button>`
+              : `<button class="btn btn-special-daftar btn-sm" onclick="startClassReg('${esc(c.id)}')" style="flex-shrink:0;"><span class="spark-ic">✦</span>Daftar</button>`}
+          </div>`;
+      }).join('');
     }
 
     function applySettingsAndRender() {
@@ -2060,6 +3245,7 @@
       updateStats();
       renderClasses();
       renderNavAuth();
+      renderTrainingCalendar();
     }
 
     function updateStats() {
@@ -2077,7 +3263,7 @@
           <button class="btn btn-outline btn-sm roll-trigger" onclick="openAuthModal('login')">
             <span class="roll-wrap"><span>Masuk</span><span>Masuk</span></span>
           </button>
-          <button class="btn btn-primary btn-sm roll-trigger" onclick="openAuthModal('register')">
+          <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('register')">
             <span class="roll-wrap"><span>Daftar Akun</span><span>Daftar Akun</span></span>
           </button>`;
         mob.innerHTML = `
@@ -2152,17 +3338,30 @@
         });
       }
 
-      grid.innerHTML = filtered.map((c, idx) => {
+      // Urutkan otomatis: kelas yang bisa diambil / terdaftar di atas, kelas terkunci di bagian bawah
+      const ordered = filtered.slice().sort((a, b) => {
+        const aLocked = Boolean(CURRENT_USER && !isClassAllowedForUser(CURRENT_USER, a) && !myRegMap[a.id]);
+        const bLocked = Boolean(CURRENT_USER && !isClassAllowedForUser(CURRENT_USER, b) && !myRegMap[b.id]);
+        if (aLocked === bLocked) return 0;
+        return aLocked ? 1 : -1;
+      });
+
+      grid.innerHTML = ordered.map((c, idx) => {
         const pct = c.kuota > 0 ? Math.min(100, Math.round((c.terdaftar / c.kuota) * 100)) : 0;
         const cTag = c.kampus === 'Payakumbuh' ? 'tag-pyk' : 'tag-padang';
         const delay = Math.min(idx * 35, 350);
         const myReg = myRegMap[c.id];
+        const isLocked = Boolean(CURRENT_USER && !isClassAllowedForUser(CURRENT_USER, c) && !myReg);
+        const topic = getTopicTheme(c.nama);
         let stTag = '<span class="tag tag-open">Tersedia</span>', barCls = '';
-        let btnHtml = `<button class="btn btn-primary btn-full" onclick="startClassReg('${esc(c.id)}')">Daftar Kelas</button>`;
+        let btnHtml = `<button class="btn btn-special-daftar btn-full" onclick="startClassReg('${esc(c.id)}')"><span class="spark-ic">✦</span>Daftar Pelatihan</button>`;
 
-        if (myReg && myReg.statusDaftar === 'TERDAFTAR') {
+        if (isLocked) {
+          stTag = `<span class="tag tag-locked">🔒 Khusus ${esc(formatTahun(c.tahap))}</span>`;
+          btnHtml = `<button class="btn btn-disabled btn-full" disabled>🔒 Belum Terbuka (${esc(formatTahun(c.tahap))})</button>`;
+        } else if (myReg && myReg.statusDaftar === 'TERDAFTAR') {
           stTag = '<span class="tag tag-open">Sudah Terdaftar</span>';
-          btnHtml = `<button class="btn btn-gold btn-full" onclick="openQrModal('${esc(myReg.kodeTiket)}', '${esc(c.nama)}', '${esc(c.tanggal)} · ${esc(c.ruangan)}')">Terdaftar · Lihat QR Absensi</button>`;
+          btnHtml = `<button class="btn btn-gold btn-full" onclick="openQrModal('${esc(myReg.kodeTiket)}', '${esc(c.nama)}', '${esc(c.tanggal)} · ${esc(c.ruangan || 'Ruangan menyusul')}')">Terdaftar · Lihat QR Absensi</button>`;
         } else if (myReg && myReg.statusDaftar === 'WAITLIST') {
           stTag = '<span class="tag tag-warn">Daftar Tunggu Anda</span>';
           btnHtml = `<button class="btn btn-outline btn-full" onclick="switchView('passport')">Dalam Daftar Tunggu · Cek Passport</button>`;
@@ -2177,12 +3376,13 @@
         }
 
         return `
-          <article class="card" style="animation-delay:${delay}ms;">
+          <article class="card ${topic.cls}${isLocked ? ' card-locked' : ''}" style="animation-delay:${delay}ms;">
             <div>
               <div class="card-top">
-                <span class="tag ${cTag}">Kampus ${esc(c.kampus)} · ${esc(c.tahap)}</span>
+                <span class="tag ${cTag}">Kampus ${esc(c.kampus)} · ${esc(formatTahun(c.tahap))}</span>
                 ${stTag}
               </div>
+              <div class="topic-badge">${esc(topic.label)}</div>
               <h3>${esc(c.nama)}</h3>
               <ul class="meta-list">
                 <li>
@@ -2191,7 +3391,7 @@
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span><strong>Ruangan:</strong> ${esc(c.ruangan)}</span>
+                  <span><strong>Ruangan:</strong> ${esc(c.ruangan || 'Ruangan menyusul')}</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -2210,18 +3410,43 @@
       }).join('');
     }
 
+    function saveBrowserPassword(nim, password, nama) {
+      try {
+        if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+          const cred = new PasswordCredential({ id: nim, password: password, name: nama || nim });
+          navigator.credentials.store(cred).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function checkPasswordMatch() {
+      const p1 = document.getElementById('rPass').value;
+      const p2 = document.getElementById('rPassConfirm').value;
+      const hint = document.getElementById('passMatchHint');
+      if (!hint) return;
+      if (!p2) { hint.textContent = ''; return; }
+      if (p1 === p2) {
+        hint.textContent = 'Kata sandi cocok.';
+        hint.style.color = '#059669';
+      } else {
+        hint.textContent = 'Konfirmasi kata sandi belum sama.';
+        hint.style.color = '#DC2626';
+      }
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
       const errBox = document.getElementById('authError'), btn = document.getElementById('loginBtn');
+      const nimVal = document.getElementById('lNim').value.trim();
+      const passVal = document.getElementById('lPass').value;
       errBox.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memverifikasi...';
       try {
-        const res = await window.callStpApi('loginStudent', {
-          nim: document.getElementById('lNim').value.trim(),
-          password: document.getElementById('lPass').value
-        });
+        const res = await window.callStpApi('loginStudent', { nim: nimVal, password: passVal });
         if (!res.ok) { errBox.textContent = res.message; errBox.style.display = 'block'; return; }
+        saveBrowserPassword(nimVal, passVal, res.student && res.student.nama);
         closeAuthModal();
         onAuthSuccess(res.student, res.passport);
+        showWelcomeBurst(res.student);
       } catch (err) {
         errBox.textContent = err.message; errBox.style.display = 'block';
       } finally {
@@ -2234,8 +3459,17 @@
       const errBox = document.getElementById('authError'), btn = document.getElementById('regAccBtn');
       errBox.style.display = 'none';
       const nimVal = document.getElementById('rNim').value.trim();
+      const passVal = document.getElementById('rPass').value;
+      const passConfirmVal = document.getElementById('rPassConfirm').value;
       const dec = decodeNimClient(nimVal);
       if (!dec.ok) { errBox.textContent = dec.message; errBox.style.display = 'block'; return; }
+      if (passVal.length < 6) { errBox.textContent = 'Kata sandi minimal 6 karakter.'; errBox.style.display = 'block'; return; }
+      if (passVal !== passConfirmVal) {
+        errBox.textContent = 'Kata sandi dan konfirmasi kata sandi tidak sama. Silakan periksa kembali.';
+        errBox.style.display = 'block';
+        document.getElementById('rPassConfirm').focus();
+        return;
+      }
 
       btn.disabled = true; btn.textContent = 'Membuat akun...';
       try {
@@ -2244,15 +3478,17 @@
           nama: document.getElementById('rNama').value.trim(),
           email: document.getElementById('rEmail').value.trim(),
           wa: document.getElementById('rWa').value.trim(),
-          password: document.getElementById('rPass').value
+          password: passVal
         });
         if (!res.ok) { errBox.textContent = res.message; errBox.style.display = 'block'; return; }
+        saveBrowserPassword(nimVal, passVal, res.student && res.student.nama);
         closeAuthModal();
         onAuthSuccess(res.student, res.passport);
+        showWelcomeBurst(res.student);
       } catch (err) {
         errBox.textContent = err.message; errBox.style.display = 'block';
       } finally {
-        btn.disabled = false; btn.textContent = 'Buat Akun dan Masuk';
+        btn.disabled = false; btn.innerHTML = '<span class="spark-ic">✦</span>Buat Akun dan Masuk';
       }
     }
 
@@ -2527,7 +3763,7 @@
           <div class="history-item ${cls}">
             <div class="history-head">
               <div>
-                <span class="tag tag-padang">${esc(it.tahap)} · ${esc(it.kodeTiket)}</span>
+                <span class="tag tag-padang">${esc(formatTahun(it.tahap))} · ${esc(it.kodeTiket)}</span>
                 <h4 style="font-size:17px; color:var(--ink); margin-top:8px;">${esc(it.namaPelatihan)}</h4>
                 <div style="font-size:13px; color:var(--muted); margin-top:2px;">${esc(it.tanggal)} · ${esc(it.ruangan)}</div>
               </div>
@@ -2676,7 +3912,7 @@
       const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       const logoAbs = new URL('assets/logo-unand.png', window.location.href).href;
       const rowsHtml = items.length ? items.map((it, i) => `
-        <tr><td style="text-align:center;">${i + 1}</td><td><strong>${esc(it.namaPelatihan)}</strong><br/><span style="font-size:10.5px;color:#555;">${esc(it.tahap)} · Tiket ${esc(it.kodeTiket)}</span></td><td>${esc(it.tanggal)}<br/><span style="font-size:10.5px;color:#555;">${esc(it.ruangan)}</span></td><td style="text-align:center;">${esc(it.kehadiran)}</td><td style="text-align:center;font-weight:bold;">${esc(it.nilaiProyek)}</td><td style="text-align:center;">${esc(it.predikat)}</td><td style="text-align:center;font-weight:bold;">${esc(it.statusLulus)}</td></tr>
+        <tr><td style="text-align:center;">${i + 1}</td><td><strong>${esc(it.namaPelatihan)}</strong><br/><span style="font-size:10.5px;color:#555;">${esc(formatTahun(it.tahap))} · Tiket ${esc(it.kodeTiket)}</span></td><td>${esc(it.tanggal)}<br/><span style="font-size:10.5px;color:#555;">${esc(it.ruangan)}</span></td><td style="text-align:center;">${esc(it.kehadiran)}</td><td style="text-align:center;font-weight:bold;">${esc(it.nilaiProyek)}</td><td style="text-align:center;">${esc(it.predikat)}</td><td style="text-align:center;font-weight:bold;">${esc(it.statusLulus)}</td></tr>
       `).join('') : '<tr><td colspan="7" style="text-align:center;padding:18px;">Belum ada riwayat pelatihan</td></tr>';
 
       const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${esc(docFileTitle)}</title>
@@ -3438,6 +4674,50 @@
       resBox.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    
+    /* ===== SCROLL COLOR PLAY & TOP PROGRESS BAR ===== */
+    (function initScrollColorPlay() {
+      if (!document.getElementById('scrollColorBar')) {
+        const bar = document.createElement('div');
+        bar.id = 'scrollColorBar';
+        document.body.appendChild(bar);
+      }
+      function updateScrollBar() {
+        const bar = document.getElementById('scrollColorBar');
+        if (!bar) return;
+        const h = document.documentElement;
+        const max = Math.max(1, h.scrollHeight - h.clientHeight);
+        bar.style.width = Math.min(100, Math.round((window.scrollY / max) * 100)) + '%';
+      }
+      window.addEventListener('scroll', updateScrollBar, { passive: true });
+      updateScrollBar();
+
+      const homeView = document.getElementById('homeView');
+      if (!homeView) return;
+      const moods = ['default', 'indigo', 'amber', 'teal', 'rose', 'indigo', 'teal'];
+      const secs = Array.from(homeView.querySelectorAll('section'));
+      secs.forEach((sec, i) => sec.setAttribute('data-mood', moods[i] || 'teal'));
+
+      function updateScrollMood() {
+        if (ACTIVE_VIEW !== 'home') {
+          document.body.setAttribute('data-scroll-mood', 'default');
+          return;
+        }
+        const mid = window.innerHeight * 0.45;
+        let activeMood = 'default';
+        for (let i = 0; i < secs.length; i++) {
+          const r = secs[i].getBoundingClientRect();
+          if (r.top <= mid && r.bottom >= mid * 0.35) {
+            activeMood = secs[i].getAttribute('data-mood') || 'default';
+          }
+        }
+        document.body.setAttribute('data-scroll-mood', activeMood);
+      }
+      window.addEventListener('scroll', updateScrollMood, { passive: true });
+      window.addEventListener('resize', updateScrollMood, { passive: true });
+      updateScrollMood();
+    })();
 
     initApp();
   </script>
