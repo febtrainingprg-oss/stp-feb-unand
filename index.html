@@ -1290,6 +1290,69 @@
       .assess-shell { padding: 24px 18px; }
       .profile-grid, .chip-grid { grid-template-columns: 1fr; }
     }
+  
+    /* ===== INLINE QR TICKET CARD (PASSPORT & CATALOG) ===== */
+    .passport-qr-box {
+      display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 14px 16px;
+      background: #FAFAF7; border: 1px dashed var(--unand-dark); border-radius: 14px; flex-wrap: wrap;
+    }
+    .passport-qr-thumb {
+      width: 112px; height: 112px; border-radius: 10px; border: 1px solid var(--line);
+      background: #fff; padding: 6px; cursor: pointer; flex-shrink: 0; transition: transform .2s ease;
+    }
+    .passport-qr-thumb:hover { transform: scale(1.04); }
+    .passport-qr-info { flex: 1; min-width: 180px; }
+    .passport-qr-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--unand-dark); margin-bottom: 4px;
+    }
+    .passport-qr-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px;
+      font-weight: 700; color: var(--ink); letter-spacing: .04em; margin-bottom: 4px;
+    }
+    .passport-qr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+
+  
+    /* ===== REKOMENDASI PELATIHAN LANJUTAN (LEARNING PATHWAY) ===== */
+    .pathway-box {
+      margin: 26px 0 30px; padding: 24px; border-radius: 18px;
+      background: linear-gradient(135deg, #F4F9F5 0%, #FDFBF5 100%);
+      border: 1px solid #D8E6DC;
+    }
+    .pathway-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .pathway-kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--unand-dark); margin-bottom: 4px;
+    }
+    .pathway-head h3 { font-size: 22px; color: var(--ink); font-weight: 600; margin: 0; }
+    .pathway-head p { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+    .pathway-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+    }
+    .pathway-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .pathway-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 35, 25, .07); }
+    .pathway-from {
+      font-size: 11.5px; color: var(--unand-mid); font-weight: 600; margin-bottom: 6px;
+    }
+    .pathway-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 6px; line-height: 1.35; }
+    .pathway-reason { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+    .pathway-meta {
+      font-size: 12px; color: var(--ink-soft); background: #F8F9FA; border-radius: 8px;
+      padding: 8px 10px; line-height: 1.45;
+    }
+    .pathway-lock-note {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      color: #8A5A00; background: #FFF7E0; border: 1px solid #F3DC9B; padding: 7px 11px;
+      border-radius: 999px;
+    }
+
   </style>
 </head>
 <body>
@@ -1615,7 +1678,8 @@
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <div id="pMandatoryBadge"></div>
-              <button class="btn btn-gold btn-sm" onclick="printPassport()">Cetak PDF Passport</button>
+              <button class="btn btn-gold btn-sm" id="btnPrintInterim" onclick="printPassport('interim')">Kartu Hasil Sementara (PDF)</button>
+              <button class="btn btn-hero-ghost btn-sm" id="btnPrintOfficial" onclick="printPassport('official')" disabled title="FEB Competency Passport resmi terbuka saat Tahun 4">Competency Passport (Terkunci · Tahun 4)</button>
               <button class="btn btn-hero-ghost btn-sm" onclick="openChangePassModal()">Ganti Kata Sandi</button>
             </div>
           </div>
@@ -1626,6 +1690,8 @@
             <div class="kpi-card"><div class="lbl">Rata-Rata Nilai Proyek</div><div class="val" id="kpiNilai">-</div></div>
             <div class="kpi-card"><div class="lbl">Angkatan dan Jalur</div><div class="val" id="kpiAngkatan" style="font-size:20px;">-</div></div>
           </div>
+
+          <div id="pathwaySection" class="pathway-box" style="display:none;"></div>
 
           <div class="sec-head">
             <h2>Riwayat Pelatihan dan Penilaian</h2>
@@ -2078,14 +2144,29 @@
         return;
       }
 
+      const myRegMap = {};
+      if (CURRENT_USER && CURRENT_PASSPORT && Array.isArray(CURRENT_PASSPORT.items)) {
+        CURRENT_PASSPORT.items.forEach(it => {
+          if (it.statusDaftar === 'BATAL') return;
+          if (!myRegMap[it.idKelas] || it.statusDaftar === 'TERDAFTAR') myRegMap[it.idKelas] = it;
+        });
+      }
+
       grid.innerHTML = filtered.map((c, idx) => {
         const pct = c.kuota > 0 ? Math.min(100, Math.round((c.terdaftar / c.kuota) * 100)) : 0;
         const cTag = c.kampus === 'Payakumbuh' ? 'tag-pyk' : 'tag-padang';
         const delay = Math.min(idx * 35, 350);
+        const myReg = myRegMap[c.id];
         let stTag = '<span class="tag tag-open">Tersedia</span>', barCls = '';
         let btnHtml = `<button class="btn btn-primary btn-full" onclick="startClassReg('${esc(c.id)}')">Daftar Kelas</button>`;
 
-        if (c.statusBuka !== 'BUKA') {
+        if (myReg && myReg.statusDaftar === 'TERDAFTAR') {
+          stTag = '<span class="tag tag-open">Sudah Terdaftar</span>';
+          btnHtml = `<button class="btn btn-gold btn-full" onclick="openQrModal('${esc(myReg.kodeTiket)}', '${esc(c.nama)}', '${esc(c.tanggal)} · ${esc(c.ruangan)}')">Terdaftar · Lihat QR Absensi</button>`;
+        } else if (myReg && myReg.statusDaftar === 'WAITLIST') {
+          stTag = '<span class="tag tag-warn">Daftar Tunggu Anda</span>';
+          btnHtml = `<button class="btn btn-outline btn-full" onclick="switchView('passport')">Dalam Daftar Tunggu · Cek Passport</button>`;
+        } else if (c.statusBuka !== 'BUKA') {
           stTag = '<span class="tag tag-full">Ditutup</span>'; barCls = 'full';
           btnHtml = '<button class="btn btn-disabled btn-full" disabled>Pendaftaran Ditutup</button>';
         } else if (c.sisa <= 0) {
@@ -2212,6 +2293,188 @@
       renderNavAuth(); updateStats(); renderClasses(); renderPassportView(); switchView('home');
     }
 
+
+    /* ===== REKOMENDASI PELATIHAN LANJUTAN ANTAR TAHAP (0 BEBAN DB) ===== */
+    const PROGRESSION_PATHWAYS = {
+      'Basic Office Application': [
+        { topic: 'Advanced Excel for Business and Economics', targetTahap: 'Tahap II', reason: 'Naik level dari dasar pengolah angka ke fungsi bisnis lanjutan, pivot table, dan dashboard interaktif.' },
+        { topic: 'Business Data Analytics', targetTahap: 'Tahap II', reason: 'Mengubah kemampuan olah tabel dasar menjadi analisis data bisnis yang siap dipakai mengambil keputusan.' }
+      ],
+      'Academic Integrity and AI Literacy': [
+        { topic: 'Research and Survey Skills', targetTahap: 'Tahap II', reason: 'Melanjutkan literasi akademik dan AI ke perancangan riset empiris, instrumen survei, dan validasi data.' },
+        { topic: 'Business Data Analytics', targetTahap: 'Tahap II', reason: 'Mempraktikkan pengolahan data bisnis secara etis, terukur, dan berbasis bukti.' }
+      ],
+      'Critical Thinking and Problem Solving': [
+        { topic: 'Business Data Analytics', targetTahap: 'Tahap II', reason: 'Menggabungkan kerangka berpikir kritis Anda dengan analisis data kuantitatif untuk studi kasus bisnis.' },
+        { topic: 'Research and Survey Skills', targetTahap: 'Tahap II', reason: 'Mengubah rumusan masalah menjadi desain penelitian dan survei lapangan yang runtut.' }
+      ],
+      'Financial Literacy': [
+        { topic: 'Financial Reporting and Business Analysis', targetTahap: 'Tahap II', reason: 'Melanjutkan fondasi literasi keuangan ke pembacaan laporan keuangan dan evaluasi kinerja perusahaan.' },
+        { topic: 'Advanced Excel for Business and Economics', targetTahap: 'Tahap II', reason: 'Membekali keterampilan pemodelan keuangan dan analisis sensitivitas langsung di Excel.' }
+      ],
+      'Islamic Financial Literacy': [
+        { topic: 'Financial Reporting and Business Analysis', targetTahap: 'Tahap II', reason: 'Memperdalam analisis laporan keuangan dan kelayakan bisnis sebagai kelanjutan literasi keuangan syariah.' },
+        { topic: 'Research and Survey Skills', targetTahap: 'Tahap II', reason: 'Mengasah kemampuan riset pasar dan perilaku konsumen keuangan berbasis survei.' }
+      ],
+      'Teamwork and Leadership Fundamentals': [
+        { topic: 'Digital Marketing Fundamentals', targetTahap: 'Tahap II', reason: 'Menerapkan kolaborasi tim dalam merancang kampanye digital, pemetaan audiens, dan eksekusi pasar.' },
+        { topic: 'Business Data Analytics', targetTahap: 'Tahap II', reason: 'Memperkuat kepemimpinan tim dengan kemampuan mengambil keputusan berbasis data.' }
+      ],
+      'Teknik Presentasi (Effective Communication and Presentation)': [
+        { topic: 'Digital Marketing Fundamentals', targetTahap: 'Tahap II', reason: 'Mengembangkan keterampilan komunikasi persuasif menjadi strategi konten dan pemasaran digital.' },
+        { topic: 'Research and Survey Skills', targetTahap: 'Tahap II', reason: 'Melatih penyajian hasil riset dan survei secara meyakinkan di hadapan audiens.' }
+      ],
+      'Advanced Excel for Business and Economics': [
+        { topic: 'Business Data Analytics Applied Project', targetTahap: 'Tahap III', reason: 'Menerapkan kemampuan Excel lanjutan ke proyek analisis data bisnis end-to-end berstandar industri.' },
+        { topic: 'Financial Reporting and Data Analytics for Accounting', targetTahap: 'Tahap III', reason: 'Mengintegrasikan olah data lanjutan dengan analitik pelaporan keuangan dan akuntansi.' }
+      ],
+      'Business Data Analytics': [
+        { topic: 'Business Data Analytics Applied Project', targetTahap: 'Tahap III', reason: 'Langkah langsung dari fondasi analitik ke pengerjaan proyek data bisnis nyata dan portofolio.' },
+        { topic: 'Statistical Software Application', targetTahap: 'Tahap III', reason: 'Memperkuat pengujian statistik dengan perangkat lunak olah data untuk riset dan skripsi.' }
+      ],
+      'Digital Marketing Fundamentals': [
+        { topic: 'Digital Marketing Professional', targetTahap: 'Tahap III', reason: 'Naik ke level profesional untuk optimasi iklan, analitik performa kampanye, dan strategi konversi.' },
+        { topic: 'Project Management', targetTahap: 'Tahap III', reason: 'Membekali pengelolaan jadwal, anggaran, dan tim kampanye secara profesional.' }
+      ],
+      'Financial Reporting and Business Analysis': [
+        { topic: 'Financial Reporting and Data Analytics for Accounting', targetTahap: 'Tahap III', reason: 'Lanjutan langsung ke analitik laporan keuangan berbasis data untuk audit dan pengambilan keputusan.' },
+        { topic: 'Business Data Analytics Applied Project', targetTahap: 'Tahap III', reason: 'Memperluas analisis kinerja bisnis melalui proyek data terapan lintas fungsi.' }
+      ],
+      'Research and Survey Skills': [
+        { topic: 'Applied Economic Data Analysis and Survey Research', targetTahap: 'Tahap III', reason: 'Melanjutkan desain survei Tahap II ke analisis data ekonomi terapan yang siap untuk tugas akhir.' },
+        { topic: 'Statistical Software Application', targetTahap: 'Tahap III', reason: 'Menguasai aplikasi statistik untuk mengolah kuesioner dan pengujian hipotesis secara akurat.' }
+      ],
+      'Advanced Excel & Business Data Analytics': [
+        { topic: 'Applied Economic Data Analysis & Statistical Software', targetTahap: 'Lintas Tahap', reason: 'Melengkapi analitik bisnis dengan pengolahan data ekonomi dan perangkat lunak statistik.' },
+        { topic: 'HR Management & Project Management Essentials', targetTahap: 'Lintas Tahap', reason: 'Menyeimbangkan keahlian data dengan kemampuan mengelola proyek dan sumber daya manusia.' }
+      ],
+      'Applied Economic Data Analysis & Statistical Software': [
+        { topic: 'Advanced Excel & Business Data Analytics', targetTahap: 'Lintas Tahap', reason: 'Memperkaya kemampuan statistik dengan penyajian dashboard bisnis interaktif di Excel.' },
+        { topic: 'Digital Marketing Professional', targetTahap: 'Lintas Tahap', reason: 'Mengaplikasikan ketajaman analisis data ke strategi pemasaran digital yang terukur.' }
+      ],
+      'Digital Marketing Professional': [
+        { topic: 'HR Management & Project Management Essentials', targetTahap: 'Lintas Tahap', reason: 'Menguatkan eksekusi kampanye digital dengan manajemen proyek dan koordinasi tim.' },
+        { topic: 'Advanced Excel & Business Data Analytics', targetTahap: 'Lintas Tahap', reason: 'Meningkatkan kemampuan membaca metrik kampanye dan ROI berbasis data.' }
+      ],
+      'HR Management & Project Management Essentials': [
+        { topic: 'Advanced Excel & Business Data Analytics', targetTahap: 'Lintas Tahap', reason: 'Mendukung pengelolaan tim dan proyek dengan analitik kinerja berbasis data.' },
+        { topic: 'Digital Marketing Professional', targetTahap: 'Lintas Tahap', reason: 'Memperluas portofolio kompetensi ke strategi pertumbuhan bisnis dan pemasaran digital.' }
+      ]
+    };
+
+    function stripClassSuffix_(name) {
+      return String(name || '').replace(/\s*\(Kelas\s*\d+\)\s*$/i, '').trim();
+    }
+
+    function renderPathwayRecommendations(student, items) {
+      const box = document.getElementById('pathwaySection');
+      if (!box) return;
+      const activeItems = (items || []).filter(it => it.statusDaftar !== 'BATAL');
+      if (!activeItems.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+
+      const takenTopics = new Set(activeItems.map(it => stripClassSuffix_(it.namaPelatihan).toLowerCase()));
+      const expectedTahap = student.tahunStudi === 'Tahun 1' ? 'Tahap I'
+        : (student.tahunStudi === 'Tahun 2' ? 'Tahap II' : 'Tahap III');
+
+      const recs = [];
+      const seenTopics = new Set();
+
+      // Prioritaskan pelatihan yang sudah LULUS lebih dulu, lalu yang TERDAFTAR
+      const sortedHistory = activeItems.slice().sort((a, b) => {
+        const scoreA = a.statusLulus === 'LULUS' ? 2 : (a.statusDaftar === 'TERDAFTAR' ? 1 : 0);
+        const scoreB = b.statusLulus === 'LULUS' ? 2 : (b.statusDaftar === 'TERDAFTAR' ? 1 : 0);
+        return scoreB - scoreA;
+      });
+
+      sortedHistory.forEach(it => {
+        const baseName = stripClassSuffix_(it.namaPelatihan);
+        const nextList = PROGRESSION_PATHWAYS[baseName];
+        if (!nextList) return;
+        nextList.forEach(nextItem => {
+          const key = nextItem.topic.toLowerCase();
+          if (takenTopics.has(key) || seenTopics.has(key)) return;
+          seenTopics.add(key);
+          recs.push({
+            fromName: baseName,
+            fromTahap: it.tahap,
+            fromLulus: it.statusLulus === 'LULUS',
+            topic: nextItem.topic,
+            targetTahap: nextItem.targetTahap,
+            reason: nextItem.reason
+          });
+        });
+      });
+
+      if (!recs.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+
+      const topRecs = recs.slice(0, 3);
+      const cardsHtml = topRecs.map(r => {
+        const matchingClasses = ALL_CLASSES.filter(c =>
+          c.kampus === student.kampus &&
+          c.tahap === r.targetTahap &&
+          stripClassSuffix_(c.nama).toLowerCase() === r.topic.toLowerCase()
+        );
+        const liveCls = matchingClasses.find(c => c.statusBuka === 'BUKA' && c.sisa > 0) || matchingClasses[0] || null;
+        const canRegisterNow = (r.targetTahap === 'Lintas Tahap') || (r.targetTahap === expectedTahap);
+        const targetYearLabel = r.targetTahap === 'Tahap II' ? 'Tahun 2' : (r.targetTahap === 'Tahap III' ? 'Tahun 3+' : 'Semua Tahun');
+
+        let actionHtml = '';
+        if (canRegisterNow && liveCls && liveCls.statusBuka === 'BUKA') {
+          const btnLabel = liveCls.sisa > 0 ? 'Daftar Kelas Lanjutan' : 'Masuk Daftar Tunggu';
+          actionHtml = `<button class="btn btn-primary btn-sm" onclick="startClassReg('${esc(liveCls.id)}')">${btnLabel}</button>`;
+        } else if (!canRegisterNow) {
+          actionHtml = `<span class="pathway-lock-note">Terbuka saat masuk ${targetYearLabel} (${esc(r.targetTahap)})</span>`;
+        } else {
+          actionHtml = `<button class="btn btn-outline btn-sm" onclick="switchView('catalog')">Lihat di Katalog</button>`;
+        }
+
+        const metaLine = liveCls
+          ? `${esc(liveCls.tanggal)} · ${esc(liveCls.ruangan)} · Sisa ${liveCls.sisa}/${liveCls.kuota} kursi`
+          : `Program ${esc(r.targetTahap)} · Kampus ${esc(student.kampus)}`;
+
+        return `
+          <div class="pathway-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <span class="tag tag-padang">${esc(r.targetTahap)} · ${targetYearLabel}</span>
+                ${r.fromLulus ? '<span class="tag tag-open">Lanjutan Lulus</span>' : '<span class="tag tag-warn">Peta Lanjutan</span>'}
+              </div>
+              <div class="pathway-from">Lanjutan dari: ${esc(r.fromName)}</div>
+              <h4 class="pathway-title">${esc(r.topic)}</h4>
+              <p class="pathway-reason">${esc(r.reason)}</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="pathway-meta">${metaLine}</div>
+              <div>${actionHtml}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const subtitleText = student.tahunStudi === 'Tahun 1'
+        ? 'Peta pelatihan Tahap II yang paling nyambung untuk Anda ambil saat naik ke Tahun 2 berdasarkan riwayat Tahun 1.'
+        : 'Pelatihan lanjutan yang direkomendasikan otomatis berdasarkan kelas yang sudah Anda ikuti sebelumnya.';
+
+      box.innerHTML = `
+        <div class="pathway-head">
+          <div>
+            <div class="pathway-kicker">Jalur Kompetensi Bertahap</div>
+            <h3>Rekomendasi Pelatihan Lanjutan Anda</h3>
+            <p>${subtitleText}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openAssessment()">Uji Minat Ulang</button>
+        </div>
+        <div class="pathway-grid">${cardsHtml}</div>`;
+      box.style.display = 'block';
+    }
+
     function renderPassportView() {
       const gate = document.getElementById('passportGate'), content = document.getElementById('passportContent');
       if (!CURRENT_USER) { gate.style.display = 'block'; content.style.display = 'none'; return; }
@@ -2225,11 +2488,32 @@
         ? '<span class="tag tag-open" style="padding:6px 12px;">Kewajiban 2027 Terpenuhi</span>'
         : '<span class="tag tag-warn" style="padding:6px 12px;">Belum Daftar 2027</span>';
 
+      const unlockedPassport = isPassportUnlocked_(s);
+      const btnOfficial = document.getElementById('btnPrintOfficial');
+      if (btnOfficial) {
+        if (unlockedPassport) {
+          btnOfficial.disabled = false;
+          btnOfficial.className = 'btn btn-primary btn-sm';
+          btnOfficial.style.opacity = '1';
+          btnOfficial.style.cursor = 'pointer';
+          btnOfficial.textContent = 'Cetak Competency Passport (PDF)';
+          btnOfficial.title = 'Cetak dokumen resmi FEB Competency Passport';
+        } else {
+          btnOfficial.disabled = true;
+          btnOfficial.className = 'btn btn-hero-ghost btn-sm';
+          btnOfficial.style.opacity = '0.55';
+          btnOfficial.style.cursor = 'not-allowed';
+          btnOfficial.textContent = 'Competency Passport (Terkunci · Tahun 4)';
+          btnOfficial.title = 'Terbuka otomatis saat mahasiswa memasuki Tahun 4';
+        }
+      }
+
       document.getElementById('kpiTotal').textContent = sum.totalDiikuti || 0;
       document.getElementById('kpiLulus').textContent = sum.totalLulus || 0;
       document.getElementById('kpiNilai').textContent = sum.rataNilai !== undefined ? sum.rataNilai : '-';
       document.getElementById('kpiAngkatan').textContent = `${s.angkatan} (${s.jalurMasuk})`;
 
+      renderPathwayRecommendations(s, p.items || []);
       const list = document.getElementById('historyList');
       if (!p.items || !p.items.length) {
         list.innerHTML = `<div class="empty-state">Belum ada riwayat pelatihan. Klik <strong>Daftar Pelatihan Baru</strong> untuk memilih kelas Kampus ${esc(s.kampus)}</div>`;
@@ -2255,9 +2539,29 @@
               <div><div class="m-l">Predikat Capaian</div><div class="m-v">${esc(it.predikat)}</div></div>
             </div>
             ${it.catatanInstruktur ? `<div class="inst-note"><strong>Catatan Instruktur:</strong> ${esc(it.catatanInstruktur)}</div>` : ''}
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${it.statusDaftar === 'TERDAFTAR' ? `<button class="btn btn-outline btn-sm" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan)}')">Tampilkan QR Absensi</button>` : ''}${it.linkSertifikat ? `<a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Unduh Sertifikat</a>` : ''}</div>
+            ${it.statusDaftar === 'TERDAFTAR' ? `
+              <div class="passport-qr-box">
+                <img class="passport-qr-thumb" src="${getQrImgUrl(it.kodeTiket, 220)}" onerror="this.onerror=null;this.src='${getQrFallbackUrl(it.kodeTiket, 220)}';" alt="QR Absensi ${esc(it.kodeTiket)}" title="Klik untuk memperbesar QR" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan)}')" />
+                <div class="passport-qr-info">
+                  <div class="passport-qr-label">Tiket QR Absensi Siap Scan</div>
+                  <div class="passport-qr-code">${esc(it.kodeTiket)}</div>
+                  <div class="passport-qr-hint">Tunjukkan langsung ke panitia saat masuk ruangan tanpa perlu membuka email</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan)}')">Perbesar QR</button>
+                    ${it.linkSertifikat ? `<a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Unduh Sertifikat</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            ` : (it.linkSertifikat ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Unduh Sertifikat</a></div>` : '')}
           </div>`;
       }).join('');
+    }
+
+    function getUserClassReg(idKelas) {
+      if (!CURRENT_USER || !CURRENT_PASSPORT || !Array.isArray(CURRENT_PASSPORT.items)) return null;
+      return CURRENT_PASSPORT.items.find(it => it.idKelas === idKelas && it.statusDaftar === 'TERDAFTAR')
+        || CURRENT_PASSPORT.items.find(it => it.idKelas === idKelas && it.statusDaftar === 'WAITLIST')
+        || null;
     }
 
     function startClassReg(idKelas) {
@@ -2269,6 +2573,11 @@
         const err = document.getElementById('authError');
         err.textContent = 'Silakan masuk atau buat akun dengan NIM terlebih dahulu untuk mendaftar kelas "' + cls.nama + '"';
         err.style.display = 'block';
+        return;
+      }
+      const existingReg = getUserClassReg(idKelas);
+      if (existingReg && existingReg.statusDaftar === 'TERDAFTAR') {
+        openQrModal(existingReg.kodeTiket, cls.nama, cls.tanggal + ' · ' + cls.ruangan);
         return;
       }
       openConfirmModal(cls);
@@ -2346,20 +2655,35 @@
       } finally { btn.disabled = false; }
     }
 
-    function printPassport() {
+    function isPassportUnlocked_(s) {
+      if (!s) return false;
+      if (typeof s.tahunKe === 'number' && s.tahunKe >= 4) return true;
+      const m = String(s.tahunStudi || '').match(/\d+/);
+      return m ? parseInt(m[0], 10) >= 4 : false;
+    }
+
+    function printPassport(mode) {
       if (!CURRENT_USER || !CURRENT_PASSPORT) return;
+      const docMode = mode === 'official' ? 'official' : 'interim';
       const s = CURRENT_USER, items = CURRENT_PASSPORT.items || [], sum = CURRENT_PASSPORT.summary || {};
+      if (docMode === 'official' && !isPassportUnlocked_(s)) return;
+      const isOfficial = docMode === 'official';
+      const docTitle = isOfficial ? 'FEB COMPETENCY PASSPORT' : 'KARTU HASIL SEMENTARA PELATIHAN (STP)';
+      const docSub = isOfficial
+        ? 'Dokumen Resmi Rekapitulasi Kompetensi Akhir Mahasiswa (Tahun 4+)'
+        : 'Dokumen Sementara Progres Pelatihan · FEB Competency Passport Resmi Terbuka pada Tahun 4';
+      const docFileTitle = isOfficial ? ('FEB Competency Passport ' + s.nim) : ('Kartu Hasil Sementara STP ' + s.nim);
       const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       const logoAbs = new URL('assets/logo-unand.png', window.location.href).href;
       const rowsHtml = items.length ? items.map((it, i) => `
         <tr><td style="text-align:center;">${i + 1}</td><td><strong>${esc(it.namaPelatihan)}</strong><br/><span style="font-size:10.5px;color:#555;">${esc(it.tahap)} · Tiket ${esc(it.kodeTiket)}</span></td><td>${esc(it.tanggal)}<br/><span style="font-size:10.5px;color:#555;">${esc(it.ruangan)}</span></td><td style="text-align:center;">${esc(it.kehadiran)}</td><td style="text-align:center;font-weight:bold;">${esc(it.nilaiProyek)}</td><td style="text-align:center;">${esc(it.predikat)}</td><td style="text-align:center;font-weight:bold;">${esc(it.statusLulus)}</td></tr>
       `).join('') : '<tr><td colspan="7" style="text-align:center;padding:18px;">Belum ada riwayat pelatihan</td></tr>';
 
-      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>FEB Competency Passport ${esc(s.nim)}</title>
+      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${esc(docFileTitle)}</title>
       <style>@page{size:A4;margin:16mm;}body{font-family:Arial,sans-serif;color:#111;line-height:1.45;margin:0;}.kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #0B3D26;padding-bottom:10px;margin-bottom:16px;}.kop img{height:64px;}.kop .univ{font-size:12px;font-weight:bold;color:#0B3D26;letter-spacing:0.6px;}.kop .fak{font-size:16px;font-weight:800;color:#111;margin:2px 0;}.kop .sub{font-size:11px;color:#444;}.title{text-align:center;margin:12px 0 16px;}.title h2{font-size:15.5px;margin:0;color:#0B3D26;letter-spacing:0.6px;}.bio{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px;}.bio td{padding:3px 5px;}table.data{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px;}table.data th,table.data td{border:1px solid #374151;padding:6px 5px;}table.data th{background:#0B3D26;color:#fff;}.summary{display:flex;justify-content:space-between;background:#F6F7F5;border:1px solid #D1D5DB;padding:9px 12px;font-size:11.5px;margin-bottom:24px;}.sign-wrap{display:flex;justify-content:flex-end;}.sign-box{width:270px;font-size:12px;}.sp{height:58px;}.no-print{text-align:right;margin-bottom:10px;}@media print{.no-print{display:none;}}</style></head><body>
       <div class="no-print"><button onclick="window.print()" style="padding:8px 16px;background:#0B3D26;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Cetak / Simpan PDF</button></div>
       <div class="kop"><img src="${logoAbs}" alt="Unand"/><div><div class="univ">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI · UNIVERSITAS ANDALAS</div><div class="fak">FAKULTAS EKONOMI DAN BISNIS</div><div class="sub">Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program</div></div></div>
-      <div class="title"><h2>FEB COMPETENCY PASSPORT</h2></div>
+      <div class="title"><h2>${docTitle}</h2><div style="font-size:11px;color:#555;margin-top:4px;">${docSub}</div></div>
       <table class="bio">
         <tr><td>Nama Mahasiswa</td><td>: <strong>${esc(s.nama)}</strong></td><td>Kampus</td><td>: <strong>Kampus ${esc(s.kampus)}</strong></td></tr>
         <tr><td>NIM</td><td>: <strong>${esc(s.nim)}</strong></td><td>Program Studi</td><td>: <strong>${esc(s.prodi)}</strong></td></tr>
@@ -2373,10 +2697,20 @@
       if (win) { win.document.open(); win.document.write(html); win.document.close(); }
     }
 
+    function getQrImgUrl(kode, size) {
+      const s = size || 240;
+      return 'https://api.qrserver.com/v1/create-qr-code/?size=' + s + 'x' + s + '&margin=8&data=' + encodeURIComponent(kode);
+    }
+    function getQrFallbackUrl(kode, size) {
+      const s = size || 240;
+      return 'https://quickchart.io/qr?size=' + s + '&margin=2&text=' + encodeURIComponent(kode);
+    }
     function openQrModal(kode, namaKelas, jadwal) {
       document.getElementById('qrModalCode').textContent = kode;
       document.getElementById('qrClassInfo').innerHTML = '<strong>' + esc(namaKelas) + '</strong><br/>' + esc(jadwal);
-      document.getElementById('qrModalImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=' + encodeURIComponent(kode);
+      const img = document.getElementById('qrModalImg');
+      img.onerror = function() { this.onerror = null; this.src = getQrFallbackUrl(kode, 240); };
+      img.src = getQrImgUrl(kode, 240);
       document.getElementById('qrModal').classList.add('open');
     }
 
