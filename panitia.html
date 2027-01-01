@@ -3,174 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scanner Absensi QR Panitia - STP FEB Unand 2027</title>
+  <title>Scanner Panitia | STP FEB UNAND 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --unand: #0B462B; --unand-dark: #07301D; --unand-mid: #126640; --unand-soft: #ECF5F0;
-      --gold: #C5962C; --gold-soft: #FBF6E9; --bg: #F6F7F5; --surface: #FFFFFF;
-      --ink: #111827; --ink-2: #374151; --muted: #6B7280; --border: #E5E7EB;
-      --danger: #B91C1C; --danger-soft: #FEF2F2; --radius: 12px;
-      --shadow: 0 2px 10px rgba(7, 48, 29, 0.06);
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --teal: #0891B2;
+      --teal-soft: #ECFEFF;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --orange: #EA580C;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; }
-    .top-stripe { height: 3px; background: linear-gradient(90deg, var(--unand), var(--gold), var(--unand)); }
-    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-    .brand img { height: 38px; }
-    .brand .u { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: var(--unand); text-transform: uppercase; }
-    .brand .f { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
-
-    .btn { padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
-    .btn-primary { background: var(--unand); color: #fff; }
-    .btn-primary:hover { background: var(--unand-dark); }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: #fff; color: var(--ink-2); border-color: #D1D5DB; }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
-    .btn-full { width: 100%; }
-
-    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
-    .login-card { max-width: 420px; margin: 40px auto; text-align: center; padding: 28px; }
-    .login-card img { height: 54px; margin-bottom: 10px; }
-    .login-card h2 { font-family: "Newsreader", Georgia, serif; font-size: 22px; margin-bottom: 6px; }
-    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .login-card form { text-align: left; }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: #fff; }
-    .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-
-    /* Scanner Viewport */
-    #qrReader {
-      width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px dashed #C6E2D4;
-      background: #0B1F16;
-      min-height: 220px;
-      margin: 12px 0;
-    }
-
-    /* Status Result Banner */
-    .result-banner {
-      display: none;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 12px;
-      font-size: 13.5px;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
       line-height: 1.5;
     }
-    .res-ok { background: var(--unand-soft); border: 1px solid #99D5C4; border-left: 5px solid var(--unand); color: var(--unand-dark); }
-    .res-warn { background: var(--gold-soft); border: 1px solid #EBD7A7; border-left: 5px solid var(--gold); color: #7A5200; }
-    .res-err { background: var(--danger-soft); border: 1px solid #FECACA; border-left: 5px solid var(--danger); color: var(--danger); }
+    h1, h2, h3, .brand-title { font-family: 'Manrope', sans-serif; }
 
-    .err-box { display: none; background: var(--danger-soft); color: var(--danger); padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    /* ==================== VIBRANT MINIMALIST LOGIN ==================== */
+    #loginGate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.24) 0%, transparent 42%),
+        #0C1821;
+    }
+    .login-shell {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.34);
+    }
+    .login-visual {
+      position: relative;
+      padding: 38px 32px;
+      color: #fff;
+      background: linear-gradient(135deg, #0F766E 0%, #059669 48%, #D97706 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .login-visual::before {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+      top: -60px; right: -60px;
+    }
+    .login-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+    .login-brand img { height: 48px; background: #fff; padding: 5px; border-radius: 12px; }
+    .login-brand small { display: block; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #FEF3C7; font-weight: 700; }
+    .login-brand strong { font-size: 15.5px; font-weight: 800; }
+    .login-visual h1 { position: relative; z-index: 1; font-size: 30px; font-weight: 800; line-height: 1.15; margin: 28px 0; }
+    .pills { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    /* Manual Fallback */
-    .manual-row { display: flex; gap: 8px; margin-top: 8px; }
-    .manual-row input { flex: 1; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 14px; text-transform: uppercase; }
+    .login-form-pane { padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; }
+    .login-form-pane h2 { font-size: 24px; font-weight: 800; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .input, select.input {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 11px;
+      font-family: inherit; font-size: 14px; color: var(--ink); background: #fff;
+    }
+    .input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; padding: 4px 8px; border-radius: 6px;
+    }
+    .pw-toggle:hover { background: #F1F5F9; color: var(--ink); }
 
-    /* Scan Log */
-    .log-list { display: grid; gap: 8px; margin-top: 10px; }
+    .err-box {
+      display: none; background: var(--rose-soft); color: #BE123C;
+      border: 1px solid #FECDD3; padding: 10px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 500; margin-bottom: 14px;
+    }
+    .btn-login-grad {
+      width: 100%; padding: 13px 16px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #0D9488 0%, #059669 50%, #D97706 100%);
+      color: #fff; font-weight: 700; font-size: 14.5px; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.28); transition: transform 0.16s ease;
+    }
+    .btn-login-grad:hover { transform: translateY(-1px); }
+    .btn-login-grad:disabled { opacity: 0.65; cursor: wait; }
+    .login-back { margin-top: 18px; font-size: 12.5px; }
+    .login-back a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    .login-back a:hover { text-decoration: underline; }
+
+    /* ==================== SCANNER APP ==================== */
+    #scannerApp { display: none; padding-bottom: 48px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: linear-gradient(90deg, #0F766E 0%, #059669 55%, #D97706 100%);
+      color: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, 0.14);
+    }
+    .topbar-inner {
+      max-width: 860px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .top-brand { display: flex; align-items: center; gap: 10px; }
+    .top-brand img { height: 36px; background: #fff; padding: 4px; border-radius: 9px; }
+    .top-brand .u { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #FEF3C7; font-weight: 700; }
+    .top-brand .f { font-size: 15px; font-weight: 800; }
+    .top-actions { display: flex; gap: 8px; }
+    .top-pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+    }
+    .top-pill.danger { background: rgba(225, 29, 72, 0.3); border-color: rgba(253, 164, 175, 0.5); }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 0; }
+
+    /* Mini KPI Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi-mini {
+      background: #fff; border-radius: 14px; padding: 14px 16px;
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+      border-top: 4px solid var(--acc);
+    }
+    .kpi-mini .l { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-mini .v { font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+    .card {
+      background: #fff; border-radius: var(--radius); padding: 20px;
+      border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .controls-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+    .day-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .day-pill {
+      padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--line);
+      background: #F8FAFC; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--muted); cursor: pointer; transition: all 0.16s ease;
+    }
+    .day-pill.active {
+      background: linear-gradient(135deg, #0891B2, #059669); color: #fff;
+      border-color: transparent; box-shadow: 0 6px 14px rgba(8, 145, 178, 0.25);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 12px 16px; border-radius: 12px; border: none;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-cam { background: linear-gradient(135deg, #059669, #0891B2); color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.26); }
+    .btn-stop { background: linear-gradient(135deg, #E11D48, #F43F5E); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #D97706, #EA580C); color: #fff; }
+
+    #qrReader {
+      width: 100%; border-radius: 14px; overflow: hidden;
+      border: 2px dashed #99F6E4; background: #0B1920; min-height: 210px;
+      margin: 14px 0; display: flex; align-items: center; justify-content: center;
+      color: #94A3B8; font-size: 13px;
+    }
+
+    .result-banner {
+      display: none; border-radius: 12px; padding: 14px 16px;
+      font-size: 13.5px; line-height: 1.5; animation: popIn 0.2s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    .res-ok { background: var(--emerald-soft); border: 1px solid #6EE7B7; border-left: 5px solid var(--emerald); color: #065F46; }
+    .res-warn { background: var(--amber-soft); border: 1px solid #FDE68A; border-left: 5px solid var(--amber); color: #92400E; }
+    .res-err { background: var(--rose-soft); border: 1px solid #FECDD3; border-left: 5px solid var(--rose); color: #BE123C; }
+
+    .manual-row { display: flex; gap: 10px; margin-top: 8px; }
+    .manual-row input { flex: 1; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+
+    .log-list { display: grid; gap: 9px; margin-top: 12px; }
     .log-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 8px; font-size: 13px;
+      padding: 12px 14px; background: #FAFCFF; border: 1px solid var(--line);
+      border-radius: 12px; font-size: 13px;
     }
-    .tag-ok { background: var(--unand-soft); color: var(--unand-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .tag-ok {
+      background: #DCFCE7; color: #166534; font-size: 11.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
 
-    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .login-shell { grid-template-columns: 1fr; }
+      .controls-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .kpi-mini { padding: 11px 10px; }
+      .kpi-mini .v { font-size: 22px; }
+    }
+  
+    /* ==================== FLOATING SCAN POPUP ==================== */
+    .scan-popup-backdrop {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .scan-popup-backdrop.show { display: flex; animation: fadeOverlay 0.16s ease; }
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+    .scan-popup-card {
+      width: 100%; max-width: 340px; background: #fff; border-radius: 22px;
+      padding: 26px 22px 20px; text-align: center; position: relative; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      animation: popScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popScale { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+    .scan-popup-icon {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 800; color: #fff;
+    }
+    .scan-popup-card.ok .scan-popup-icon { background: linear-gradient(135deg, #059669, #10B981); box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35); }
+    .scan-popup-card.warn .scan-popup-icon { background: linear-gradient(135deg, #D97706, #F59E0B); box-shadow: 0 10px 24px rgba(217, 119, 6, 0.35); }
+    .scan-popup-card.err .scan-popup-icon { background: linear-gradient(135deg, #E11D48, #F43F5E); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35); }
+    .scan-popup-title { font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .scan-popup-card.ok .scan-popup-title { color: #065F46; }
+    .scan-popup-card.warn .scan-popup-title { color: #92400E; }
+    .scan-popup-card.err .scan-popup-title { color: #BE123C; }
+    .scan-popup-body { font-size: 13.5px; color: #334155; line-height: 1.5; }
+    .scan-popup-bar {
+      position: absolute; bottom: 0; left: 0; height: 4px; width: 100%;
+      transform-origin: left; animation: shrinkBar 2.2s linear forwards;
+    }
+    .scan-popup-card.ok .scan-popup-bar { background: #10B981; }
+    .scan-popup-card.warn .scan-popup-bar { background: #F59E0B; }
+    .scan-popup-card.err .scan-popup-bar { background: #F43F5E; }
+    @keyframes shrinkBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
   </style>
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="topbar">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-unand.png" alt="Logo Unand" />
-      <div><div class="u">Scanner Absensi QR • Panitia Ormawa</div><div class="f">Student Training Program FEB Unand 2027</div></div>
-    </a>
-    <div style="display:flex; gap:8px;">
-      <a href="index.html" class="btn btn-outline btn-sm">Panel Admin</a>
-      <button id="logoutBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="logoutScanner()">Keluar</button>
+
+  <!-- ==================== LOGIN PANITIA ==================== -->
+  <section id="loginGate">
+    <div class="login-shell">
+      <div class="login-visual">
+        <div class="login-brand">
+          <img src="assets/logo-unand.png" alt="Logo UNAND" />
+          <div>
+            <small>FEB Universitas Andalas</small>
+            <strong>STP 2027</strong>
+          </div>
+        </div>
+        <h1>Scanner Panitia</h1>
+        <div class="pills">
+          <span class="pill"><span class="dot" style="background:#6EE7B7;"></span>Scan QR</span>
+          <span class="pill"><span class="dot" style="background:#FDE68A;"></span>Input Manual</span>
+          <span class="pill"><span class="dot" style="background:#A5F3FC;"></span>Real-Time</span>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <h2>Masuk Panitia</h2>
+        <div id="loginErr" class="err-box"></div>
+        <form onsubmit="handleScannerLogin(event)">
+          <div class="form-group">
+            <label for="scanPass">Kata Sandi Panitia</label>
+            <div class="pw-wrap">
+              <input type="password" id="scanPass" class="input" style="padding-right:74px;" placeholder="Masukkan sandi panitia" required />
+              <button type="button" class="pw-toggle" onclick="togglePw()">Lihat</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-login-grad" id="loginBtn">Aktifkan Scanner</button>
+        </form>
+        <div class="login-back">
+          <a href="index.html">Kembali ke Portal Mahasiswa</a>
+        </div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <!-- LOGIN PANITIA -->
-    <section id="loginGate" class="card login-card">
-      <img src="assets/logo-unand.png" alt="Logo Unand" />
-      <h2>Login Panitia Absensi</h2>
-      <p>Masukkan Kata Sandi Panitia Absensi untuk mengaktifkan kamera pemindai QR Code kehadiran peserta.</p>
-      <div id="loginErr" class="err-box"></div>
-      <form onsubmit="handleScannerLogin(event)">
-        <div class="form-group">
-          <label for="scanPass">Kata Sandi Panitia Absensi</label>
-          <input type="password" id="scanPass" required placeholder="Masukkan password panitia" />
+  <!-- ==================== SCANNER APP ==================== -->
+  <div id="scannerApp">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-brand">
+          <img src="assets/logo-unand.png" alt="Logo UNAND" />
+          <div>
+            <div class="u">Scanner Absensi QR</div>
+            <div class="f">Panitia STP FEB UNAND 2027</div>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Aktifkan Scanner Absensi</button>
-      </form>
-    </section>
+        <div class="top-actions">
+          <a href="index.html" class="top-pill">Portal</a>
+          <button class="top-pill danger" onclick="logoutScanner()">Keluar</button>
+        </div>
+      </div>
+    </header>
 
-    <!-- SCANNER APP -->
-    <section id="scannerApp" style="display:none;">
+    <main class="container">
+      <!-- 3 REAL-TIME SESSION STATS -->
+      <div class="kpi-strip">
+        <div class="kpi-mini" style="--acc:var(--emerald);">
+          <div class="l">Terverifikasi</div>
+          <div class="v" id="stOk">0</div>
+        </div>
+        <div class="kpi-mini" style="--acc:var(--amber);">
+          <div class="l">Duplikat</div>
+          <div class="v" id="stDup">0</div>
+        </div>
+        <div class="kpi-mini" style="--acc:var(--rose);">
+          <div class="l">Ditolak</div>
+          <div class="v" id="stErr">0</div>
+        </div>
+      </div>
+
+      <!-- SCANNER CARD -->
       <div class="card">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="sKelas">Filter Kelas Pelatihan Hari Ini</label>
-            <select id="sKelas"><option value="ALL">Semua Kelas (Verifikasi Otomatis)</option></select>
+        <div class="controls-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="sKelas">Kelas Pelatihan</label>
+            <select id="sKelas" class="input"><option value="ALL">Semua Kelas (Otomatis)</option></select>
           </div>
-          <div class="form-group">
-            <label for="sHari">Sesi Absensi</label>
-            <select id="sHari">
-              <option value="1">Hari 1 (50% / 100%)</option>
-              <option value="2">Hari 2 (Melengkapi 100%)</option>
-            </select>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Sesi Absensi</label>
+            <input type="hidden" id="sHari" value="1" />
+            <div class="day-pills">
+              <button type="button" class="day-pill active" id="dayBtn1" onclick="setHari('1')">Hari 1</button>
+              <button type="button" class="day-pill" id="dayBtn2" onclick="setHari('2')">Hari 2</button>
+            </div>
           </div>
         </div>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1;" id="startCamBtn" onclick="startCamera()">Mulai Scan Kamera HP</button>
-          <button class="btn btn-danger" style="display:none; flex:1;" id="stopCamBtn" onclick="stopCamera()">Hentikan Kamera</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-cam" style="flex:1;" id="startCamBtn" onclick="startCamera()">Mulai Scan Kamera</button>
+          <button class="btn btn-stop" style="display:none; flex:1;" id="stopCamBtn" onclick="stopCamera()">Hentikan Kamera</button>
         </div>
 
-        <div id="qrReader"></div>
+        <div id="qrReader">Kamera belum aktif</div>
         <div id="resultBanner" class="result-banner"></div>
       </div>
 
+      <!-- MANUAL INPUT CARD -->
       <div class="card">
-        <label style="font-size:13px; font-weight:700; color:var(--ink-2);">Input Manual Kode Tiket (Jika Layar HP Peserta Sulit Dipindai)</label>
+        <label for="manualCode" style="font-size:13px; font-weight:700; color:#334155;">Input Manual Kode Tiket</label>
         <div class="manual-row">
-          <input type="text" id="manualCode" placeholder="Contoh: STP-08-7K2M" onkeydown="if(event.key==='Enter') submitManualCode()" />
-          <button class="btn btn-gold" onclick="submitManualCode()">Catat Hadir</button>
+          <input type="text" id="manualCode" class="input" placeholder="STP-02-DEMO" onkeydown="if(event.key==='Enter') submitManualCode()" />
+          <button class="btn btn-amber" onclick="submitManualCode()">Catat Hadir</button>
         </div>
       </div>
 
+      <!-- SESSION LOG CARD -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="font-size:15px; color:var(--unand-dark);">Riwayat Scan Sesi Ini (<span id="scanCount">0</span>)</h3>
-        </div>
+        <h3 style="font-size:15.5px; font-weight:800;">Riwayat Scan (<span id="scanCount">0</span>)</h3>
         <div id="scanLog" class="log-list">
-          <div style="font-size:13px; color:var(--muted); padding:8px 0;">Belum ada peserta yang dipindai pada sesi ini.</div>
+          <div style="font-size:13px; color:var(--muted); padding:6px 0;">Belum ada peserta dipindai.</div>
         </div>
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script src="config.js"></script>
   <script>
-    let ADMIN_KEY = '';
+    let PANITIA_KEY = '';
     let qrScanner = null;
     let isProcessing = false;
     let lastScannedCode = '';
     let lastScannedAt = 0;
     let SCAN_LOGS = [];
+    let STAT_OK = 0, STAT_DUP = 0, STAT_ERR = 0;
+
+    function togglePw() {
+      const inp = document.getElementById('scanPass');
+      const btn = document.querySelector('.pw-toggle');
+      if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Tutup'; }
+      else { inp.type = 'password'; btn.textContent = 'Lihat'; }
+    }
+
+    function setHari(h) {
+      document.getElementById('sHari').value = h;
+      document.getElementById('dayBtn1').classList.toggle('active', h === '1');
+      document.getElementById('dayBtn2').classList.toggle('active', h === '2');
+    }
 
     async function handleScannerLogin(e) {
       e.preventDefault();
@@ -179,44 +417,45 @@
       err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memverifikasi...';
       try {
         const res = await window.callStpApi('panitiaLogin', { password: pass });
-        if (!res.ok) { err.textContent = res.message; err.style.display = 'block'; return; }
-        ADMIN_KEY = pass;
+        if (!res.ok) { err.textContent = res.message || 'Kata sandi salah.'; err.style.display = 'block'; return; }
+        PANITIA_KEY = pass;
         const sel = document.getElementById('sKelas');
-        sel.innerHTML = '<option value="ALL">Semua Kelas (Verifikasi Otomatis)</option>' +
-          res.data.classes.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) - ${esc(c.nama)}</option>`).join('');
+        sel.innerHTML = '<option value="ALL">Semua Kelas (Otomatis)</option>' +
+          (res.data.classes || []).map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.kampus)}) | ${esc(c.nama)}</option>`).join('');
         document.getElementById('loginGate').style.display = 'none';
         document.getElementById('scannerApp').style.display = 'block';
-        document.getElementById('logoutBtn').style.display = 'inline-flex';
       } catch (e2) {
-        err.textContent = e2.message; err.style.display = 'block';
+        err.textContent = e2.message || 'Gagal terhubung ke server.';
+        err.style.display = 'block';
       } finally {
-        btn.disabled = false; btn.textContent = 'Aktifkan Scanner Absensi';
+        btn.disabled = false; btn.textContent = 'Aktifkan Scanner';
       }
     }
 
     async function startCamera() {
       const startBtn = document.getElementById('startCamBtn'), stopBtn = document.getElementById('stopCamBtn');
+      document.getElementById('qrReader').innerHTML = '';
       if (!qrScanner) qrScanner = new Html5Qrcode('qrReader');
       try {
         startBtn.disabled = true; startBtn.textContent = 'Membuka kamera...';
         await qrScanner.start(
           { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 240, height: 240 } },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
           onQrDetected
         );
         startBtn.style.display = 'none';
         stopBtn.style.display = 'inline-flex';
       } catch (err) {
-        showBanner('err', 'Tidak dapat membuka kamera: ' + err + '. Pastikan izin kamera di browser sudah disetujui.');
+        document.getElementById('qrReader').innerHTML = 'Kamera tidak tersedia';
+        showBanner('err', 'Tidak dapat membuka kamera. Pastikan izin kamera disetujui atau gunakan input manual.');
       } finally {
-        startBtn.disabled = false; startBtn.textContent = 'Mulai Scan Kamera HP';
+        startBtn.disabled = false; startBtn.textContent = 'Mulai Scan Kamera';
       }
     }
 
     async function stopCamera() {
-      if (qrScanner) {
-        try { await qrScanner.stop(); } catch (e) {}
-      }
+      if (qrScanner) { try { await qrScanner.stop(); } catch (e) {} }
+      document.getElementById('qrReader').innerHTML = 'Kamera dihentikan';
       document.getElementById('startCamBtn').style.display = 'inline-flex';
       document.getElementById('stopCamBtn').style.display = 'none';
     }
@@ -240,30 +479,43 @@
 
     async function processAttendance(kodeTiket) {
       isProcessing = true;
-      showBanner('warn', 'Memverifikasi tiket <strong>' + esc(kodeTiket) + '</strong> ke database...');
+      showBanner('warn', 'Memverifikasi <strong>' + esc(kodeTiket) + '</strong>...');
       try {
         const res = await window.callStpApi('recordAttendanceScan', {
-          adminKey: ADMIN_KEY,
+          adminKey: PANITIA_KEY,
           kodeTiket: kodeTiket,
           expectedKelasId: document.getElementById('sKelas').value,
           hari: document.getElementById('sHari').value
         });
         if (res.ok) {
           playBeep(true);
+          STAT_OK++;
+          document.getElementById('stOk').textContent = STAT_OK;
           const s = res.student;
-          showBanner('ok', `<strong>ABSENSI BERHASIL (Hari ${s.hari})</strong><br/>${esc(s.nama)} (${esc(s.nim)}) - ${esc(s.prodi)}<br/>Kelas: <strong>${esc(s.kelas)}</strong> • Kehadiran tercatat: <strong>${esc(s.kehadiran)}</strong>`);
+          const detailHtml = `<strong>${esc(s.nama)}</strong> (${esc(s.nim)})<br/>${esc(s.kelas)}<br/>Hari ${s.hari} · Kehadiran: <strong>${esc(s.kehadiran)}</strong>`;
+          showBanner('ok', `<strong>HADIR TERVERIFIKASI (Hari ${s.hari})</strong><br/>${esc(s.nama)} (${esc(s.nim)}) | ${esc(s.prodi)}<br/><strong>${esc(s.kelas)}</strong> · Kehadiran: <strong>${esc(s.kehadiran)}</strong>`);
+          showScanPopup('ok', 'Hadir Terverifikasi', detailHtml);
           SCAN_LOGS.unshift(s);
           renderScanLogs();
         } else if (res.duplicate) {
           playBeep(false);
-          showBanner('warn', '<strong>SUDAH ABSEN SEBELUMNYA:</strong> ' + esc(res.message));
+          STAT_DUP++;
+          document.getElementById('stDup').textContent = STAT_DUP;
+          showBanner('warn', '<strong>SUDAH TERCATAT:</strong> ' + esc(res.message));
+          showScanPopup('warn', 'Sudah Tercatat', esc(res.message));
         } else {
           playBeep(false);
+          STAT_ERR++;
+          document.getElementById('stErr').textContent = STAT_ERR;
           showBanner('err', '<strong>DITOLAK:</strong> ' + esc(res.message));
+          showScanPopup('err', 'Absensi Ditolak', esc(res.message));
         }
       } catch (err) {
         playBeep(false);
-        showBanner('err', 'Gagal menghubungi server: ' + esc(err.message));
+        STAT_ERR++;
+        document.getElementById('stErr').textContent = STAT_ERR;
+        showBanner('err', 'Gagal terhubung ke server.');
+        showScanPopup('err', 'Gagal Terhubung', 'Periksa koneksi internet perangkat lalu coba pindai lagi.');
       } finally {
         setTimeout(() => { isProcessing = false; }, 1200);
       }
@@ -273,10 +525,44 @@
       document.getElementById('scanCount').textContent = SCAN_LOGS.length;
       document.getElementById('scanLog').innerHTML = SCAN_LOGS.map(s => `
         <div class="log-item">
-          <div><strong>${esc(s.nama)}</strong> (${esc(s.nim)})<br/><span style="font-size:12px;color:var(--muted);">${esc(s.kodeTiket)} • Hari ${s.hari} • ${esc(s.timestamp)}</span></div>
-          <span class="tag-ok">Hadir ${esc(s.kehadiran)}</span>
+          <div>
+            <strong>${esc(s.nama)}</strong> <span style="color:var(--muted);">(${esc(s.nim)})</span>
+            <div style="font-size:12px; color:var(--muted);">${esc(s.kodeTiket)} · Hari ${s.hari} · ${esc(s.timestamp)}</div>
+          </div>
+          <span class="tag-ok">&#10003; Hadir ${esc(s.kehadiran)}</span>
         </div>
       `).join('');
+    }
+
+
+    let POPUP_TIMER = null;
+    function showScanPopup(type, title, bodyHtml) {
+      const wrap = document.getElementById('scanPopup');
+      const card = document.getElementById('scanPopupCard');
+      const icon = document.getElementById('scanPopupIcon');
+      const ttl = document.getElementById('scanPopupTitle');
+      const body = document.getElementById('scanPopupBody');
+      const bar = document.getElementById('scanPopupBar');
+
+      card.className = 'scan-popup-card ' + type;
+      icon.innerHTML = type === 'ok' ? '&#10003;' : (type === 'warn' ? '!' : '&#10005;');
+      ttl.textContent = title;
+      body.innerHTML = bodyHtml;
+
+      // Reset progress bar animation
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = 'shrinkBar 2.2s linear forwards';
+
+      wrap.classList.add('show');
+      if (POPUP_TIMER) clearTimeout(POPUP_TIMER);
+      POPUP_TIMER = setTimeout(hideScanPopup, 2200);
+    }
+
+    function hideScanPopup() {
+      const wrap = document.getElementById('scanPopup');
+      if (wrap) wrap.classList.remove('show');
+      if (POPUP_TIMER) { clearTimeout(POPUP_TIMER); POPUP_TIMER = null; }
     }
 
     function showBanner(type, html) {
@@ -289,26 +575,33 @@
     function playBeep(success) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = success ? 880 : 300;
-        gain.gain.value = 0.12;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = success ? 880 : 300; gain.gain.value = 0.12;
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, success ? 140 : 260);
+        osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, success ? 140 : 260);
       } catch (e) {}
     }
 
     async function logoutScanner() {
       await stopCamera();
-      ADMIN_KEY = '';
-      document.getElementById('loginGate').style.display = 'block';
+      PANITIA_KEY = '';
+      document.getElementById('scanPass').value = '';
+      document.getElementById('loginGate').style.display = 'flex';
       document.getElementById('scannerApp').style.display = 'none';
-      document.getElementById('logoutBtn').style.display = 'none';
     }
 
     function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   </script>
+
+  <!-- FLOATING POPUP HASIL SCAN -->
+  <div id="scanPopup" class="scan-popup-backdrop" onclick="hideScanPopup()">
+    <div id="scanPopupCard" class="scan-popup-card ok" onclick="event.stopPropagation(); hideScanPopup();">
+      <div id="scanPopupIcon" class="scan-popup-icon">&#10003;</div>
+      <div id="scanPopupTitle" class="scan-popup-title">Hadir Terverifikasi</div>
+      <div id="scanPopupBody" class="scan-popup-body"></div>
+      <div id="scanPopupBar" class="scan-popup-bar"></div>
+    </div>
+  </div>
+
 </body>
 </html>
