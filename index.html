@@ -979,6 +979,295 @@
     .summary-box strong { color: var(--ink); }
     .ticket-code { font-size: 24px; font-weight: 800; letter-spacing: 2px; color: var(--unand); background: var(--unand-soft); border: 1px dashed var(--unand); border-radius: 12px; padding: 10px; margin: 12px 0; }
 
+    
+    /* ===== VIEW 4: ASESMEN KOMPETENSI ADAPTIF (10 LANGKAH) ===== */
+    .assess-body { padding: 40px 0 88px; }
+    .assess-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(7, 38, 23, 0.06);
+    }
+    .assess-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--unand);
+      margin-bottom: 10px;
+    }
+    .assess-track {
+      height: 6px;
+      background: #E8ECE9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .assess-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--unand), var(--gold));
+      border-radius: 999px;
+      transition: width 0.45s var(--ease-out);
+    }
+    .assess-step-stage {
+      min-height: 310px;
+      transition: opacity 0.28s var(--ease-out), transform 0.34s var(--ease-out);
+    }
+    .assess-step-stage.fade-out {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    .assess-step-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .assess-q {
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .assess-q-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .assess-options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .assess-opt {
+      text-align: left;
+      background: var(--canvas);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .assess-opt:hover {
+      border-color: rgba(11, 61, 38, 0.45);
+      background: #F1F6F3;
+      transform: translateX(3px);
+    }
+    .assess-opt.selected {
+      border-color: var(--unand);
+      background: var(--unand-soft);
+      font-weight: 600;
+    }
+    .opt-bullet {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .assess-opt.selected .opt-bullet {
+      border-color: var(--unand);
+      background: var(--unand);
+      box-shadow: inset 0 0 0 4px var(--unand-soft);
+    }
+
+    /* Profile selects in Step 1 */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .assess-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--canvas);
+      outline: none;
+    }
+    .assess-select:focus { border-color: var(--unand); background: var(--surface); }
+
+    /* Scale 1-5 */
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .scale-btn {
+      padding: 16px 8px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--canvas);
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+    .scale-btn:hover { border-color: var(--unand); transform: translateY(-2px); }
+    .scale-btn.selected { background: var(--unand); border-color: var(--unand); color: #FFFFFF; box-shadow: 0 10px 22px rgba(11, 61, 38, 0.2); }
+    .scale-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Multi-select chips (Step 10) */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .target-chip {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--canvas);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+    .target-chip:hover { border-color: var(--unand); }
+    .target-chip.selected {
+      background: var(--unand);
+      border-color: var(--unand);
+      color: #FFFFFF;
+    }
+
+    .assess-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Result Dashboard */
+    .result-wrap { max-width: 960px; margin: 0 auto; }
+    .result-hero {
+      background: linear-gradient(135deg, var(--unand-dark) 0%, var(--unand) 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+    .result-hero .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #DFC07C;
+      margin-bottom: 10px;
+    }
+    .result-hero h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .result-hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.65;
+      max-width: 780px;
+    }
+    .dim-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 28px;
+    }
+    .dim-card h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .dim-list { display: flex; flex-direction: column; gap: 14px; }
+    .dim-row-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+    .dim-bar { height: 8px; background: #EAECE9; border-radius: 999px; overflow: hidden; }
+    .dim-bar-fill { height: 100%; background: linear-gradient(90deg, var(--unand), var(--gold)); border-radius: 999px; transition: width 0.8s var(--ease-out); }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .rec-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rec-card.top1 {
+      border-color: var(--unand);
+      box-shadow: 0 16px 36px rgba(11, 61, 38, 0.10);
+    }
+    .rec-rank {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .rec-match {
+      background: var(--unand-soft);
+      color: var(--unand);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .rec-reason {
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--canvas);
+      padding: 11px 13px;
+      border-radius: 10px;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 980px) {
       .class-grid { grid-template-columns: repeat(2, 1fr); }
@@ -988,6 +1277,7 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .step-row { grid-template-columns: 64px 1fr; }
       .step-desc { grid-column: 2; }
+      .rec-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .nav-menu, .nav-actions { display: none; }
@@ -997,6 +1287,8 @@
       .hero { min-height: 88vh; padding: 112px 0 44px; }
       .ed-section { padding: 68px 0; }
       .history-metrics { grid-template-columns: 1fr; }
+      .assess-shell { padding: 24px 18px; }
+      .profile-grid, .chip-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1072,8 +1364,11 @@
               <button class="btn btn-hero-light btn-lg roll-trigger" onclick="switchView('catalog')">
                 <span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
               </button>
+              <button class="btn btn-hero-ghost btn-lg roll-trigger" onclick="openAssessment()">
+                <span class="roll-wrap"><span>Cek Rekomendasi Kelas</span><span>Cek Rekomendasi Kelas</span></span>
+              </button>
               <button class="btn btn-hero-ghost btn-lg roll-trigger" onclick="openPassportOrAuth()">
-                <span class="roll-wrap"><span>Buka Competency Passport</span><span>Buka Competency Passport</span></span>
+                <span class="roll-wrap"><span>Competency Passport</span><span>Competency Passport</span></span>
               </button>
             </div>
           </div>
@@ -1238,9 +1533,14 @@
             <h1>Program Pelatihan</h1>
             <p id="catalogSubtitle">Pilih kelas pelatihan sesuai kampus dan tahap studi Anda. Seluruh kelas dilaksanakan pada akhir pekan</p>
           </div>
-          <button class="btn btn-outline btn-sm roll-trigger" onclick="switchView('home')">
-            <span class="roll-wrap"><span>Kembali ke Beranda</span><span>Kembali ke Beranda</span></span>
-          </button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm roll-trigger" onclick="openAssessment()">
+              <span class="roll-wrap"><span>Bingung Pilih? Cek Rekomendasi</span><span>Bingung Pilih? Cek Rekomendasi</span></span>
+            </button>
+            <button class="btn btn-outline btn-sm roll-trigger" onclick="switchView('home')">
+              <span class="roll-wrap"><span>Kembali ke Beranda</span><span>Kembali ke Beranda</span></span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1333,6 +1633,39 @@
           </div>
           <div id="historyList" class="history-list"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: ASESMEN KOMPETENSI ADAPTIF ==================== -->
+    <div id="assessmentView" class="app-view">
+      <div class="subpage-top">
+        <div class="container subpage-head">
+          <div>
+            <div class="ed-kicker">Pemetaan Minat dan Kebutuhan</div>
+            <h1>Asesmen Rekomendasi Kelas</h1>
+            <p>Jawab 10 pertanyaan singkat berbasis situasi nyata untuk menemukan 3 pelatihan STP FEB Unand 2027 yang paling sesuai dengan profil studi Anda</p>
+          </div>
+          <button class="btn btn-outline btn-sm roll-trigger" onclick="switchView('catalog')">
+            <span class="roll-wrap"><span>Lihat Semua Kelas</span><span>Lihat Semua Kelas</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container assess-body">
+        <div id="assessQuizBox" class="assess-shell">
+          <div class="assess-progress-top">
+            <span id="assessStepLabel">Langkah 1 dari 10</span>
+            <span id="assessTrackBadge">Pemetaan Profil</span>
+          </div>
+          <div class="assess-track"><div class="assess-fill" id="assessFill"></div></div>
+          <div id="assessStage" class="assess-step-stage"></div>
+          <div class="assess-nav">
+            <button type="button" class="btn btn-outline btn-sm" id="assessPrevBtn" onclick="assessPrev()" style="visibility:hidden;">Sebelumnya</button>
+            <button type="button" class="btn btn-primary btn-sm" id="assessNextBtn" onclick="assessNext()">Lanjut</button>
+          </div>
+        </div>
+
+        <div id="assessResultBox" class="result-wrap" style="display:none;"></div>
       </div>
     </div>
   </main>
@@ -1550,7 +1883,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      const viewMap = { home: 'homeView', catalog: 'catalogView', passport: 'passportView' };
+      const viewMap = { home: 'homeView', catalog: 'catalogView', passport: 'passportView', assessment: 'assessmentView' };
       const navMap = { home: 'navHome', catalog: 'navCatalog', passport: 'navPassport' };
       const currentEl = document.getElementById(viewMap[ACTIVE_VIEW]);
       const nextEl = document.getElementById(viewMap[target]);
@@ -1963,7 +2296,725 @@
         if (!res.ok) { errBox.textContent = res.message; errBox.style.display = 'block'; return; }
         CURRENT_PASSPORT = res.passport;
         showReceipt(res.ticket);
-        initApp();
+    
+    /* ===== ASESMEN KOMPETENSI ADAPTIF 10 LANGKAH (100% BROWSER, 0 BEBAN DB) ===== */
+    const TOPIC_META = {
+      office: { match: 'Basic Office Application', reason: 'Menguatkan penguasaan dokumen, tabel, dan slide kerja yang menjadi fondasi seluruh mata kuliah tahun pertama' },
+      ai_integrity: { match: 'Academic Integrity and AI Literacy', reason: 'Membantu Anda memakai perangkat AI secara cerdas sekaligus menjaga integritas akademik saat mengerjakan tugas kuliah' },
+      presentation: { match: 'Teknik Presentasi', reason: 'Melatih struktur penyampaian dan kepercayaan diri saat memaparkan ide di depan kelas maupun forum mahasiswa' },
+      critical: { match: 'Critical Thinking and Problem Solving', reason: 'Mengasah cara membedah studi kasus ekonomi dan bisnis secara runtut sebelum mengambil keputusan' },
+      leadership: { match: 'Teamwork and Leadership Fundamentals', reason: 'Membekali keterampilan koordinasi tim dan kepemimpinan praktis untuk kerja kelompok serta organisasi kampus' },
+      fin_lit: { match: 'Financial Literacy', reason: 'Membangun kebiasaan perencanaan anggaran, pengelolaan arus kas pribadi, dan dasar instrumen keuangan modern' },
+      islamic_fin: { match: 'Islamic Financial Literacy', reason: 'Memperdalam pemahaman pengelolaan keuangan dan produk finansial berbasis prinsip syariah yang aplikatif' },
+      adv_excel: { match: 'Advanced Excel for Business and Economics', reason: 'Meningkatkan kecepatan pengolahan data bisnis lewat fungsi lanjutan, pivot table, dan dashboard interaktif' },
+      bda: { match: 'Business Data Analytics', reason: 'Melatih cara mengubah data mentah perusahaan menjadi temuan strategis yang mudah dibaca pengambil keputusan' },
+      dm_fund: { match: 'Digital Marketing Fundamentals', reason: 'Membangun dasar strategi pemasaran digital, pemetaan audiens, dan konten terukur untuk bisnis modern' },
+      fin_rep: { match: 'Financial Reporting and Business Analysis', reason: 'Mempertajam kemampuan membaca laporan keuangan dan menilai kinerja perusahaan secara menyeluruh' },
+      research: { match: 'Research and Survey Skills', reason: 'Mempersiapkan teknik perancangan kuesioner, pengumpulan data lapangan, dan fondasi riset akademik sejak dini' },
+      econ_data: { match: 'Applied Economic Data Analysis and Survey Research', reason: 'Sangat relevan untuk olah data ekonomi terapan dan riset empiris menjelang penyusunan tugas akhir' },
+      bda_proj: { match: 'Business Data Analytics Applied Project', reason: 'Memberi pengalaman menyelesaikan proyek analitik bisnis menyeluruh sebagai portofolio magang dan kerja' },
+      dm_pro: { match: 'Digital Marketing Professional', reason: 'Memperdalam eksekusi kampanye digital, analisis performa iklan, dan strategi pertumbuhan merek profesional' },
+      acc_analytics: { match: 'Financial Reporting and Data Analytics for Accounting', reason: 'Memadukan analisis laporan keuangan dengan teknik analitik data modern yang dibutuhkan profesi akuntansi' },
+      hr: { match: 'HR Management', reason: 'Membekali praktik rekrutmen, penilaian kinerja, dan pengelolaan talenta dalam organisasi modern' },
+      pm: { match: 'Project Management', reason: 'Melatih penyusunan jadwal, pengelolaan risiko, dan eksekusi proyek lintas divisi secara terukur' },
+      stat_soft: { match: 'Statistical Software Application', reason: 'Memperkuat penguasaan perangkat lunak statistik untuk pengujian model kuantitatif dan skripsi' },
+      pyk_excel: { match: 'Advanced Excel & Business Data Analytics', reason: 'Menggabungkan pengolahan Excel tingkat lanjut dan analitik data bisnis untuk kesiapan kerja praktis' },
+      pyk_econ: { match: 'Applied Economic Data Analysis & Statistical Software', reason: 'Membekali keterampilan olah data ekonomi dan perangkat statistik untuk riset maupun tugas akhir' },
+      pyk_dm: { match: 'Digital Marketing Professional', reason: 'Meningkatkan kemampuan merancang kampanye digital dan pemasaran produk secara profesional' },
+      pyk_hrpm: { match: 'HR Management & Project Management Essentials', reason: 'Memadukan manajemen sumber daya manusia dan tata kelola proyek untuk peran manajerial di dunia kerja' }
+    };
+
+    const ASSESS_BANKS = {
+      tahap1: {
+        label: 'Jalur Tahap I (Tahun 1)',
+        scenarios: [
+          {
+            kicker: 'Skenario 1 dari 6',
+            q: 'Dosen memberi tugas kelompok untuk membedah kasus perusahaan dalam waktu 4 hari. Bagian mana yang paling sering Anda ambil?',
+            options: [
+              { text: 'Menyusun alur argumen utama dan mencari akar masalah dari kasusnya', w: { critical: 4, ai_integrity: 1 }, d: { analisis: 3 } },
+              { text: 'Merapikan format dokumen, tabel data, dan tata letak slide agar siap kumpul', w: { office: 4, presentation: 1 }, d: { data: 3 } },
+              { text: 'Membagi tugas anggota, menyusun jadwal kumpul, dan memastikan semua beres tepat waktu', w: { leadership: 4, critical: 1 }, d: { manajemen: 3 } },
+              { text: 'Menjadi juru bicara utama yang menjelaskan hasil diskusi di depan kelas', w: { presentation: 4, leadership: 1 }, d: { komunikasi: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 2 dari 6',
+            q: 'Saat mendapat uang saku bulanan atau dana kegiatan mahasiswa, langkah pertama yang paling menggambarkan diri Anda adalah?',
+            options: [
+              { text: 'Membuat pos anggaran sederhana dan menyisihkan sebagian untuk dana darurat atau investasi', w: { fin_lit: 4, office: 1 }, d: { finansial: 3 } },
+              { text: 'Memilih produk tabungan atau instrumen keuangan yang bebas riba dan sesuai prinsip syariah', w: { islamic_fin: 5 }, d: { finansial: 3 } },
+              { text: 'Mencatat pengeluaran secara rapi di lembar kerja komputer supaya mudah dicek tiap minggu', w: { office: 3, fin_lit: 2 }, d: { data: 2, finansial: 2 } },
+              { text: 'Lebih fokus memikirkan bagaimana kegiatan atau proyek yang diikuti bisa berjalan efektif', w: { leadership: 3, critical: 2 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 3 dari 6',
+            q: 'Ketika mengerjakan makalah kuliah dan menemukan bantuan alat AI, sikap mana yang paling dekat dengan kebiasaan Anda?',
+            options: [
+              { text: 'Ingin tahu batas etis pemakaian AI, cara cek sumber asli, dan menghindari plagiarisme', w: { ai_integrity: 5, critical: 1 }, d: { analisis: 3, data: 1 } },
+              { text: 'Lebih memilih menata struktur tulisan dan daftar isi di pengolah kata secara mandiri', w: { office: 4 }, d: { data: 3 } },
+              { text: 'Memakai bahan bacaan untuk menguji ulang logika argumen sebelum dipresentasikan', w: { critical: 4, ai_integrity: 2 }, d: { analisis: 3 } },
+              { text: 'Berdiskusi dengan teman sekelompok agar penyampaian materinya lebih mudah dipahami audiens', w: { presentation: 3, leadership: 2 }, d: { komunikasi: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 4 dari 6',
+            q: 'Jika diminta memimpin rapat kepanitiaan kecil yang anggotanya punya pendapat bertolak belakang, apa pendekatan Anda?',
+            options: [
+              { text: 'Menengahi diskusi, menjaga kekompakan tim, lalu menyepakati pembagian peran yang adil', w: { leadership: 5 }, d: { manajemen: 3, komunikasi: 2 } },
+              { text: 'Memetakan pro dan kontra tiap usulan secara objektif berdasarkan data dan risiko', w: { critical: 5 }, d: { analisis: 3 } },
+              { text: 'Merangkum keputusan dalam poin presentasi singkat supaya seluruh peserta paham arahnya', w: { presentation: 4, office: 1 }, d: { komunikasi: 3 } },
+              { text: 'Menghitung dampak keputusan tersebut terhadap anggaran dan ketersediaan dana kegiatan', w: { fin_lit: 3, islamic_fin: 2 }, d: { finansial: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 5 dari 6',
+            q: 'Di antara topik bacaan atau konten singkat berikut, mana yang paling sering membuat Anda berhenti menggulir layar?',
+            options: [
+              { text: 'Tips mengatur keuangan anak muda, dana darurat, dan cara kerja instrumen investasi', w: { fin_lit: 4 }, d: { finansial: 3 } },
+              { text: 'Pembahasan ekonomi syariah, perbankan syariah, dan transaksi halal di era digital', w: { islamic_fin: 5 }, d: { finansial: 3 } },
+              { text: 'Cara memanfaatkan teknologi AI untuk riset kuliah yang sah dan hemat waktu', w: { ai_integrity: 4, office: 1 }, d: { data: 2, analisis: 2 } },
+              { text: 'Teknik berbicara meyakinkan di depan umum dan membangun karisma saat diskusi', w: { presentation: 4, leadership: 1 }, d: { komunikasi: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 6 dari 6',
+            q: 'Melihat jadwal semester ini, kendala teknis atau non-teknis apa yang paling sering menyita waktu Anda?',
+            options: [
+              { text: 'Membuat tabel, rumus dasar, atau merapikan format makalah dan slide presentasi', w: { office: 5 }, d: { data: 3 } },
+              { text: 'Memastikan sitasi referensi rapi dan tulisan bebas dari kesalahan etika akademik', w: { ai_integrity: 4, critical: 1 }, d: { analisis: 3 } },
+              { text: 'Rasa gugup saat harus berdiri menjelaskan materi atau menjawab pertanyaan dosen', w: { presentation: 5 }, d: { komunikasi: 3 } },
+              { text: 'Kesulitan mengoordinasi teman satu tim yang ritme kerjanya berbeda-beda', w: { leadership: 4, critical: 1 }, d: { manajemen: 3 } }
+            ]
+          }
+        ],
+        scales: [
+          {
+            kicker: 'Penilaian Diri 1 dari 2',
+            q: 'Seberapa percaya diri Anda saat ini mengoperasikan fitur penting Word, Excel, dan PowerPoint untuk tugas kuliah?',
+            lowText: 'Masih perlu bimbingan dasar',
+            highText: 'Sudah sangat terbiasa',
+            invertTarget: { office: 4, ai_integrity: 2 }
+          },
+          {
+            kicker: 'Penilaian Diri 2 dari 2',
+            q: 'Seberapa siap Anda saat ini tampil mempresentasikan hasil analisis di depan kelas dan memimpin diskusi tim?',
+            lowText: 'Masih sering ragu atau gugup',
+            highText: 'Sudah sangat percaya diri',
+            invertTarget: { presentation: 4, leadership: 3 }
+          }
+        ],
+        targets: [
+          { id: 't1', label: 'Lancar mengolah tugas dan dokumen kuliah', w: { office: 3, ai_integrity: 3 } },
+          { id: 't2', label: 'Berani dan terstruktur saat presentasi', w: { presentation: 4 } },
+          { id: 't3', label: 'Tajam membedah studi kasus dan masalah', w: { critical: 4 } },
+          { id: 't4', label: 'Siap aktif dan memimpin di organisasi', w: { leadership: 4 } },
+          { id: 't5', label: 'Paham pengelolaan keuangan pribadi', w: { fin_lit: 4 } },
+          { id: 't6', label: 'Mendalami keuangan berbasis prinsip syariah', w: { islamic_fin: 5 } }
+        ]
+      },
+      tahap2: {
+        label: 'Jalur Tahap II (Tahun 2)',
+        scenarios: [
+          {
+            kicker: 'Skenario 1 dari 6',
+            q: 'Sebuah UMKM kampus menyerahkan catatan transaksi mentah selama 6 bulan. Langkah pertama apa yang paling menarik minat Anda?',
+            options: [
+              { text: 'Membersihkan tabel, membuat rumus otomatis, dan menyusun ringkasan penjualan di Excel', w: { adv_excel: 5 }, d: { data: 3 } },
+              { text: 'Mencari pola perilaku pelanggan dan produk paling menguntungkan lewat visualisasi data', w: { bda: 5 }, d: { data: 3, analisis: 2 } },
+              { text: 'Menyusun laporan laba rugi dan menilai kesehatan arus kas usaha tersebut', w: { fin_rep: 5 }, d: { finansial: 3 } },
+              { text: 'Merancang konten promosi media sosial untuk menjangkau lebih banyak pembeli baru', w: { dm_fund: 5 }, d: { manajemen: 3, komunikasi: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 2 dari 6',
+            q: 'Jika Anda diminta membantu dosen dalam proyek penelitian semester ini, peran mana yang paling Anda sukai?',
+            options: [
+              { text: 'Menyusun kuesioner, menentukan sampel responden, dan mengawal survei lapangan', w: { research: 5 }, d: { analisis: 3, komunikasi: 1 } },
+              { text: 'Mengolah ratusan baris data hasil survei menggunakan rumus lanjutan dan pivot table', w: { adv_excel: 4, bda: 2 }, d: { data: 3 } },
+              { text: 'Menganalisis laporan tahunan perusahaan sebagai bahan studi empiris', w: { fin_rep: 4, research: 2 }, d: { finansial: 3, analisis: 2 } },
+              { text: 'Menyajikan temuan tren pasar dalam bentuk grafik bisnis yang ringkas', w: { bda: 4, dm_fund: 1 }, d: { data: 2, komunikasi: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 3 dari 6',
+            q: 'Bayangkan Anda membuka lowongan magang untuk semester depan. Deskripsi pekerjaan mana yang langsung menarik perhatian Anda?',
+            options: [
+              { text: 'Junior Financial Analyst yang menilai rasio kinerja dan laporan keuangan perusahaan', w: { fin_rep: 5 }, d: { finansial: 3 } },
+              { text: 'Business Data Intern yang membangun dashboard pemantauan kinerja penjualan', w: { bda: 4, adv_excel: 2 }, d: { data: 3 } },
+              { text: 'Digital Marketing Intern yang mengelola kampanye merek dan analisis audiens daring', w: { dm_fund: 5 }, d: { manajemen: 3, komunikasi: 2 } },
+              { text: 'Market Research Assistant yang merancang survei konsumen dan wawancara lapangan', w: { research: 5 }, d: { analisis: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 4 dari 6',
+            q: 'Saat menghadapi file angka berukuran besar dengan banyak kolom dan lembar kerja, reaksi Anda biasanya?',
+            options: [
+              { text: 'Ingin menguasai rumus pencarian, pivot table, dan otomatisasi agar kerja jauh lebih cepat', w: { adv_excel: 5 }, d: { data: 3 } },
+              { text: 'Tertarik menghubungkan angka-angka itu untuk menjawab pertanyaan strategi bisnis', w: { bda: 4, fin_rep: 1 }, d: { analisis: 3, data: 2 } },
+              { text: 'Lebih nyaman memeriksa apakah angka pendapatan dan biayanya sudah wajar secara bisnis', w: { fin_rep: 4 }, d: { finansial: 3 } },
+              { text: 'Lebih suka menguji langsung ke konsumen lewat survei atau kampanye uji coba pasar', w: { research: 3, dm_fund: 3 }, d: { komunikasi: 2, manajemen: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 5 dari 6',
+            q: 'Jika Anda mengikuti lomba karya tulis atau rencana bisnis mahasiswa, kontribusi utama Anda biasanya di bagian?',
+            options: [
+              { text: 'Proyeksi keuangan, analisis kelayakan usaha, dan pembacaan rasio profitabilitas', w: { fin_rep: 4, adv_excel: 2 }, d: { finansial: 3 } },
+              { text: 'Strategi pemasaran digital, penentuan segmen pelanggan, dan saluran promosi', w: { dm_fund: 5 }, d: { manajemen: 3 } },
+              { text: 'Metodologi pengumpulan data primer, penyebaran survei, dan validasi masalah', w: { research: 5 }, d: { analisis: 3 } },
+              { text: 'Pengolahan data pendukung menjadi grafik dan temuan kuantitatif yang kuat', w: { bda: 4, adv_excel: 2 }, d: { data: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 6 dari 6',
+            q: 'Keterampilan mana yang paling sering Anda rasa kurang saat mengerjakan tugas mata kuliah inti tahun kedua?',
+            options: [
+              { text: 'Penguasaan Excel lanjutan sehingga masih sering mengolah angka secara manual', w: { adv_excel: 5 }, d: { data: 3 } },
+              { text: 'Menerjemahkan data bisnis menjadi rekomendasi keputusan yang berbasis bukti', w: { bda: 5 }, d: { analisis: 3 } },
+              { text: 'Membaca laporan keuangan perusahaan asli dan menghubungkannya dengan kondisi bisnis', w: { fin_rep: 5 }, d: { finansial: 3 } },
+              { text: 'Menyusun instrumen survei yang tepat atau merancang strategi promosi digital terukur', w: { research: 3, dm_fund: 3 }, d: { komunikasi: 2, manajemen: 2 } }
+            ]
+          }
+        ],
+        scales: [
+          {
+            kicker: 'Penilaian Diri 1 dari 2',
+            q: 'Seberapa mahir Anda saat ini memakai rumus lanjutan Excel (seperti XLOOKUP, Pivot Table, dan grafik dinamis)?',
+            lowText: 'Baru paham rumus dasar',
+            highText: 'Sudah sangat lancar',
+            invertTarget: { adv_excel: 4, bda: 2 }
+          },
+          {
+            kicker: 'Penilaian Diri 2 dari 2',
+            q: 'Seberapa siap Anda saat ini membaca laporan keuangan perusahaan dan merancang survei riset secara mandiri?',
+            lowText: 'Masih perlu banyak latihan',
+            highText: 'Sudah cukup percaya diri',
+            invertTarget: { fin_rep: 3, research: 3 }
+          }
+        ],
+        targets: [
+          { id: 't1', label: 'Kuasai Excel untuk kerja dan magang', w: { adv_excel: 4 } },
+          { id: 't2', label: 'Bangun portofolio analitik data bisnis', w: { bda: 4 } },
+          { id: 't3', label: 'Mahir analisis laporan keuangan', w: { fin_rep: 4 } },
+          { id: 't4', label: 'Paham dasar pemasaran digital dan UMKM', w: { dm_fund: 4 } },
+          { id: 't5', label: 'Siapkan bekal riset dan survei lapangan', w: { research: 4 } },
+          { id: 't6', label: 'Ikut kompetisi bisnis atau karya tulis', w: { bda: 2, research: 2, fin_rep: 2 } }
+        ]
+      },
+      tahap3: {
+        label: 'Jalur Tahap III (Tahun 3 ke Atas)',
+        scenarios: [
+          {
+            kicker: 'Skenario 1 dari 6',
+            q: 'Menjelang magang atau masuk dunia kerja, peran profesional mana yang paling dekat dengan rencana karier Anda?',
+            options: [
+              { text: 'Akuntan, auditor, atau analis keuangan yang memadukan laporan keuangan dan olah data', w: { acc_analytics: 5 }, d: { finansial: 3, data: 2 } },
+              { text: 'Analis ekonomi, peneliti kebijakan, atau pengolah data survei kuantitatif', w: { econ_data: 4, stat_soft: 3 }, d: { analisis: 3, data: 2 } },
+              { text: 'Business data analyst yang membangun proyek analitik menyeluruh untuk manajemen', w: { bda_proj: 5 }, d: { data: 3, analisis: 2 } },
+              { text: 'Praktisi pemasaran digital, pengembangan SDM, atau koordinator proyek bisnis', w: { dm_pro: 3, hr: 3, pm: 3 }, d: { manajemen: 3, komunikasi: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 2 dari 6',
+            q: 'Jika Anda diberi proyek nyata selama 2 minggu di sebuah perusahaan, tantangan mana yang paling membuat Anda bersemangat?',
+            options: [
+              { text: 'Merancang jadwal kerja lintas divisi, mengatur anggaran proyek, dan mengawal tenggat waktu', w: { pm: 5 }, d: { manajemen: 3 } },
+              { text: 'Menyusun proses rekrutmen, indikator kinerja karyawan, dan pengembangan budaya kerja', w: { hr: 5 }, d: { manajemen: 3, komunikasi: 2 } },
+              { text: 'Menjalankan kampanye iklan digital berorientasi konversi dan menganalisis metrik performanya', w: { dm_pro: 5 }, d: { komunikasi: 3, manajemen: 2 } },
+              { text: 'Membangun model analitik data bisnis dari tahap pembersihan hingga rekomendasi akhir', w: { bda_proj: 4, acc_analytics: 2 }, d: { data: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 3 dari 6',
+            q: 'Terkait penyusunan skripsi atau tugas akhir, jenis data dan metode mana yang paling mungkin Anda gunakan?',
+            options: [
+              { text: 'Data laporan keuangan perusahaan terbuka dan analisis angka akuntansi', w: { acc_analytics: 5, stat_soft: 1 }, d: { finansial: 3 } },
+              { text: 'Data makroekonomi, data BPS, atau survei rumah tangga untuk analisis empiris', w: { econ_data: 5, stat_soft: 2 }, d: { analisis: 3 } },
+              { text: 'Pengujian regresi, data panel, atau pemodelan kuantitatif dengan perangkat lunak statistik', w: { stat_soft: 5, econ_data: 1 }, d: { data: 3, analisis: 2 } },
+              { text: 'Studi kasus manajemen pemasaran, perilaku konsumen digital, SDM, atau implementasi proyek', w: { dm_pro: 2, hr: 2, pm: 2, bda_proj: 2 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 4 dari 6',
+            q: 'Dalam sebuah rapat evaluasi kinerja bulanan, hal apa yang biasanya paling cepat Anda perhatikan?',
+            options: [
+              { text: 'Kesesuaian realisasi anggaran, margin laba, dan kejanggalan pos laporan keuangan', w: { acc_analytics: 4 }, d: { finansial: 3 } },
+              { text: 'Hambatan pada jadwal proyek, ketergantungan antar tim, dan potensi keterlambatan', w: { pm: 5 }, d: { manajemen: 3 } },
+              { text: 'Beban kerja anggota, motivasi tim, dan kebutuhan pelatihan sumber daya manusia', w: { hr: 5 }, d: { komunikasi: 2, manajemen: 3 } },
+              { text: 'Efektivitas saluran pemasaran digital serta biaya perolehan pelanggan baru', w: { dm_pro: 4, bda_proj: 2 }, d: { data: 2, manajemen: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 5 dari 6',
+            q: 'Perangkat atau keahlian praktis mana yang paling ingin Anda cantumkan di CV sebelum lulus?',
+            options: [
+              { text: 'Penguasaan perangkat statistik seperti SPSS, Stata, atau EViews untuk riset kuantitatif', w: { stat_soft: 5, econ_data: 2 }, d: { analisis: 3, data: 2 } },
+              { text: 'Portofolio proyek analitik bisnis berbasis data aktual dari awal sampai akhir', w: { bda_proj: 5 }, d: { data: 3 } },
+              { text: 'Keahlian manajemen proyek terstruktur atau pengelolaan sumber daya manusia modern', w: { pm: 3, hr: 3 }, d: { manajemen: 3 } },
+              { text: 'Analitik data untuk pelaporan akuntansi atau eksekusi pemasaran digital profesional', w: { acc_analytics: 3, dm_pro: 3 }, d: { finansial: 2, komunikasi: 2 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 6 dari 6',
+            q: 'Jika kampus mengundang praktisi industri untuk sesi pendampingan intensif, kelas mana yang paling ingin Anda hadiri?',
+            options: [
+              { text: 'Praktik analisis data ekonomi terapan dan pengolahan hasil survei skala besar', w: { econ_data: 5 }, d: { analisis: 3 } },
+              { text: 'Bedah laporan keuangan korporasi berbasis analitik data bersama praktisi akuntansi', w: { acc_analytics: 5 }, d: { finansial: 3 } },
+              { text: 'Simulasi pengelolaan tim SDM dan strategi pengembangan talenta perusahaan', w: { hr: 5 }, d: { manajemen: 3 } },
+              { text: 'Simulasi manajemen proyek bisnis atau studi kasus kampanye pemasaran digital', w: { pm: 3, dm_pro: 3 }, d: { manajemen: 2, komunikasi: 2 } }
+            ]
+          }
+        ],
+        scales: [
+          {
+            kicker: 'Penilaian Diri 1 dari 2',
+            q: 'Seberapa siap Anda saat ini mengolah data kuantitatif untuk skripsi atau proyek analitik bisnis secara mandiri?',
+            lowText: 'Masih sangat butuh bimbingan',
+            highText: 'Sudah sangat siap',
+            invertTarget: { stat_soft: 3, econ_data: 2, bda_proj: 3 }
+          },
+          {
+            kicker: 'Penilaian Diri 2 dari 2',
+            q: 'Seberapa siap portofolio keterampilan praktis Anda (manajemen proyek, SDM, akuntansi data, atau pemasaran digital) untuk melamar kerja?',
+            lowText: 'Belum punya portofolio kuat',
+            highText: 'Sudah sangat siap melamar',
+            invertTarget: { pm: 2, hr: 2, dm_pro: 2, acc_analytics: 2 }
+          }
+        ],
+        targets: [
+          { id: 't1', label: 'Lancar olah data dan software skripsi', w: { stat_soft: 4, econ_data: 3 } },
+          { id: 't2', label: 'Siap masuk karier akuntansi dan audit', w: { acc_analytics: 5 } },
+          { id: 't3', label: 'Punya portofolio proyek data bisnis', w: { bda_proj: 5 } },
+          { id: 't4', label: 'Kuasai strategi pemasaran digital pro', w: { dm_pro: 5 } },
+          { id: 't5', label: 'Siap berkarier di bidang SDM dan HR', w: { hr: 5 } },
+          { id: 't6', label: 'Terampil mengelola proyek dan tim kerja', w: { pm: 5 } }
+        ]
+      },
+      pyk: {
+        label: 'Jalur Kampus II Payakumbuh',
+        scenarios: [
+          {
+            kicker: 'Skenario 1 dari 6',
+            q: 'Saat menerima data penjualan dan operasional usaha selama setahun, pekerjaan mana yang paling ingin Anda tangani?',
+            options: [
+              { text: 'Mengolah tabel dengan Excel lanjutan dan membangun ringkasan analitik bisnis', w: { pyk_excel: 5 }, d: { data: 3 } },
+              { text: 'Menguji hubungan antar variabel ekonomi menggunakan perangkat lunak statistik', w: { pyk_econ: 5 }, d: { analisis: 3, data: 2 } },
+              { text: 'Merancang kampanye promosi digital agar produk lebih dikenal secara luas', w: { pyk_dm: 5 }, d: { komunikasi: 3, manajemen: 2 } },
+              { text: 'Mengatur pembagian tim, jadwal kerja, dan alur eksekusi proyek pengembangan usaha', w: { pyk_hrpm: 5 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 2 dari 6',
+            q: 'Di antara pilihan proyek magang berikut, mana yang paling sesuai dengan minat karier Anda setelah lulus?',
+            options: [
+              { text: 'Analis data bisnis dan pelaporan kinerja perusahaan berbasis Excel', w: { pyk_excel: 5 }, d: { data: 3, finansial: 1 } },
+              { text: 'Asisten peneliti ekonomi atau pengolah data survei daerah dan statistik', w: { pyk_econ: 5 }, d: { analisis: 3 } },
+              { text: 'Spesialis pemasaran digital untuk merek komersial maupun UMKM lokal', w: { pyk_dm: 5 }, d: { komunikasi: 3 } },
+              { text: 'Staf pengembangan SDM atau koordinator proyek organisasi dan bisnis', w: { pyk_hrpm: 5 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 3 dari 6',
+            q: 'Dalam persiapan tugas kuliah tingkat lanjut dan skripsi, bekal mana yang paling Anda butuhkan saat ini?',
+            options: [
+              { text: 'Keterampilan mengoperasikan perangkat statistik dan analisis data ekonomi terapan', w: { pyk_econ: 5 }, d: { analisis: 3 } },
+              { text: 'Kecepatan mengelola ribuan baris data bisnis dan membuat grafik di Excel', w: { pyk_excel: 5 }, d: { data: 3 } },
+              { text: 'Pemahaman strategi pemasaran digital untuk studi kasus konsumen modern', w: { pyk_dm: 4 }, d: { komunikasi: 2, manajemen: 2 } },
+              { text: 'Kerangka kerja pengelolaan SDM dan manajemen proyek yang rapi', w: { pyk_hrpm: 4 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 4 dari 6',
+            q: 'Jika Anda diminta membantu UMKM di Sumatera Barat agar naik kelas, solusi apa yang pertama kali Anda tawarkan?',
+            options: [
+              { text: 'Membangun sistem pemasaran digital, konten terarah, dan optimasi kanal penjualan daring', w: { pyk_dm: 5 }, d: { komunikasi: 3, manajemen: 2 } },
+              { text: 'Merapikan pencatatan transaksi dan analisis margin produk dengan Excel bisnis', w: { pyk_excel: 5 }, d: { data: 3, finansial: 2 } },
+              { text: 'Menata struktur kerja karyawan, target kinerja, dan jadwal rencana ekspansi', w: { pyk_hrpm: 5 }, d: { manajemen: 3 } },
+              { text: 'Memetakan potensi pasar daerah melalui survei dan analisis data ekonomi lokal', w: { pyk_econ: 5 }, d: { analisis: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 5 dari 6',
+            q: 'Gaya belajar mana yang biasanya paling cepat membuat Anda paham saat mengikuti pelatihan akhir pekan?',
+            options: [
+              { text: 'Latihan intensif langsung di komputer memakai lembar kerja Excel dan studi data bisnis', w: { pyk_excel: 4 }, d: { data: 3 } },
+              { text: 'Praktik menjalankan model ekonometrika dan membaca hasil keluaran software statistik', w: { pyk_econ: 4 }, d: { analisis: 3 } },
+              { text: 'Merancang ide kampanye kreatif dan menganalisis performa konten digital', w: { pyk_dm: 4 }, d: { komunikasi: 3 } },
+              { text: 'Diskusi studi kasus kepemimpinan tim, rekrutmen SDM, dan simulasi proyek', w: { pyk_hrpm: 4 }, d: { manajemen: 3 } }
+            ]
+          },
+          {
+            kicker: 'Skenario 6 dari 6',
+            q: 'Keterampilan apa yang menurut Anda paling mendesak untuk melengkapi CV sebelum melamar magang?',
+            options: [
+              { text: 'Excel tingkat lanjut dan analitik data bisnis', w: { pyk_excel: 4 }, d: { data: 3 } },
+              { text: 'Analisis data ekonomi terapan dan software statistik', w: { pyk_econ: 4 }, d: { analisis: 3 } },
+              { text: 'Pemasaran digital profesional', w: { pyk_dm: 4 }, d: { komunikasi: 3 } },
+              { text: 'Manajemen SDM dan manajemen proyek', w: { pyk_hrpm: 4 }, d: { manajemen: 3 } }
+            ]
+          }
+        ],
+        scales: [
+          {
+            kicker: 'Penilaian Diri 1 dari 2',
+            q: 'Seberapa siap Anda saat ini mengolah data bisnis di Excel lanjutan atau menjalankan software statistik secara mandiri?',
+            lowText: 'Masih perlu bimbingan dari awal',
+            highText: 'Sudah sangat lancar',
+            invertTarget: { pyk_excel: 3, pyk_econ: 3 }
+          },
+          {
+            kicker: 'Penilaian Diri 2 dari 2',
+            q: 'Seberapa siap Anda saat ini menyusun strategi pemasaran digital atau mengelola proyek tim secara terstruktur?',
+            lowText: 'Masih perlu banyak latihan',
+            highText: 'Sudah sangat percaya diri',
+            invertTarget: { pyk_dm: 3, pyk_hrpm: 3 }
+          }
+        ],
+        targets: [
+          { id: 't1', label: 'Mahir Excel dan analitik data bisnis', w: { pyk_excel: 5 } },
+          { id: 't2', label: 'Lancar olah data ekonomi untuk skripsi', w: { pyk_econ: 5 } },
+          { id: 't3', label: 'Kuasai pemasaran digital untuk karier atau UMKM', w: { pyk_dm: 5 } },
+          { id: 't4', label: 'Siap di bidang SDM dan manajemen proyek', w: { pyk_hrpm: 5 } },
+          { id: 't5', label: 'Perkuat bekal riset kuantitatif', w: { pyk_econ: 3, pyk_excel: 2 } },
+          { id: 't6', label: 'Perkuat peran manajerial dan komunikasi', w: { pyk_hrpm: 3, pyk_dm: 2 } }
+        ]
+      }
+    };
+
+    let ASSESS_STATE = null;
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function openAssessment() {
+      initAssessmentState();
+      document.getElementById('assessQuizBox').style.display = 'block';
+      document.getElementById('assessResultBox').style.display = 'none';
+      renderAssessStep();
+      switchView('assessment');
+    }
+
+    function initAssessmentState() {
+      const defCampus = CURRENT_USER ? CURRENT_USER.kampus : 'Padang';
+      const defProdi = CURRENT_USER ? CURRENT_USER.prodi : 'S1 Akuntansi';
+      const defYear = CURRENT_USER
+        ? (CURRENT_USER.tahunStudi === 'Tahun 1' ? '1' : (CURRENT_USER.tahunStudi === 'Tahun 2' ? '2' : '3'))
+        : '1';
+      ASSESS_STATE = {
+        step: 0,
+        campus: defCampus,
+        prodi: defProdi,
+        year: defYear,
+        track: defCampus === 'Payakumbuh' ? 'pyk' : (defYear === '1' ? 'tahap1' : (defYear === '2' ? 'tahap2' : 'tahap3')),
+        shuffled: {},
+        answers: {},
+        targets: []
+      };
+    }
+
+    function getTrackKey() {
+      if (ASSESS_STATE.campus === 'Payakumbuh') return 'pyk';
+      if (ASSESS_STATE.year === '1') return 'tahap1';
+      if (ASSESS_STATE.year === '2') return 'tahap2';
+      return 'tahap3';
+    }
+
+    function getShuffledOptions(track, qIdx) {
+      const key = track + '_' + qIdx;
+      if (!ASSESS_STATE.shuffled[key]) {
+        const opts = ASSESS_BANKS[track].scenarios[qIdx].options.map((o, idx) => Object.assign({ origIdx: idx }, o));
+        ASSESS_STATE.shuffled[key] = shuffleArr(opts);
+      }
+      return ASSESS_STATE.shuffled[key];
+    }
+
+    function renderAssessStep() {
+      const st = ASSESS_STATE;
+      st.track = getTrackKey();
+      const bank = ASSESS_BANKS[st.track];
+      const stage = document.getElementById('assessStage');
+      const stepNum = st.step + 1;
+
+      document.getElementById('assessStepLabel').textContent = `Langkah ${stepNum} dari 10`;
+      document.getElementById('assessTrackBadge').textContent = st.step === 0 ? 'Profil Studi' : bank.label;
+      document.getElementById('assessFill').style.width = (stepNum * 10) + '%';
+      document.getElementById('assessPrevBtn').style.visibility = st.step === 0 ? 'hidden' : 'visible';
+      document.getElementById('assessNextBtn').textContent = st.step === 9 ? 'Lihat Hasil Analisis' : 'Lanjut';
+
+      let bodyHtml = '';
+      if (st.step === 0) {
+        const prodiOpts = st.campus === 'Payakumbuh'
+          ? ['S1 Manajemen (Payakumbuh)', 'S1 Ekonomi Pembangunan (Payakumbuh)']
+          : ['S1 Akuntansi', 'S1 Manajemen', 'S1 Ilmu Ekonomi', 'S1 Ekonomi Islam', 'S1 Kewirausahaan', 'D3 Akuntansi', 'D3 Manajemen Pemasaran', 'D3 Administrasi Perkantoran', 'D3 Perbankan dan Keuangan'];
+        if (!prodiOpts.includes(st.prodi)) st.prodi = prodiOpts[0];
+        bodyHtml = `
+          <div class="assess-step-kicker">Langkah Awal</div>
+          <div class="assess-q">Sesuaikan profil studi Anda terlebih dahulu</div>
+          <p class="assess-q-sub">Pertanyaan di langkah berikutnya otomatis menyesuaikan dengan kampus, program studi, dan tahap kuliah Anda</p>
+          <div class="profile-grid">
+            <div>
+              <label for="asCampus">Lokasi Kampus</label>
+              <select id="asCampus" class="assess-select" onchange="ASSESS_STATE.campus=this.value; ASSESS_STATE.answers={}; ASSESS_STATE.targets=[]; renderAssessStep();">
+                <option value="Padang" ${st.campus === 'Padang' ? 'selected' : ''}>Kampus Limau Manis Padang</option>
+                <option value="Payakumbuh" ${st.campus === 'Payakumbuh' ? 'selected' : ''}>Kampus II Payakumbuh</option>
+              </select>
+            </div>
+            <div>
+              <label for="asYear">Tahun Studi Saat Ini</label>
+              <select id="asYear" class="assess-select" onchange="ASSESS_STATE.year=this.value; ASSESS_STATE.answers={}; ASSESS_STATE.targets=[];">
+                <option value="1" ${st.year === '1' ? 'selected' : ''}>Tahun 1 (Semester 1 atau 2)</option>
+                <option value="2" ${st.year === '2' ? 'selected' : ''}>Tahun 2 (Semester 3 atau 4)</option>
+                <option value="3" ${st.year === '3' ? 'selected' : ''}>Tahun 3 ke Atas (Semester 5+)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label for="asProdi">Program Studi</label>
+            <select id="asProdi" class="assess-select" onchange="ASSESS_STATE.prodi=this.value;">
+              ${prodiOpts.map(p => `<option value="${esc(p)}" ${st.prodi === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+            </select>
+          </div>`;
+      } else if (st.step >= 1 && st.step <= 6) {
+        const qIdx = st.step - 1;
+        const sc = bank.scenarios[qIdx];
+        const opts = getShuffledOptions(st.track, qIdx);
+        const picked = st.answers['q' + qIdx];
+        bodyHtml = `
+          <div class="assess-step-kicker">${esc(sc.kicker)}</div>
+          <div class="assess-q">${esc(sc.q)}</div>
+          <p class="assess-q-sub">Pilih satu respons yang paling menggambarkan kebiasaan atau minat Anda</p>
+          <div class="assess-options">
+            ${opts.map((o, i) => `
+              <button type="button" class="assess-opt ${picked === o.origIdx ? 'selected' : ''}" onclick="pickScenario(${qIdx}, ${o.origIdx})">
+                <span class="opt-bullet"></span>
+                <span>${esc(o.text)}</span>
+              </button>`).join('')}
+          </div>`;
+      } else if (st.step === 7 || st.step === 8) {
+        const sIdx = st.step - 7;
+        const sc = bank.scales[sIdx];
+        const picked = st.answers['s' + sIdx];
+        bodyHtml = `
+          <div class="assess-step-kicker">${esc(sc.kicker)}</div>
+          <div class="assess-q">${esc(sc.q)}</div>
+          <p class="assess-q-sub">Pilih angka 1 sampai 5 secara jujur agar rekomendasi tepat sasaran</p>
+          <div class="scale-row">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <button type="button" class="scale-btn ${picked === n ? 'selected' : ''}" onclick="pickScale(${sIdx}, ${n})">${n}</button>`).join('')}
+          </div>
+          <div class="scale-legend"><span>1 = ${esc(sc.lowText)}</span><span>5 = ${esc(sc.highText)}</span></div>`;
+      } else {
+        bodyHtml = `
+          <div class="assess-step-kicker">Langkah Terakhir</div>
+          <div class="assess-q">Pilih maksimal 2 target pribadi utama Anda tahun ini</div>
+          <p class="assess-q-sub">Pilihan ini menjadi penentu akhir untuk menyusun peringkat 3 pelatihan terbaik bagi Anda</p>
+          <div class="chip-grid">
+            ${bank.targets.map(t => `
+              <button type="button" class="target-chip ${st.targets.includes(t.id) ? 'selected' : ''}" onclick="toggleTargetChip('${esc(t.id)}')">${esc(t.label)}</button>`).join('')}
+          </div>`;
+      }
+
+      stage.classList.add('fade-out');
+      setTimeout(() => {
+        stage.innerHTML = bodyHtml;
+        stage.classList.remove('fade-out');
+      }, 150);
+    }
+
+    function pickScenario(qIdx, origIdx) {
+      ASSESS_STATE.answers['q' + qIdx] = origIdx;
+      renderAssessStep();
+    }
+
+    function pickScale(sIdx, val) {
+      ASSESS_STATE.answers['s' + sIdx] = val;
+      renderAssessStep();
+    }
+
+    function toggleTargetChip(id) {
+      const arr = ASSESS_STATE.targets;
+      const idx = arr.indexOf(id);
+      if (idx !== -1) arr.splice(idx, 1);
+      else if (arr.length < 2) arr.push(id);
+      else { arr.shift(); arr.push(id); }
+      renderAssessStep();
+    }
+
+    function assessPrev() {
+      if (ASSESS_STATE.step > 0) {
+        ASSESS_STATE.step--;
+        renderAssessStep();
+      }
+    }
+
+    function assessNext() {
+      const st = ASSESS_STATE;
+      if (st.step >= 1 && st.step <= 6 && st.answers['q' + (st.step - 1)] === undefined) {
+        alert('Silakan pilih salah satu jawaban terlebih dahulu');
+        return;
+      }
+      if ((st.step === 7 || st.step === 8) && st.answers['s' + (st.step - 7)] === undefined) {
+        alert('Silakan pilih angka 1 sampai 5 terlebih dahulu');
+        return;
+      }
+      if (st.step === 9) {
+        if (!st.targets.length) {
+          alert('Pilih minimal 1 target pribadi terlebih dahulu');
+          return;
+        }
+        computeAndShowAssessmentResult();
+        return;
+      }
+      st.step++;
+      renderAssessStep();
+    }
+
+    function computeAndShowAssessmentResult() {
+      const st = ASSESS_STATE;
+      const bank = ASSESS_BANKS[st.track];
+      const topicScores = {};
+      const dims = { data: 2, komunikasi: 2, analisis: 2, finansial: 2, manajemen: 2 };
+
+      // 1. Prodi subtle alignment bonus (especially helpful for Tahap III and Ekonomi Islam)
+      const pLower = st.prodi.toLowerCase();
+      if (st.track === 'tahap1' && pLower.includes('islam')) topicScores.islamic_fin = (topicScores.islamic_fin || 0) + 2;
+      if (st.track === 'tahap3') {
+        if (pLower.includes('akuntansi')) topicScores.acc_analytics = (topicScores.acc_analytics || 0) + 2;
+        if (pLower.includes('ilmu ekonomi')) { topicScores.econ_data = (topicScores.econ_data || 0) + 2; topicScores.stat_soft = (topicScores.stat_soft || 0) + 1; }
+        if (pLower.includes('manajemen')) { topicScores.dm_pro = (topicScores.dm_pro || 0) + 1; topicScores.hr = (topicScores.hr || 0) + 1; }
+      }
+
+      // 2. Scenario weights
+      bank.scenarios.forEach((sc, idx) => {
+        const origIdx = st.answers['q' + idx];
+        const opt = sc.options[origIdx];
+        if (!opt) return;
+        Object.keys(opt.w || {}).forEach(k => { topicScores[k] = (topicScores[k] || 0) + opt.w[k]; });
+        Object.keys(opt.d || {}).forEach(k => { dims[k] = (dims[k] || 0) + opt.d[k]; });
+      });
+
+      // 3. Scale urgency boost (lower self-rating = higher training urgency)
+      bank.scales.forEach((sc, idx) => {
+        const val = st.answers['s' + idx] || 3;
+        const urgency = Math.max(0, 6 - val);
+        Object.keys(sc.invertTarget || {}).forEach(k => {
+          topicScores[k] = (topicScores[k] || 0) + Math.round((sc.invertTarget[k] * urgency) / 3);
+        });
+      });
+
+      // 4. Target chips boost
+      st.targets.forEach(tid => {
+        const t = bank.targets.find(x => x.id === tid);
+        if (!t) return;
+        Object.keys(t.w || {}).forEach(k => { topicScores[k] = (topicScores[k] || 0) + t.w[k]; });
+      });
+
+      // Ensure all topics in current track exist in ranking
+      const trackTopics = {
+        tahap1: ['office', 'ai_integrity', 'presentation', 'critical', 'leadership', 'fin_lit', 'islamic_fin'],
+        tahap2: ['adv_excel', 'bda', 'dm_fund', 'fin_rep', 'research'],
+        tahap3: ['acc_analytics', 'econ_data', 'bda_proj', 'dm_pro', 'hr', 'pm', 'stat_soft'],
+        pyk: ['pyk_excel', 'pyk_econ', 'pyk_dm', 'pyk_hrpm']
+      }[st.track];
+
+      const ranked = trackTopics
+        .map(k => ({ key: k, score: topicScores[k] || 1, meta: TOPIC_META[k] }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const maxScore = Math.max(ranked[0].score, 10);
+      const maxDim = Math.max(dims.data, dims.komunikasi, dims.analisis, dims.finansial, dims.manajemen, 8);
+
+      const dimLabels = [
+        { k: 'data', label: 'Olah Data dan Teknologi' },
+        { k: 'analisis', label: 'Analisis dan Riset' },
+        { k: 'finansial', label: 'Keuangan dan Akuntansi' },
+        { k: 'manajemen', label: 'Bisnis dan Manajemen' },
+        { k: 'komunikasi', label: 'Komunikasi dan Kolaborasi' }
+      ].sort((a, b) => dims[b.k] - dims[a.k]);
+
+      const topDimName = dimLabels[0].label.toLowerCase();
+      const secondDimName = dimLabels[1].label.toLowerCase();
+
+      // Match each recommended topic to a live class from ALL_CLASSES
+      const recCardsHtml = ranked.map((r, i) => {
+        const pct = Math.min(98, Math.max(72, Math.round(70 + (r.score / maxScore) * 27) - i * 4));
+        const liveMatches = ALL_CLASSES.filter(c =>
+          c.kampus === st.campus && c.nama.toLowerCase().includes(r.meta.match.toLowerCase())
+        );
+        const liveCls = liveMatches.find(c => c.statusBuka === 'BUKA' && c.sisa > 0) || liveMatches[0] || null;
+
+        const metaHtml = liveCls
+          ? `<div style="font-size:13px; color:var(--muted); margin-top:6px;">${esc(liveCls.tanggal)} · ${esc(liveCls.ruangan)}<br/>Sisa kursi: <strong>${liveCls.sisa}/${liveCls.kuota}</strong></div>`
+          : `<div style="font-size:13px; color:var(--muted); margin-top:6px;">Kampus ${esc(st.campus)} · ${esc(bank.label)}</div>`;
+
+        const actionBtn = liveCls
+          ? (liveCls.statusBuka === 'BUKA'
+            ? `<button class="btn btn-primary btn-full" onclick="startClassReg('${esc(liveCls.id)}')">${liveCls.sisa > 0 ? 'Daftar Kelas Ini' : 'Masuk Daftar Tunggu'}</button>`
+            : `<button class="btn btn-disabled btn-full" disabled>Pendaftaran Ditutup</button>`)
+          : `<button class="btn btn-outline btn-full" onclick="switchView('catalog')">Cari di Program Pelatihan</button>`;
+
+        return `
+          <div class="rec-card ${i === 0 ? 'top1' : ''}">
+            <div>
+              <div class="rec-rank">
+                <span class="tag ${i === 0 ? 'tag-open' : 'tag-padang'}">Rekomendasi #${i + 1}</span>
+                <span class="rec-match">${pct}% Cocok</span>
+              </div>
+              <h3 style="font-family:'Manrope',sans-serif; font-size:18px; font-weight:700; line-height:1.3;">${esc(liveCls ? liveCls.nama : r.meta.match)}</h3>
+              ${metaHtml}
+              <div class="rec-reason">${esc(r.meta.reason)}</div>
+            </div>
+            <div>${actionBtn}</div>
+          </div>`;
+      }).join('');
+
+      const resBox = document.getElementById('assessResultBox');
+      resBox.innerHTML = `
+        <div class="result-hero">
+          <div class="eyebrow">Hasil Pemetaan Kompetensi · ${esc(st.prodi)} (${esc(st.campus)})</div>
+          <h2>Kecenderungan utama Anda mengarah ke ${esc(topDimName)}</h2>
+          <p>Berdasarkan 10 jawaban Anda pada ${esc(bank.label)}, kekuatan dan kebutuhan pengembangan terbesar Anda berada pada bidang ${esc(topDimName)} yang ditopang oleh ${esc(secondDimName)}. Tiga pelatihan di bawah ini dipilih secara khusus untuk mempercepat kesiapan akademik maupun karier Anda di tahun 2027</p>
+        </div>
+
+        <div class="dim-card">
+          <h3>Profil Lima Dimensi Kompetensi Anda</h3>
+          <div class="dim-list">
+            ${dimLabels.map(d => {
+              const w = Math.min(100, Math.max(20, Math.round((dims[d.k] / maxDim) * 100)));
+              return `
+                <div>
+                  <div class="dim-row-head"><span>${esc(d.label)}</span><span>${w}%</span></div>
+                  <div class="dim-bar"><div class="dim-bar-fill" style="width:${w}%"></div></div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2>Tiga Rekomendasi Pelatihan Terbaik</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openAssessment()">Ulangi Asesmen</button>
+            <button class="btn btn-primary btn-sm" onclick="switchView('catalog')">Lihat Semua Kelas</button>
+          </div>
+        </div>
+
+        <div class="rec-grid">${recCardsHtml}</div>`;
+
+      document.getElementById('assessQuizBox').style.display = 'none';
+      resBox.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    initApp();
       } catch (err) {
         errBox.textContent = err.message; errBox.style.display = 'block';
       } finally {
