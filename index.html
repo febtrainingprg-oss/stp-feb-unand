@@ -349,7 +349,7 @@
       letter-spacing: -0.035em;
       margin-bottom: 24px;
     }
-    .mask-line { display: block; overflow: hidden; padding-bottom: 4px; }
+    .mask-line { display: block; overflow: hidden; padding: 0.04em 0 0.22em; margin-bottom: -0.18em; }
     .mask-line > span {
       display: block;
       transform: translateY(110%);
@@ -2396,7 +2396,8 @@
       max-width: 100%;
     }
     .hero-minimal .hero-title .mask-line {
-      padding-bottom: 0.08em;
+      padding: 0.04em 0 0.24em;
+      margin-bottom: -0.18em;
     }
     @media (max-width: 760px) {
       .hero-minimal .hero-title {
@@ -2439,6 +2440,285 @@
       border: 1px solid #E2E8F0;
       padding: 6px 11px;
       border-radius: 999px;
+    }
+
+  
+    /* === ANTI-SLOP SWISS-EDITORIAL CURRICULUM, TRACKS & DUAL-CAMPUS MONOGRAPH === */
+    .curr-ledger {
+      margin-top: 38px;
+      border-top: 2px solid #0F172A;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .curr-col {
+      position: relative;
+      padding: 28px 26px 26px;
+      border-right: 1px solid rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease;
+    }
+    .curr-col:last-child { border-right: none; }
+    .curr-col::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: 0; right: 0; height: 2px;
+      background: #0B4635;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .curr-col:hover { background: rgba(15, 23, 42, 0.028); }
+    .curr-col:hover::before { transform: scaleX(1); }
+    .curr-meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    }
+    .curr-num {
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+    .curr-col:hover .curr-num { color: #0B4635; }
+    .curr-year-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .curr-col h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .curr-col p {
+      font-size: 14px;
+      line-height: 1.62;
+      color: #334155;
+      margin: 0 0 18px;
+    }
+    .curr-topics {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #475569;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.16);
+      margin-bottom: 18px;
+    }
+    .curr-topics strong { color: #0F172A; font-weight: 600; }
+    .curr-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+    }
+    .curr-link svg { width: 15px; height: 15px; transition: transform 0.22s ease; }
+    .curr-link:hover { color: #0B4635; }
+    .curr-link:hover svg { transform: translateX(4px); }
+
+    /* Asymmetric Swiss Directory for 4 Rumpun */
+    .track-editorial {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.65fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .track-left-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0B4635;
+      margin-bottom: 10px;
+    }
+    .track-left h3 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #0F172A;
+      margin: 0 0 12px;
+    }
+    .track-left p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #334155;
+      margin: 0;
+    }
+    .track-list {
+      border-top: 1.5px solid #0F172A;
+    }
+    .track-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.15);
+      padding: 20px 10px;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.22s ease, padding-left 0.22s ease;
+    }
+    .track-row:hover {
+      background: rgba(15, 23, 42, 0.035);
+      padding-left: 18px;
+    }
+    .track-idx {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .track-row:hover .track-idx { color: #0B4635; }
+    .track-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: -0.015em;
+      margin-bottom: 3px;
+    }
+    .track-desc {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .track-arrow {
+      width: 18px;
+      height: 18px;
+      color: #0F172A;
+      opacity: 0.45;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .track-row:hover .track-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* Unified Architectural Dual-Campus Monograph */
+    .campus-monograph {
+      margin-top: 64px;
+      border: 1.5px solid #0F172A;
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .cm-panel {
+      padding: 36px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cm-padang {
+      background: #0B1F1A;
+      color: #F8FAFC;
+    }
+    .cm-pyk {
+      background: #FAF8F3;
+      color: #0F172A;
+      border-left: 1.5px solid #0F172A;
+    }
+    .cm-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cm-padang .cm-eyebrow { color: #F59E0B; }
+    .cm-pyk .cm-eyebrow { color: #0B4635; }
+    .cm-metrics {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .cm-pyk .cm-metrics { border-bottom-color: rgba(15, 23, 42, 0.15); }
+    .cm-stat-val {
+      font-size: clamp(34px, 4.2vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cm-stat-lbl {
+      font-size: 12px;
+      margin-top: 5px;
+      opacity: 0.78;
+    }
+    .cm-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 0 24px;
+      opacity: 0.88;
+    }
+    .cm-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      width: fit-content;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .cm-padang .cm-cta {
+      background: #FAF8F3;
+      color: #0B1F1A;
+      border: 1px solid #FAF8F3;
+    }
+    .cm-padang .cm-cta:hover { background: #E2E8F0; }
+    .cm-pyk .cm-cta {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #0F172A;
+    }
+    .cm-pyk .cm-cta:hover { background: #0B4635; border-color: #0B4635; }
+    .cm-cta svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+    .cm-cta:hover svg { transform: translateX(3px); }
+
+    @media (max-width: 900px) {
+      .curr-ledger { grid-template-columns: 1fr; }
+      .curr-col { border-right: none; border-bottom: 1px solid rgba(15, 23, 42, 0.14); padding: 24px 6px; }
+      .curr-col:last-child { border-bottom: none; }
+      .track-editorial { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
+      .campus-monograph { grid-template-columns: 1fr; margin-top: 48px; }
+      .cm-pyk { border-left: none; border-top: 1.5px solid #0F172A; }
+      .cm-panel { padding: 28px 22px; }
     }
 
   </style>
@@ -2609,56 +2889,137 @@
             <p class="ed-sub">Materi disusun bertahap mengikuti tahun studi mahasiswa agar keterampilan berkembang rapi dari fondasi sampai proyek terapan.</p>
           </div>
 
-          <div class="stage-grid reveal">
-            <div class="stage-card">
-              <span class="stage-pill" style="background:#E0E7FF;color:#3730A3;">Tahun 1</span>
-              <h3>Fondasi Akademik dan Profesional</h3>
-              <p>Membentuk kebiasaan kerja modern, komunikasi efektif, literasi keuangan, dan etika penggunaan AI sejak semester awal.</p>
-              <div class="stage-topics">Topik: Teknik Presentasi, Basic Office, Critical Thinking, Leadership, AI Literacy, Financial Literacy</div>
+          <!-- 1. EDITORIAL CURRICULUM LEDGER (ANTI-SLOP, TANPA 3 KARTU PUTIH MENGAMBANG) -->
+          <div class="curr-ledger reveal">
+            <div class="curr-col">
+              <div>
+                <div class="curr-meta-row">
+                  <span class="curr-num">01</span>
+                  <span class="curr-year-label">Tahun 1 · Fondasi</span>
+                </div>
+                <h3>Fondasi Akademik dan Profesional</h3>
+                <p>Membentuk kebiasaan kerja modern, komunikasi efektif, literasi keuangan, dan etika penggunaan AI sejak semester awal.</p>
+                <div class="curr-topics"><strong>Cakupan:</strong> Teknik Presentasi, Basic Office, Critical Thinking, Leadership, AI Literacy, Financial Literacy</div>
+              </div>
+              <button class="curr-link" onclick="jumpToCatalogFilter('ALL', 'Tahap I')">
+                <span>Lihat kelas Tahun 1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
-            <div class="stage-card">
-              <span class="stage-pill" style="background:#FEF3C7;color:#92400E;">Tahun 2</span>
-              <h3>Keterampilan Teknis Terapan</h3>
-              <p>Mulai menguasai pengolahan data bisnis, laporan keuangan, riset survei, dan pemasaran digital tingkat dasar.</p>
-              <div class="stage-topics">Topik: Advanced Excel, Business Data Analytics, Digital Marketing, Financial Reporting, Research Skills</div>
+
+            <div class="curr-col">
+              <div>
+                <div class="curr-meta-row">
+                  <span class="curr-num">02</span>
+                  <span class="curr-year-label">Tahun 2 · Terapan</span>
+                </div>
+                <h3>Keterampilan Teknis Terapan</h3>
+                <p>Mulai menguasai pengolahan data bisnis, laporan keuangan, riset survei, dan pemasaran digital tingkat dasar.</p>
+                <div class="curr-topics"><strong>Cakupan:</strong> Advanced Excel, Business Data Analytics, Digital Marketing, Financial Reporting, Research Skills</div>
+              </div>
+              <button class="curr-link" onclick="jumpToCatalogFilter('ALL', 'Tahap II')">
+                <span>Lihat kelas Tahun 2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
-            <div class="stage-card">
-              <span class="stage-pill" style="background:#CCFBF1;color:#115E59;">Tahun 3+</span>
-              <h3>Spesialisasi dan Proyek Nyata</h3>
-              <p>Memperdalam keahlian sesuai minat karier melalui proyek analitik, perangkat statistik, manajemen SDM, dan manajemen proyek.</p>
-              <div class="stage-topics">Topik: Digital Marketing Pro, Accounting Analytics, HR Management, Statistical Software, Project Management</div>
+
+            <div class="curr-col">
+              <div>
+                <div class="curr-meta-row">
+                  <span class="curr-num">03</span>
+                  <span class="curr-year-label">Tahun 3+ · Spesialisasi</span>
+                </div>
+                <h3>Spesialisasi dan Proyek Nyata</h3>
+                <p>Memperdalam keahlian sesuai minat karier melalui proyek analitik, perangkat statistik, manajemen SDM, dan manajemen proyek.</p>
+                <div class="curr-topics"><strong>Cakupan:</strong> Digital Marketing Pro, Accounting Analytics, HR Management, Statistical Software, Project Management</div>
+              </div>
+              <button class="curr-link" onclick="jumpToCatalogFilter('ALL', 'Tahap III')">
+                <span>Lihat kelas Tahun 3+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="pillar-grid reveal">
-            <div class="pillar-card">
-              <h4>Analitik Data &amp; Excel</h4>
-              <p>Olah data bisnis, dasbor interaktif, dan pemodelan keputusan berbasis angka.</p>
+          <!-- 2. ASYMMETRIC SWISS DIRECTORY: EMPAT RUMPUN KEAHLIAN -->
+          <div class="track-editorial reveal">
+            <div class="track-left">
+              <div class="track-left-kicker">Rumpun Kompetensi</div>
+              <h3>Empat jalur keahlian inti</h3>
+              <p>Mahasiswa bebas memilih fokus pada satu jalur linear dari Tahun 1 sampai Tahun 3+, atau memadukan kelas lintas rumpun sesuai rencana karier.</p>
             </div>
-            <div class="pillar-card c2">
-              <h4>Pemasaran Digital</h4>
-              <p>Strategi konten, kampanye terukur, dan optimasi kanal digital untuk bisnis.</p>
-            </div>
-            <div class="pillar-card c3">
-              <h4>Akuntansi &amp; Keuangan</h4>
-              <p>Analisis laporan keuangan, literasi finansial konvensional dan syariah.</p>
-            </div>
-            <div class="pillar-card c4">
-              <h4>Riset &amp; Manajemen</h4>
-              <p>Perangkat lunak statistik, survei lapangan, kepemimpinan, dan pengelolaan proyek.</p>
+            <div class="track-list">
+              <button class="track-row" onclick="jumpToCatalogFilter('ALL', 'ALL')">
+                <span class="track-idx">01</span>
+                <div>
+                  <div class="track-title">Analitik Data &amp; Excel</div>
+                  <div class="track-desc">Olah data bisnis, dasbor interaktif, dan pemodelan keputusan berbasis angka.</div>
+                </div>
+                <svg class="track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="track-row" onclick="jumpToCatalogFilter('ALL', 'ALL')">
+                <span class="track-idx">02</span>
+                <div>
+                  <div class="track-title">Pemasaran Digital</div>
+                  <div class="track-desc">Strategi konten, kampanye terukur, dan optimasi kanal digital untuk bisnis.</div>
+                </div>
+                <svg class="track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="track-row" onclick="jumpToCatalogFilter('ALL', 'ALL')">
+                <span class="track-idx">03</span>
+                <div>
+                  <div class="track-title">Akuntansi &amp; Keuangan</div>
+                  <div class="track-desc">Analisis laporan keuangan, literasi finansial konvensional dan syariah.</div>
+                </div>
+                <svg class="track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="track-row" onclick="jumpToCatalogFilter('ALL', 'ALL')">
+                <span class="track-idx">04</span>
+                <div>
+                  <div class="track-title">Riset &amp; Manajemen</div>
+                  <div class="track-desc">Perangkat lunak statistik, survei lapangan, kepemimpinan, dan pengelolaan proyek.</div>
+                </div>
+                <svg class="track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="campus-compare reveal">
-            <div class="campus-box">
-              <span class="c-tag">Kampus Limau Manis Padang</span>
-              <h4>36 Kelas · 2.480 Kursi per Tahun</h4>
-              <p>Tersedia lengkap untuk Tahun 1, Tahun 2, hingga Tahun 3+ bagi seluruh program studi Sarjana dan Vokasi di Padang.</p>
+          <!-- 3. UNIFIED ARCHITECTURAL DUAL-CAMPUS MONOGRAPH -->
+          <div class="campus-monograph reveal">
+            <div class="cm-panel cm-padang">
+              <div>
+                <div class="cm-eyebrow">Kampus Limau Manis Padang</div>
+                <div class="cm-metrics">
+                  <div>
+                    <div class="cm-stat-val">36</div>
+                    <div class="cm-stat-lbl">Kelas Pelatihan</div>
+                  </div>
+                  <div>
+                    <div class="cm-stat-val">2.480</div>
+                    <div class="cm-stat-lbl">Kursi per Tahun</div>
+                  </div>
+                </div>
+                <p class="cm-desc">Tersedia lengkap untuk Tahun 1, Tahun 2, hingga Tahun 3+ bagi seluruh program studi Sarjana dan Vokasi di Kampus Padang.</p>
+              </div>
+              <button class="cm-cta" onclick="jumpToCatalogFilter('Padang', 'ALL')">
+                <span>Buka Katalog Padang</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
-            <div class="campus-box pyk">
-              <span class="c-tag">Kampus II Payakumbuh</span>
-              <h4>7 Kelas · 189 Kursi per Tahun</h4>
-              <p>Tersedia untuk Tahun 1 (Basic Office, Teknik Presentasi, Financial Literacy Hybrid), Tahun 2 (Advanced Excel, Business Data Analytics), dan Tahun 3+ (Project Management, BDA Applied Project).</p>
+
+            <div class="cm-panel cm-pyk">
+              <div>
+                <div class="cm-eyebrow">Kampus II Payakumbuh</div>
+                <div class="cm-metrics">
+                  <div>
+                    <div class="cm-stat-val">07</div>
+                    <div class="cm-stat-lbl">Kelas Pelatihan</div>
+                  </div>
+                  <div>
+                    <div class="cm-stat-val">189</div>
+                    <div class="cm-stat-lbl">Kursi per Tahun</div>
+                  </div>
+                </div>
+                <p class="cm-desc">Satu kelas khusus per pelatihan untuk Tahun 1 (Basic Office, Teknik Presentasi, Financial Literacy Hybrid), Tahun 2 (Advanced Excel, Business Data Analytics), dan Tahun 3+ (Project Management, BDA Applied Project).</p>
+              </div>
+              <button class="cm-cta" onclick="jumpToCatalogFilter('Payakumbuh', 'ALL')">
+                <span>Buka Katalog Payakumbuh</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
         </div>
@@ -3240,6 +3601,15 @@
     }
 
     /* ===== SMOOTH FULL-PAGE VIEW TRANSITION (POLA A) ===== */
+    function jumpToCatalogFilter(campus, tahap) {
+      if (campus) ACTIVE_CAMPUS = campus;
+      if (tahap) ACTIVE_TAHAP = tahap;
+      switchView('catalog');
+      setTimeout(() => {
+        if (typeof renderClasses === 'function') renderClasses();
+      }, 120);
+    }
+
     function switchView(target, fromPopstate) {
       if (target === ACTIVE_VIEW) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
