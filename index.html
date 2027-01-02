@@ -6787,11 +6787,20 @@
       document.getElementById('assessNextBtn').textContent = st.step === 9 ? 'Lihat Hasil Analisis' : 'Lanjut';
 
       let bodyHtml = '';
+      if (CURRENT_USER && CURRENT_USER.kampus) {
+        st.campus = CURRENT_USER.kampus;
+        st.track = getTrackKey();
+      }
       if (st.step === 0) {
+        const isCampusLocked = Boolean(CURRENT_USER && CURRENT_USER.kampus);
         const prodiOpts = st.campus === 'Payakumbuh'
           ? ['S1 Manajemen (Payakumbuh)', 'S1 Ekonomi Pembangunan (Payakumbuh)']
           : ['S1 Akuntansi', 'S1 Manajemen', 'S1 Ilmu Ekonomi', 'S1 Ekonomi Islam', 'S1 Kewirausahaan', 'D3 Akuntansi', 'D3 Manajemen Pemasaran', 'D3 Administrasi Perkantoran', 'D3 Perbankan dan Keuangan'];
         if (!prodiOpts.includes(st.prodi)) st.prodi = prodiOpts[0];
+        const campusOptionsHtml = isCampusLocked
+          ? `<option value="${esc(st.campus)}" selected>${st.campus === 'Payakumbuh' ? 'Kampus II Payakumbuh' : 'Kampus Limau Manis Padang'}</option>`
+          : `<option value="Padang" ${st.campus === 'Padang' ? 'selected' : ''}>Kampus Limau Manis Padang</option>
+                <option value="Payakumbuh" ${st.campus === 'Payakumbuh' ? 'selected' : ''}>Kampus II Payakumbuh</option>`;
         bodyHtml = `
           <div class="assess-step-kicker">Langkah Awal</div>
           <div class="assess-q">Sesuaikan profil studi Anda terlebih dahulu</div>
@@ -6799,10 +6808,10 @@
           <div class="profile-grid">
             <div>
               <label for="asCampus">Lokasi Kampus</label>
-              <select id="asCampus" class="assess-select" onchange="ASSESS_STATE.campus=this.value; ASSESS_STATE.answers={}; ASSESS_STATE.targets=[]; renderAssessStep();">
-                <option value="Padang" ${st.campus === 'Padang' ? 'selected' : ''}>Kampus Limau Manis Padang</option>
-                <option value="Payakumbuh" ${st.campus === 'Payakumbuh' ? 'selected' : ''}>Kampus II Payakumbuh</option>
+              <select id="asCampus" class="assess-select" ${isCampusLocked ? 'disabled style="opacity:0.85; cursor:not-allowed; background:#F1F5F9;"' : ''} onchange="if(!(CURRENT_USER && CURRENT_USER.kampus)){ ASSESS_STATE.campus=this.value; ASSESS_STATE.answers={}; ASSESS_STATE.targets=[]; renderAssessStep(); }">
+                ${campusOptionsHtml}
               </select>
+              ${isCampusLocked ? '<div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Terkunci otomatis sesuai kampus akun Anda</div>' : ''}
             </div>
             <div>
               <label for="asYear">Tahun Studi Saat Ini</label>
@@ -6985,8 +6994,9 @@
       // Match each recommended topic to a live class from ALL_CLASSES
       const recCardsHtml = ranked.map((r, i) => {
         const pct = Math.min(98, Math.max(72, Math.round(70 + (r.score / maxScore) * 27) - i * 4));
+        const effAssessCampus = (CURRENT_USER && CURRENT_USER.kampus) ? CURRENT_USER.kampus : st.campus;
         const liveMatches = ALL_CLASSES.filter(c =>
-          c.kampus === st.campus && c.nama.toLowerCase().includes(r.meta.match.toLowerCase())
+          (c.kampus || '').trim().toLowerCase() === effAssessCampus.trim().toLowerCase() && c.nama.toLowerCase().includes(r.meta.match.toLowerCase())
         );
         const liveCls = liveMatches.find(c => c.statusBuka === 'BUKA' && c.sisa > 0) || liveMatches[0] || null;
 
