@@ -3001,6 +3001,129 @@
       .cal-controls { padding: 14px 16px !important; }
     }
 
+  
+    /* === v10.12 COHESIVE SMOOTH FROSTED SURFACES + RICH FLOWING SCROLL GRADIENT === */
+    body,
+    body[data-scroll-mood] {
+      background-color: var(--scroll-bg, rgb(214, 229, 255)) !important;
+      background-image: linear-gradient(180deg, var(--scroll-bg, rgb(214, 229, 255)) 0%, var(--scroll-bg-2, rgb(232, 230, 235)) 100%) !important;
+      background-attachment: fixed !important;
+    }
+    body[data-scroll-mood] header:not(.on-hero) {
+      background: var(--scroll-header-bg, rgba(214, 229, 255, 0.84)) !important;
+      backdrop-filter: blur(18px) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Smooth cohesive Calendar (Rich Multi-Color, Frosted Seamless Frame) */
+    .cal-shell {
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.07) !important;
+    }
+    .cal-controls {
+      background: rgba(255, 255, 255, 0.55) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      padding: 18px 24px !important;
+    }
+    .cal-month-btn {
+      border-radius: 999px !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      padding: 7px 14px !important;
+    }
+    .cal-month-btn.active {
+      background: #0F172A !important;
+      color: #FFFFFF !important;
+      border-color: #0F172A !important;
+    }
+    .cal-campus-filter {
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.8) !important;
+      padding: 3px;
+    }
+    .cal-campus-btn {
+      border-right: none !important;
+      border-radius: 999px !important;
+      padding: 6px 14px !important;
+      background: transparent !important;
+    }
+    .cal-campus-btn.active {
+      background: #0B4635 !important;
+      color: #FFFFFF !important;
+    }
+    .cal-board {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      border-radius: 16px !important;
+    }
+    .cal-board-head,
+    .cal-agenda-head {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+    }
+    .cal-day { border-radius: 10px !important; }
+    .cal-ev-card {
+      border-radius: 16px !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+      padding: 13px 16px 13px 13px !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+    }
+    .cal-ev-card:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07) !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    .cal-ev-card.tone-t1 { background: rgba(239, 246, 255, 0.88) !important; }
+    .cal-ev-card.tone-t2 { background: rgba(255, 251, 235, 0.88) !important; }
+    .cal-ev-card.tone-t3 { background: rgba(236, 253, 245, 0.88) !important; }
+    .cal-ev-card.tone-pyk { background: rgba(255, 247, 237, 0.9) !important; }
+    .cal-date-stamp { border-radius: 12px !important; }
+    .cal-ev-btn { border-radius: 10px !important; }
+
+    /* Smooth cohesive Curriculum Ledger & Rumpun Directory */
+    .curr-ledger {
+      border-top: 1.5px solid rgba(15, 23, 42, 0.18) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      overflow: hidden;
+    }
+    .curr-col { border-right-color: rgba(15, 23, 42, 0.09) !important; }
+    .curr-col:hover { background: rgba(255, 255, 255, 0.55) !important; }
+    .track-list {
+      border-top: 1px solid rgba(15, 23, 42, 0.14) !important;
+    }
+    .track-row {
+      border-radius: 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+    }
+    .track-row:hover {
+      background: rgba(255, 255, 255, 0.58) !important;
+    }
+
+    /* Smooth cohesive Dual-Campus Monograph */
+    .campus-monograph {
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08) !important;
+    }
+    .cm-padang {
+      background: linear-gradient(145deg, #0A251D 0%, #123B2F 100%) !important;
+    }
+    .cm-pyk {
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(16px);
+      border-left: 1px solid rgba(15, 23, 42, 0.09) !important;
+    }
+    .cm-cta { border-radius: 11px !important; padding: 11px 18px !important; }
+
   </style>
 </head>
 <body>
@@ -6220,11 +6343,11 @@
       if (!homeView) return;
       // Transisi gradasi warna latar belakang berjalan mulus mengikuti posisi scroll (tanpa loncatan kontras)
       const smoothStops = [
-        [244, 246, 251], // Atas: kabut biru-abu sangat lembut (#F4F6FB)
-        [248, 245, 238], // Kurikulum: kertas gading hangat (#F8F5EE)
-        [239, 246, 242], // Pengalaman Belajar: hijau sage pucat (#EFF6F2)
-        [245, 243, 248], // Alur & FAQ: abu mutiara halus (#F5F3F8)
-        [244, 246, 249]  // Bawah: netral sejuk (#F4F6F9)
+        [214, 229, 255], // Atas: biru langit lembut kaya warna (#D6E5FF)
+        [252, 230, 186], // Kurikulum: krem keemasan hangat (#FCE6BA)
+        [196, 241, 225], // Pengalaman Belajar: zamrud mint segar (#C4F1E1)
+        [246, 217, 232], // Alur & FAQ: mawar pastel lembut (#F6D9E8)
+        [214, 230, 254]  // Bawah: biru sejuk harmonis (#D6E6FE)
       ];
       function lerpColor(c1, c2, t) {
         return [
