@@ -3739,6 +3739,8 @@
       }
     }
 
+    /* v10.8: Anchor offset for sticky navbar */
+    #panduanSection, #kalenderSection { scroll-margin-top: 78px; }
   </style>
 </head>
 <body>
@@ -3770,11 +3772,8 @@
       </nav>
 
       <div class="nav-actions" id="navAuthArea">
-        <button class="btn btn-outline btn-sm roll-trigger" onclick="openAuthModal('login')">
-          <span class="roll-wrap"><span>Masuk</span><span>Masuk</span></span>
-        </button>
-        <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('register')">
-          <span class="roll-wrap"><span>Daftar Akun</span><span>Daftar Akun</span></span>
+        <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('login')">
+          <span class="roll-wrap"><span>Masuk / Daftar</span><span>Masuk / Daftar</span></span>
         </button>
       </div>
 
@@ -3813,8 +3812,8 @@
             </h1>
             <p class="hero-lead">Pelatihan keterampilan praktis dan pencatatan kompetensi resmi untuk mahasiswa FEB Universitas Andalas.</p>
             <div class="hero-cta-row">
-              <button class="btn btn-special-daftar btn-lg roll-trigger" onclick="switchView('catalog')">
-                <span class="roll-wrap"><span>Daftar Sekarang</span><span>Daftar Sekarang</span></span>
+              <button class="btn btn-special-daftar btn-lg roll-trigger" id="heroAuthBtn" onclick="openAuthOrCatalog()">
+                <span class="roll-wrap"><span>Masuk / Daftar Akun</span><span>Masuk / Daftar Akun</span></span>
               </button>
               <button class="btn btn-cta-rekomendasi btn-lg roll-trigger" onclick="openAssessment()">
                 <span class="roll-wrap"><span>Bingung Pilih Kelas? Cek di Sini</span><span>Bingung Pilih Kelas? Cek di Sini</span></span>
@@ -3822,9 +3821,6 @@
               <a class="btn btn-hero-ghost btn-lg roll-trigger" href="https://drive.google.com/drive/folders/1Vo6hnSuY92hW0MzNdukpTo8aDDmYeoRO?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
                 <span class="roll-wrap"><span>Buku Panduan Peserta</span><span>Buku Panduan Peserta</span></span>
               </a>
-              <button class="btn btn-cta-passport btn-lg roll-trigger" onclick="openPassportOrAuth()">
-                <span class="roll-wrap"><span>Profil</span><span>Profil</span></span>
-              </button>
             </div>
           </div>
 
@@ -3932,19 +3928,19 @@
           <div class="cal-shell reveal">
             <div class="cal-controls">
               <div class="cal-months" id="calMonths"></div>
-              <div class="cal-campus-filter">
-                <button class="cal-campus-btn active" onclick="setCalCampus('ALL', this)">Semua</button>
-                <button class="cal-campus-btn" onclick="setCalCampus('Padang', this)">Padang</button>
-                <button class="cal-campus-btn" onclick="setCalCampus('Payakumbuh', this)">Payakumbuh</button>
+              <div class="cal-campus-filter" id="calCampusFilter">
+                <button class="cal-campus-btn active" data-cal-campus="ALL" onclick="setCalCampus('ALL', this)">Semua</button>
+                <button class="cal-campus-btn" data-cal-campus="Padang" onclick="setCalCampus('Padang', this)">Padang</button>
+                <button class="cal-campus-btn" data-cal-campus="Payakumbuh" onclick="setCalCampus('Payakumbuh', this)">Payakumbuh</button>
               </div>
             </div>
             <div class="cal-layout">
               <div class="cal-board">
                 <div class="cal-board-head">
                   <h3 id="calMonthTitle">Februari 2027</h3>
-                  <div class="cal-legend">
-                    <span><i class="cal-dot-pdg"></i> Padang</span>
-                    <span><i class="cal-dot-pyk"></i> Payakumbuh</span>
+                  <div class="cal-legend" id="calLegend">
+                    <span data-legend-campus="Padang"><i class="cal-dot-pdg"></i> Padang</span>
+                    <span data-legend-campus="Payakumbuh"><i class="cal-dot-pyk"></i> Payakumbuh</span>
                   </div>
                 </div>
                 <div class="cal-weekdays">
@@ -3972,7 +3968,7 @@
           <div class="reveal">
             <div class="ed-kicker">Kurikulum Berjenjang</div>
             <h2 class="ed-h2">Peta kompetensi dari <span class="accent-highlight">Tahun 1 sampai siap kerja</span></h2>
-            <p class="ed-sub">Materi disusun bertahap mengikuti tahun studi mahasiswa agar keterampilan berkembang rapi dari fondasi sampai proyek terapan.</p>
+            <p class="ed-sub">Materi disusun berjenjang mengikuti tahun studi mahasiswa agar keterampilan berkembang rapi dari fondasi sampai proyek terapan.</p>
           </div>
 
           <!-- 1. EDITORIAL CURRICULUM LEDGER (ANTI-SLOP, TANPA 3 KARTU PUTIH MENGAMBANG) -->
@@ -4230,7 +4226,7 @@
           <div>
             <div class="ed-kicker">Jadwal Resmi 2027</div>
             <h1>Program Pelatihan</h1>
-            <p id="catalogSubtitle">Pilih kelas pelatihan sesuai kampus dan tahap studi Anda. Seluruh kelas dilaksanakan pada akhir pekan</p>
+            <p id="catalogSubtitle">Pilih kelas pelatihan sesuai kampus dan tahun studi Anda. Seluruh kelas dilaksanakan pada akhir pekan</p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm roll-trigger" onclick="openAssessment()">
@@ -4670,8 +4666,13 @@
 
     /* ===== SMOOTH FULL-PAGE VIEW TRANSITION (POLA A) ===== */
     function jumpToCatalogFilter(campus, tahap) {
-      if (campus) ACTIVE_CAMPUS = campus;
+      if (CURRENT_USER && CURRENT_USER.kampus) {
+        ACTIVE_CAMPUS = CURRENT_USER.kampus;
+      } else if (campus) {
+        ACTIVE_CAMPUS = campus;
+      }
       if (tahap) ACTIVE_TAHAP = tahap;
+      if (typeof syncCampusScopeUi === 'function') syncCampusScopeUi();
       switchView('catalog');
       setTimeout(() => {
         if (typeof renderClasses === 'function') renderClasses();
@@ -4930,7 +4931,7 @@
       if (s === 'Tahap II') return 'Tahun 2';
       if (s === 'Tahap III') return 'Tahun 3+';
       if (s === 'Lintas Tahap') return 'Lintas Tahun';
-      return s.replace(/Tahap I\b/g, 'Tahun 1').replace(/Tahap II\b/g, 'Tahun 2').replace(/Tahap III\b/g, 'Tahun 3+').replace(/Lintas Tahap/g, 'Lintas Tahun');
+      return s.replace(/Tahap\s*III\b|Tahap\s*3\b/gi, 'Tahun 3+').replace(/Tahap\s*II\b|Tahap\s*2\b/gi, 'Tahun 2').replace(/Tahap\s*I\b|Tahap\s*1\b/gi, 'Tahun 1').replace(/Lintas\s*Tahap/gi, 'Lintas Tahun');
     }
 
     function showWelcomeBurst(user) {
@@ -4984,10 +4985,13 @@
       renderTrainingCalendar();
     }
     function setCalCampus(campus, btn) {
-      CAL_CAMPUS = campus;
+      if (CURRENT_USER && CURRENT_USER.kampus) {
+        CAL_CAMPUS = CURRENT_USER.kampus;
+      } else {
+        CAL_CAMPUS = campus;
+      }
       CAL_SELECTED_DAY = null;
-      document.querySelectorAll('.cal-campus-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      syncCampusScopeUi();
       renderTrainingCalendar();
     }
     function selectCalDay(day) {
@@ -5005,7 +5009,8 @@
       const agendaList = document.getElementById('calAgendaList');
       if (!monthsWrap || !daysGrid || !agendaList) return;
 
-      const scoped = ALL_CLASSES.filter(c => CAL_CAMPUS === 'ALL' || c.kampus === CAL_CAMPUS);
+      const effCalCampus = (CURRENT_USER && CURRENT_USER.kampus) ? CURRENT_USER.kampus : CAL_CAMPUS;
+      const scoped = ALL_CLASSES.filter(c => effCalCampus === 'ALL' || (c.kampus || '').trim().toLowerCase() === effCalCampus.trim().toLowerCase());
       const parsed = scoped.map(c => ({ c, info: parseClassDates(c.tanggal) })).filter(x => x.info.month >= 0);
 
       // Build month buttons (Feb - Nov or any month with classes)
@@ -5104,6 +5109,7 @@
       syncWaChannelUi();
       document.getElementById('statMode').textContent = SETTINGS.modePrioritas ? 'Prioritas 1x' : 'Umum';
       document.getElementById('emailHint').textContent = SETTINGS.wajibEmailUnand ? 'Wajib @student.unand.ac.id' : 'Masukkan email aktif Anda';
+      syncCampusScopeUi();
       updateStats();
       renderClasses();
       renderNavAuth();
@@ -5117,27 +5123,80 @@
       document.getElementById('statSisa').textContent = scoped.reduce((s, c) => s + (c.statusBuka === 'BUKA' ? c.sisa : 0), 0).toLocaleString('id-ID') + ' Kursi';
     }
 
+    function openAuthOrCatalog() {
+      if (CURRENT_USER) {
+        switchView('catalog');
+      } else {
+        openAuthModal('login');
+      }
+    }
+
+    function syncCampusScopeUi() {
+      const lockedCampus = (CURRENT_USER && CURRENT_USER.kampus) ? CURRENT_USER.kampus.trim() : null;
+      if (lockedCampus) {
+        ACTIVE_CAMPUS = lockedCampus;
+        CAL_CAMPUS = lockedCampus;
+      }
+      const normLocked = lockedCampus ? lockedCampus.toLowerCase() : null;
+
+      // 1. Katalog Pelatihan (#campusTabs): tampilkan HANYA kampus terdaftar saat login
+      document.querySelectorAll('#campusTabs .seg-btn').forEach(b => {
+        const val = (b.getAttribute('data-campus') || '').trim();
+        const normVal = val.toLowerCase();
+        if (normLocked) {
+          const match = (normVal === normLocked);
+          b.style.display = match ? '' : 'none';
+          b.classList.toggle('active', match);
+        } else {
+          b.style.display = '';
+          b.classList.toggle('active', normVal === (ACTIVE_CAMPUS || 'ALL').trim().toLowerCase());
+        }
+      });
+
+      // 2. Kalender Pelatihan (#calCampusFilter & #calLegend): tampilkan HANYA kampus terdaftar saat login
+      document.querySelectorAll('#calCampusFilter .cal-campus-btn').forEach(b => {
+        const val = (b.getAttribute('data-cal-campus') || '').trim();
+        const normVal = val.toLowerCase();
+        if (normLocked) {
+          const match = (normVal === normLocked);
+          b.style.display = match ? '' : 'none';
+          b.classList.toggle('active', match);
+        } else {
+          b.style.display = '';
+          b.classList.toggle('active', normVal === (CAL_CAMPUS || 'ALL').trim().toLowerCase());
+        }
+      });
+
+      document.querySelectorAll('#calLegend [data-legend-campus]').forEach(el => {
+        const normVal = (el.getAttribute('data-legend-campus') || '').trim().toLowerCase();
+        el.style.display = (!normLocked || normVal === normLocked) ? '' : 'none';
+      });
+    }
+
     function renderNavAuth() {
       const area = document.getElementById('navAuthArea');
       const mob = document.getElementById('mobileAuthArea');
+      const heroBtn = document.getElementById('heroAuthBtn');
       if (!CURRENT_USER) {
         area.innerHTML = `
-          <button class="btn btn-outline btn-sm roll-trigger" onclick="openAuthModal('login')">
-            <span class="roll-wrap"><span>Masuk</span><span>Masuk</span></span>
-          </button>
-          <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('register')">
-            <span class="roll-wrap"><span>Daftar Akun</span><span>Daftar Akun</span></span>
+          <button class="btn btn-special-daftar btn-sm roll-trigger" onclick="openAuthModal('login')">
+            <span class="roll-wrap"><span>Masuk / Daftar</span><span>Masuk / Daftar</span></span>
           </button>`;
         mob.innerHTML = `
-          <button class="btn btn-hero-light btn-sm" onclick="toggleMobileDrawer(false); openAuthModal('login')">Masuk</button>
-          <button class="btn btn-hero-ghost btn-sm" onclick="toggleMobileDrawer(false); openAuthModal('register')">Daftar Akun</button>`;
+          <button class="btn btn-special-daftar btn-sm" onclick="toggleMobileDrawer(false); openAuthModal('login')">Masuk / Daftar</button>`;
+        if (heroBtn) {
+          heroBtn.innerHTML = '<span class="roll-wrap"><span>Masuk / Daftar Akun</span><span>Masuk / Daftar Akun</span></span>';
+        }
       } else {
         area.innerHTML = `
           <span class="user-pill">${esc(CURRENT_USER.nama)} · ${esc(CURRENT_USER.kampus)}</span>
           <button class="btn btn-outline btn-sm" onclick="logout()">Keluar</button>`;
         mob.innerHTML = `
-          <span class="user-pill">${esc(CURRENT_USER.nama)}</span>
+          <span class="user-pill">${esc(CURRENT_USER.nama)} · ${esc(CURRENT_USER.kampus)}</span>
           <button class="btn btn-hero-ghost btn-sm" onclick="toggleMobileDrawer(false); logout()">Keluar</button>`;
+        if (heroBtn) {
+          heroBtn.innerHTML = '<span class="roll-wrap"><span>Buka Katalog Pelatihan</span><span>Buka Katalog Pelatihan</span></span>';
+        }
       }
     }
 
@@ -5161,9 +5220,12 @@
     }
 
     function setCampus(campus, btn) {
-      ACTIVE_CAMPUS = campus;
-      document.querySelectorAll('#campusTabs .seg-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      if (CURRENT_USER && CURRENT_USER.kampus) {
+        ACTIVE_CAMPUS = CURRENT_USER.kampus;
+      } else {
+        ACTIVE_CAMPUS = campus;
+      }
+      syncCampusScopeUi();
       renderClasses();
     }
     function setTahap(tahap, btn) {
@@ -5179,7 +5241,7 @@
       const effCampus = CURRENT_USER ? CURRENT_USER.kampus : ACTIVE_CAMPUS;
 
       const filtered = ALL_CLASSES.filter(c => {
-        if (effCampus !== 'ALL' && c.kampus !== effCampus) return false;
+        if (effCampus !== 'ALL' && (c.kampus || '').trim().toLowerCase() !== effCampus.trim().toLowerCase()) return false;
         if (ACTIVE_TAHAP !== 'ALL' && c.tahap !== ACTIVE_TAHAP) return false;
         if (onlyOpen && (c.statusBuka !== 'BUKA' || c.sisa <= 0)) return false;
         if (q && !(c.nama + ' ' + c.tanggal + ' ' + c.ruangan + ' ' + c.sasaran + ' ' + c.id + ' ' + c.kampus).toLowerCase().includes(q)) return false;
@@ -5376,19 +5438,21 @@
     function onAuthSuccess(student, passport) {
       CURRENT_USER = student; CURRENT_PASSPORT = passport;
       ACTIVE_CAMPUS = student.kampus;
-      document.querySelectorAll('#campusTabs .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-campus') === student.kampus));
+      CAL_CAMPUS = student.kampus;
+      syncCampusScopeUi();
       document.getElementById('catalogSubtitle').textContent =
-        `Menampilkan jadwal pelatihan Kampus ${student.kampus} untuk profil Anda (${student.prodi}, ${student.tahunStudi})`;
-      renderNavAuth(); updateStats(); renderClasses(); renderPassportView();
+        `Menampilkan khusus katalog pelatihan Kampus ${student.kampus} untuk profil Anda (${student.prodi}, ${student.tahunStudi})`;
+      renderNavAuth(); updateStats(); renderClasses(); renderTrainingCalendar(); renderPassportView();
       if (SELECTED_CLASS) openConfirmModal(SELECTED_CLASS);
       else switchView('passport');
     }
 
     function logout() {
-      CURRENT_USER = null; CURRENT_PASSPORT = null; SELECTED_CLASS = null; ACTIVE_CAMPUS = 'ALL';
-      document.querySelectorAll('#campusTabs .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-campus') === 'ALL'));
-      document.getElementById('catalogSubtitle').textContent = 'Pilih kelas pelatihan sesuai kampus dan tahap studi Anda. Seluruh kelas dilaksanakan pada akhir pekan';
-      renderNavAuth(); updateStats(); renderClasses(); renderPassportView(); switchView('home');
+      CURRENT_USER = null; CURRENT_PASSPORT = null; SELECTED_CLASS = null;
+      ACTIVE_CAMPUS = 'ALL'; CAL_CAMPUS = 'ALL';
+      syncCampusScopeUi();
+      document.getElementById('catalogSubtitle').textContent = 'Pilih kelas pelatihan sesuai kampus dan tahun studi Anda. Seluruh kelas dilaksanakan pada akhir pekan';
+      renderNavAuth(); updateStats(); renderClasses(); renderTrainingCalendar(); renderPassportView(); switchView('home');
     }
 
 
@@ -5439,7 +5503,7 @@
         { topic: 'Business Data Analytics Applied Project', targetTahap: 'Tahap III', reason: 'Memperluas analisis kinerja bisnis melalui proyek data terapan lintas fungsi.' }
       ],
       'Research and Survey Skills': [
-        { topic: 'Applied Economic Data Analysis and Survey Research', targetTahap: 'Tahap III', reason: 'Melanjutkan desain survei Tahap II ke analisis data ekonomi terapan yang siap untuk tugas akhir.' },
+        { topic: 'Applied Economic Data Analysis and Survey Research', targetTahap: 'Tahap III', reason: 'Melanjutkan desain survei Tahun 2 ke analisis data ekonomi terapan yang siap untuk tugas akhir.' },
         { topic: 'Statistical Software Application', targetTahap: 'Tahap III', reason: 'Menguasai aplikasi statistik untuk mengolah kuesioner dan pengujian hipotesis secara akurat.' }
       ],
       'Advanced Excel & Business Data Analytics': [
@@ -5531,20 +5595,20 @@
           const btnLabel = liveCls.sisa > 0 ? 'Daftar Kelas Lanjutan' : 'Masuk Daftar Tunggu';
           actionHtml = `<button class="btn btn-primary btn-sm" onclick="startClassReg('${esc(liveCls.id)}')">${btnLabel}</button>`;
         } else if (!canRegisterNow) {
-          actionHtml = `<span class="pathway-lock-note">Terbuka saat masuk ${targetYearLabel} (${esc(r.targetTahap)})</span>`;
+          actionHtml = `<span class="pathway-lock-note">Terbuka untuk Mahasiswa ${targetYearLabel}</span>`;
         } else {
           actionHtml = `<button class="btn btn-outline btn-sm" onclick="switchView('catalog')">Lihat di Katalog</button>`;
         }
 
         const metaLine = liveCls
           ? `${esc(liveCls.tanggal)} · ${esc(liveCls.ruangan)} · Sisa ${liveCls.sisa}/${liveCls.kuota} kursi`
-          : `Program ${esc(r.targetTahap)} · Kampus ${esc(student.kampus)}`;
+          : `Program Mahasiswa ${targetYearLabel} · Kampus ${esc(student.kampus)}`;
 
         return `
           <div class="pathway-card">
             <div>
               <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                <span class="tag tag-padang">${esc(r.targetTahap)} · ${targetYearLabel}</span>
+                <span class="tag tag-padang">Mahasiswa ${targetYearLabel}</span>
                 ${r.fromLulus ? '<span class="tag tag-open">Lanjutan Lulus</span>' : '<span class="tag tag-warn">Peta Lanjutan</span>'}
               </div>
               <div class="pathway-from">Lanjutan dari: ${esc(r.fromName)}</div>
@@ -5559,13 +5623,13 @@
       }).join('');
 
       const subtitleText = student.tahunStudi === 'Tahun 1'
-        ? 'Peta pelatihan Tahap II yang paling nyambung untuk Anda ambil saat naik ke Tahun 2 berdasarkan riwayat Tahun 1.'
+        ? 'Peta pelatihan Mahasiswa Tahun 2 yang paling nyambung untuk Anda ambil saat naik ke Tahun 2 berdasarkan riwayat Tahun 1.'
         : 'Pelatihan lanjutan yang direkomendasikan otomatis berdasarkan kelas yang sudah Anda ikuti sebelumnya.';
 
       box.innerHTML = `
         <div class="pathway-head">
           <div>
-            <div class="pathway-kicker">Jalur Kompetensi Bertahap</div>
+            <div class="pathway-kicker">Jalur Kompetensi per Tahun Studi</div>
             <h3>Rekomendasi Pelatihan Lanjutan Anda</h3>
             <p>${subtitleText}</p>
           </div>
@@ -6204,7 +6268,7 @@
                   <table class="transcript">
                     <thead>
                       <tr>
-                        <th>TAHAP</th>
+                        <th>TAHUN STUDI</th>
                         <th>PELATIHAN</th>
                         <th class="th-komp">KOMPETENSI DIKUASAI</th>
                         <th class="th-nilai">NILAI</th>
@@ -6299,7 +6363,7 @@
 
     const ASSESS_BANKS = {
       tahap1: {
-        label: 'Jalur Tahap I (Tahun 1)',
+        label: 'Mahasiswa Tahun 1',
         scenarios: [
           {
             kicker: 'Skenario 1 dari 6',
@@ -6388,7 +6452,7 @@
         ]
       },
       tahap2: {
-        label: 'Jalur Tahap II (Tahun 2)',
+        label: 'Mahasiswa Tahun 2',
         scenarios: [
           {
             kicker: 'Skenario 1 dari 6',
@@ -6477,7 +6541,7 @@
         ]
       },
       tahap3: {
-        label: 'Jalur Tahap III (Tahun 3 ke Atas)',
+        label: 'Mahasiswa Tahun 3 ke Atas',
         scenarios: [
           {
             kicker: 'Skenario 1 dari 6',
@@ -6731,7 +6795,7 @@
         bodyHtml = `
           <div class="assess-step-kicker">Langkah Awal</div>
           <div class="assess-q">Sesuaikan profil studi Anda terlebih dahulu</div>
-          <p class="assess-q-sub">Pertanyaan di langkah berikutnya otomatis menyesuaikan dengan kampus, program studi, dan tahap kuliah Anda</p>
+          <p class="assess-q-sub">Pertanyaan di langkah berikutnya otomatis menyesuaikan dengan kampus, program studi, dan tahun studi Anda</p>
           <div class="profile-grid">
             <div>
               <label for="asCampus">Lokasi Kampus</label>

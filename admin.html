@@ -639,11 +639,11 @@
               <option value="Payakumbuh">Kampus Payakumbuh</option>
             </select>
             <select id="fTahapKelas" class="input" onchange="renderClassTable()">
-              <option value="ALL">Semua Tahap</option>
-              <option value="Tahap I">Tahap I</option>
-              <option value="Tahap II">Tahap II</option>
-              <option value="Tahap III">Tahap III</option>
-              <option value="Lintas Tahap">Lintas Tahap</option>
+              <option value="ALL">Semua Tahun</option>
+              <option value="Tahap I">Tahun 1</option>
+              <option value="Tahap II">Tahun 2</option>
+              <option value="Tahap III">Tahun 3+</option>
+              <option value="Lintas Tahap">Lintas Tahun</option>
             </select>
           </div>
           <div id="classLockBanner" class="lock-banner"><span id="classLockText">Jadwal kelas terkunci permanen.</span></div>
@@ -651,7 +651,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>ID</th><th>Kampus &amp; Tahap</th><th>Nama Pelatihan</th><th>Jadwal &amp; Ruangan</th>
+                  <th>ID</th><th>Kampus &amp; Tahun Studi</th><th>Nama Pelatihan</th><th>Jadwal &amp; Ruangan</th>
                   <th>Terisi / Kuota</th><th>Status</th><th>Aksi</th>
                 </tr>
               </thead>
@@ -903,8 +903,8 @@
             <select id="acKampus" class="input" style="width:100%;"><option value="Padang">Padang</option><option value="Payakumbuh">Payakumbuh</option></select>
           </div>
           <div class="form-group">
-            <label>Tahap</label>
-            <select id="acTahap" class="input" style="width:100%;"><option value="Tahap I">Tahap I</option><option value="Tahap II">Tahap II</option><option value="Tahap III">Tahap III</option><option value="Lintas Tahap">Lintas Tahap</option></select>
+            <label>Tahun Studi</label>
+            <select id="acTahap" class="input" style="width:100%;"><option value="Tahap I">Tahun 1</option><option value="Tahap II">Tahun 2</option><option value="Tahap III">Tahun 3+</option><option value="Lintas Tahap">Lintas Tahun</option></select>
           </div>
         </div>
         <div class="form-group"><label>Nama Pelatihan</label><input type="text" id="acNama" class="input" style="width:100%;" required /></div>
@@ -1114,7 +1114,7 @@
         return `
           <tr>
             <td><strong>${esc(c.id)}</strong></td>
-            <td><span class="tag ${cTag}">${esc(c.kampus)}</span><div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(c.tahap)}</div></td>
+            <td><span class="tag ${cTag}">${esc(c.kampus)}</span><div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc((c.tahap === 'Tahap I' ? 'Tahun 1' : c.tahap === 'Tahap II' ? 'Tahun 2' : c.tahap === 'Tahap III' ? 'Tahun 3+' : c.tahap === 'Lintas Tahap' ? 'Lintas Tahun' : c.tahap))}</div></td>
             <td><strong>${esc(c.nama)}</strong><div style="font-size:11.5px; color:var(--muted);">${esc(c.sasaran)}</div></td>
             <td>${esc(c.tanggal)}<div style="font-size:11.5px; color:var(--muted);">${esc(c.ruangan)} (${esc(c.durasi)})</div></td>
             <td style="min-width:130px;">
