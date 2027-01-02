@@ -3315,6 +3315,223 @@
       }
     }
 
+  
+    /* ==================== PANDUAN PESERTA LANDING SECTION ==================== */
+    .guide-landing {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--line, #E2E8F0);
+    }
+    .guide-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .guide-pdf-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .guide-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .guide-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line, #E2E8F0);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .guide-step-card:hover {
+      transform: translateY(-3px);
+      border-color: #CBD5E1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+    .guide-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #EEF2FF;
+      color: #1E3A8A;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+    .guide-step-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink, #0F172A);
+      margin: 0;
+    }
+    .guide-step-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted, #475569);
+      margin: 0;
+    }
+    .guide-rules-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--line, #E2E8F0);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .guide-rule-chips {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .guide-rule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1E293B;
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .guide-rule-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2563EB;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1024px) {
+      .guide-steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .guide-steps-grid { grid-template-columns: 1fr; gap: 12px; }
+      .guide-step-card { padding: 18px 16px; }
+      .guide-rules-bar { padding: 14px; }
+    }
+
+  
+    /* ==================== DESKTOP LANDING GRID & HERO STATS POLISH (v10.4) ==================== */
+    @media (min-width: 761px) {
+      .container {
+        max-width: 1180px !important;
+        padding-left: 28px !important;
+        padding-right: 28px !important;
+      }
+
+      /* Balanced Hero Proportions */
+      .hero.hero-minimal {
+        min-height: min(84vh, 740px) !important;
+        padding: 122px 0 48px !important;
+        justify-content: flex-end !important;
+      }
+      .hero-minimal .hero-content {
+        max-width: 780px !important;
+      }
+      .hero-minimal .hero-cta-row {
+        margin-bottom: 0 !important;
+        gap: 12px !important;
+      }
+
+      /* Crisp 4-Column Symmetrical Frosted Glass Hero Stats Bar */
+      .hero-specs {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+        margin-top: 40px !important;
+        padding: 0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        border-radius: 16px !important;
+        background: rgba(11, 18, 32, 0.56) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        overflow: hidden !important;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22) !important;
+      }
+      .hero-specs .hero-spec {
+        padding: 20px 24px !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        min-width: 0 !important;
+      }
+      .hero-specs .hero-spec:last-child {
+        border-right: none !important;
+      }
+      .hero-specs .spec-label {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.09em !important;
+        color: rgba(226, 232, 240, 0.72) !important;
+        margin-bottom: 6px !important;
+        white-space: nowrap !important;
+      }
+      .hero-specs .spec-val {
+        font-size: clamp(20px, 1.85vw, 26px) !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.02em !important;
+        color: #FFFFFF !important;
+        white-space: nowrap !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+      /* Clean Single-Row Notice Strip */
+      .notice-strip {
+        padding: 14px 0 !important;
+      }
+      .notice-inner {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 16px !important;
+      }
+      .notice-inner > div:last-child {
+        flex-shrink: 0 !important;
+      }
+
+      /* Consistent Editorial Section Rhythm */
+      .ed-section {
+        padding: 72px 0 !important;
+      }
+
+      /* Harmonious Frosted Cards for Panduan Peserta Section */
+      .guide-landing {
+        background: transparent !important;
+      }
+      .guide-step-card {
+        background: rgba(255, 255, 255, 0.86) !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(15, 23, 42, 0.1) !important;
+        height: 100% !important;
+      }
+      .guide-rules-bar {
+        background: rgba(255, 255, 255, 0.86) !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3333,6 +3550,9 @@
       <nav class="nav-menu" aria-label="Navigasi utama">
         <button class="nav-item active roll-trigger" id="navHome" onclick="switchView('home')">
           <span class="roll-wrap"><span>Beranda</span><span>Beranda</span></span>
+        </button>
+        <button class="nav-item roll-trigger" id="navPanduan" onclick="switchView('home'); setTimeout(function(){ var el=document.getElementById('panduanSection'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 80);">
+          <span class="roll-wrap"><span>Panduan</span><span>Panduan</span></span>
         </button>
         <button class="nav-item roll-trigger" id="navCatalog" onclick="switchView('catalog')">
           <span class="roll-wrap"><span>Program Pelatihan</span><span>Program Pelatihan</span></span>
@@ -3366,6 +3586,7 @@
     </div>
     <div class="drawer-links">
       <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('home')">Beranda</button>
+      <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('home'); setTimeout(function(){ var el=document.getElementById('panduanSection'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 80);">Panduan Peserta</button>
       <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('catalog')">Program Pelatihan</button>
       <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('passport')">Profil</button>
     </div>
@@ -3391,6 +3612,9 @@
               <button class="btn btn-cta-rekomendasi btn-lg roll-trigger" onclick="openAssessment()">
                 <span class="roll-wrap"><span>Bingung Pilih Kelas? Cek di Sini</span><span>Bingung Pilih Kelas? Cek di Sini</span></span>
               </button>
+              <a class="btn btn-hero-ghost btn-lg roll-trigger" href="https://drive.google.com/drive/folders/1Vo6hnSuY92hW0MzNdukpTo8aDDmYeoRO?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                <span class="roll-wrap"><span>Buku Panduan Peserta</span><span>Buku Panduan Peserta</span></span>
+              </a>
               <button class="btn btn-cta-passport btn-lg roll-trigger" onclick="openPassportOrAuth()">
                 <span class="roll-wrap"><span>Profil</span><span>Profil</span></span>
               </button>
@@ -3422,11 +3646,72 @@
         <div class="container notice-inner">
           <div class="notice-pill"><span class="notice-dot"></span> Informasi Program</div>
           <div id="announcementText" style="flex:1;">Pendaftaran Student Training Program FEB Universitas Andalas 2027 dibuka untuk Kampus Padang dan Kampus Payakumbuh</div>
-          <button class="btn btn-outline btn-sm roll-trigger" onclick="document.getElementById('kalenderSection').scrollIntoView({behavior:'smooth'})">
-            <span class="roll-wrap"><span>Lihat Kalender</span><span>Lihat Kalender</span></span>
-          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm roll-trigger" onclick="document.getElementById('panduanSection').scrollIntoView({behavior:'smooth'})">
+              <span class="roll-wrap"><span>Baca Panduan</span><span>Baca Panduan</span></span>
+            </button>
+            <button class="btn btn-outline btn-sm roll-trigger" onclick="document.getElementById('kalenderSection').scrollIntoView({behavior:'smooth'})">
+              <span class="roll-wrap"><span>Lihat Kalender</span><span>Lihat Kalender</span></span>
+            </button>
+          </div>
         </div>
       </div>
+
+      <!-- SECTION 0: PANDUAN SINGKAT PESERTA DI AWAL LANDING PAGE -->
+      <section class="ed-section guide-landing" id="panduanSection">
+        <div class="container">
+          <div class="guide-header-row reveal">
+            <div style="max-width:640px;">
+              <div class="ed-kicker">Panduan Peserta 2027</div>
+              <h2 class="ed-h2" style="margin-bottom:10px;">Baru pertama kali mendaftar? Ikuti <span class="accent-highlight">panduan singkat</span> ini</h2>
+              <p class="ed-sub" style="margin-bottom:0;">Empat langkah utama mulai dari pembuatan akun NIM, pemilihan jadwal kelas, pemindaian QR saat hari pelatihan, hingga pencetakan dokumen kompetensi resmi.</p>
+            </div>
+            <div class="guide-pdf-actions">
+              <a class="btn btn-special-daftar btn-sm roll-trigger" href="https://drive.google.com/drive/folders/1Vo6hnSuY92hW0MzNdukpTo8aDDmYeoRO?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                <span class="roll-wrap"><span>Buku Panduan Peserta (Drive)</span><span>Buku Panduan Peserta (Drive)</span></span>
+              </a>
+              <a class="btn btn-outline btn-sm roll-trigger" href="assets/Panduan_Peserta_Mahasiswa_STP_FEB_UNAND_2027.pdf" download="Panduan_Peserta_Mahasiswa_STP_FEB_UNAND_2027.pdf" style="text-decoration:none;">
+                <span class="roll-wrap"><span>Unduh Langsung (PDF)</span><span>Unduh Langsung (PDF)</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-steps-grid reveal">
+            <div class="guide-step-card">
+              <div class="guide-step-badge">01</div>
+              <h3>Buat Akun dengan 10 Digit NIM</h3>
+              <p>Klik <strong>Daftar Akun</strong> lalu masukkan 10 digit NIM dan email resmi <code>@student.unand.ac.id</code>. Kampus (Padang atau Payakumbuh), prodi, dan tahun studi terdeteksi otomatis.</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-badge">02</div>
+              <h3>Pilih Kelas Sesuai Tahun Studi</h3>
+              <p>Cek kalender di bawah atau pakai asesmen 2 menit <strong>Bingung Pilih Kelas?</strong>. Pada fase prioritas, tiap mahasiswa mendaftar maksimal 1 kelas aktif agar kuota merata.</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-badge">03</div>
+              <h3>Simpan Tiket QR &amp; Sync Kalender</h3>
+              <p>Setelah daftar 1 klik, kode tiket dan QR langsung tersimpan di halaman <strong>Profil</strong>. Aktifkan <strong>Sync Kalender Otomatis</strong> dan ikuti Saluran WhatsApp resmi STP.</p>
+            </div>
+            <div class="guide-step-card">
+              <div class="guide-step-badge">04</div>
+              <h3>Pindai QR &amp; Cetak Paspor Resmi</h3>
+              <p>Tunjukkan QR ke panitia di pintu ruangan (kehadiran minimal 80% dan nilai proyek minimal 65). Cetak <strong>Kartu Hasil Sementara</strong> tiap tahun dan <strong>Competency Passport</strong> di Tahun 4+.</p>
+            </div>
+          </div>
+
+          <div class="guide-rules-bar reveal">
+            <div class="guide-rule-chips">
+              <span class="guide-rule-chip"><span class="guide-rule-dot"></span>100% Gratis bagi Mahasiswa FEB UNAND</span>
+              <span class="guide-rule-chip"><span class="guide-rule-dot"></span>Pemisahan Otomatis Kampus Padang &amp; Payakumbuh</span>
+              <span class="guide-rule-chip"><span class="guide-rule-dot"></span>Anti Bentrok Tanggal Otomatis</span>
+              <span class="guide-rule-chip"><span class="guide-rule-dot"></span>Bisa Ganti Kelas Sebelum Tanggal Kunci</span>
+            </div>
+            <button class="btn btn-outline btn-sm roll-trigger" onclick="openAuthModal('register')">
+              <span class="roll-wrap"><span>Mulai Daftar Akun</span><span>Mulai Daftar Akun</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- SECTION 1 (INDIGO): KALENDER PELATIHAN 2027 -->
       <section class="ed-section" id="kalenderSection">
@@ -3680,45 +3965,7 @@
         </div>
       </section>
 
-      <!-- SECTION 4 (ROSE): ALUR 5 LANGKAH -->
-      <section class="ed-section alt">
-        <div class="container">
-          <div class="reveal">
-            <div class="ed-kicker">Alur Pendaftaran</div>
-            <h2 class="ed-h2">Lima langkah sederhana menuju <span class="accent-highlight">Competency Passport</span></h2>
-          </div>
-
-          <div class="steps-list reveal">
-            <div class="step-row">
-              <div class="step-num">01</div>
-              <div class="step-title">Buat akun memakai NIM</div>
-              <div class="step-desc">Masukkan sepuluh digit NIM Anda. Sistem otomatis mengenali kampus, program studi, angkatan, dan jalur masuk tanpa pengisian berulang.</div>
-            </div>
-            <div class="step-row">
-              <div class="step-num">02</div>
-              <div class="step-title">Pilih pelatihan sesuai tahun studi</div>
-              <div class="step-desc">Buka halaman Program Pelatihan, cek sisa kursi secara langsung, atau pakai fitur Rekomendasi Kelas untuk melihat 3 kelas paling cocok.</div>
-            </div>
-            <div class="step-row">
-              <div class="step-num">03</div>
-              <div class="step-title">Simpan kode tiket dan QR absensi</div>
-              <div class="step-desc">Kode tiket dan QR Code langsung muncul di layar dan tersimpan di halaman Profil, tanpa perlu menunggu email masuk.</div>
-            </div>
-            <div class="step-row">
-              <div class="step-num">04</div>
-              <div class="step-title">Pindai kehadiran di ruangan</div>
-              <div class="step-desc">Tunjukkan QR Code kepada panitia saat registrasi ulang. Persentase kehadiran tercatat otomatis untuk syarat kelulusan minimal 80 persen.</div>
-            </div>
-            <div class="step-row">
-              <div class="step-num">05</div>
-              <div class="step-title">Cetak kartu hasil &amp; paspor kompetensi</div>
-              <div class="step-desc">Pantau nilai proyek dan predikat di Kartu Hasil Sementara tiap tahun, lalu cetak FEB Competency Passport resmi saat memasuki Tahun 4.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5 (INDIGO): FAQ SINGKAT -->
+<!-- SECTION 5 (INDIGO): FAQ SINGKAT -->
       <section class="ed-section">
         <div class="container">
           <div class="reveal">
