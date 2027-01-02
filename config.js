@@ -29,6 +29,6 @@ window.callStpApi = async function (action, payload) {
   try {
     return JSON.parse(text);
   } catch (e) {
-    throw new Error('Respons server tidak valid. Pastikan Code_v8_API.gs sudah di-deploy sebagai Versi Baru dengan akses "Siapa saja (Anyone)".');
+    throw new Error('Respons server tidak valid. Pastikan Code_v9_API.gs sudah di-deploy sebagai Versi Baru dengan akses "Siapa saja (Anyone)".');
   }
 };

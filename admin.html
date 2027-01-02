@@ -477,6 +477,17 @@
     .mode-btn.active-open .m-num { color: #047857; }
     @media (max-width: 820px) { .access-mode-grid { grid-template-columns: 1fr; } }
 
+  
+    .btn-danger-outline {
+      background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; font-weight: 700;
+    }
+    .btn-danger-outline:hover { background: #FFE4E6; border-color: #FDA4AF; }
+    .lock-banner {
+      background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B;
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 600; display: none; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -635,6 +646,7 @@
               <option value="Lintas Tahap">Lintas Tahap</option>
             </select>
           </div>
+          <div id="classLockBanner" class="lock-banner"><span id="classLockText">Jadwal kelas terkunci permanen.</span></div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -789,6 +801,11 @@
                 </div>
                 <input type="checkbox" id="sEmailAuto" style="width:20px; height:20px; accent-color:var(--amber);" />
               </div>
+              <div class="form-group" style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px;margin-top:8px;">
+                <label for="sTanggalKunci" style="color:#92400E;">Batas Waktu Kunci Permanen Pilihan Mahasiswa</label>
+                <input type="date" id="sTanggalKunci" class="input" style="width:100%;margin-top:4px;" />
+                <div id="lockStatusHint" style="font-size:11.5px; color:#92400E; margin-top:5px;">Mulai tanggal ini, mahasiswa tidak bisa membatalkan atau mengganti kelas lagi (permanen). Admin tetap bisa mengubah jadwal jika instruktur berhalangan.</div>
+              </div>
             </div>
             <div>
               <div class="form-group">
@@ -798,6 +815,11 @@
               <div class="form-group">
                 <label for="sKontak">Kontak Panitia (Footer &amp; Email)</label>
                 <input type="text" id="sKontak" class="input" style="width:100%;" />
+              </div>
+              <div class="form-group" style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;margin-top:8px;">
+                <label for="sLinkSaluranWa" style="color:#166534;">Link Saluran WhatsApp Resmi STP (Opsional)</label>
+                <input type="url" id="sLinkSaluranWa" class="input" style="width:100%;margin-top:4px;" placeholder="https://whatsapp.com/channel/..." />
+                <div style="font-size:11.5px; color:#166534; margin-top:5px;">Jika diisi, tombol Gabung Saluran WhatsApp otomatis tampil saat QR pendaftaran muncul, di halaman Profil, dan di bagian bawah beranda.</div>
               </div>
               <div class="form-group">
                 <label for="sPanitiaPass">Kata Sandi Khusus Panitia Absensi (/panitia.html)</label>
@@ -842,9 +864,26 @@
           <label>Status Pendaftaran</label>
           <select id="ecStatus" class="input" style="width:100%;"><option value="BUKA">BUKA</option><option value="TUTUP">TUTUP</option></select>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('editClassModal')">Batal</button>
-          <button type="submit" class="btn btn-emerald" id="ecBtn">Simpan Perubahan</button>
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:12.5px; color:#0F172A;">Pemberitahuan Perubahan Jadwal</strong>
+            <span id="ecParticipantInfo" style="font-size:11.5px; font-weight:700; color:#0F766E; background:#CCFBF1; padding:3px 9px; border-radius:999px;">0 peserta aktif</span>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label style="font-size:11.5px;">Catatan / Alasan Perubahan (Opsional)</label>
+            <input type="text" id="ecChangeNote" class="input" style="width:100%; font-size:12.5px;" placeholder="Contoh: Instruktur berhalangan hadir, jadwal digeser ke pekan berikutnya" />
+          </div>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:#334155; cursor:pointer; margin:0;">
+            <input type="checkbox" id="ecNotifyEmail" style="margin-top:2px; width:15px; height:15px; accent-color:#0F766E;" />
+            <span>Kirim email pemberitahuan otomatis ke semua peserta aktif kelas ini (1 email BCC, hemat kuota)</span>
+          </label>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="copyScheduleWaBroadcast()" style="border-color:#0F766E; color:#0F766E;">Salin Pengumuman WA</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('editClassModal')">Batal</button>
+            <button type="submit" class="btn btn-emerald" id="ecBtn">Simpan Perubahan</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1041,7 +1080,11 @@
       document.getElementById('sEmailAuto').checked = Boolean(s.kirimEmailOtomatis);
       document.getElementById('sPengumuman').value = s.pesanPengumuman || '';
       document.getElementById('sKontak').value = s.kontakPanitia || '';
+      const waChEl = document.getElementById('sLinkSaluranWa'); if (waChEl) waChEl.value = s.linkSaluranWa || '';
       document.getElementById('sPanitiaPass').value = s.panitiaPassword || 'panitiafeb2027';
+      const tkEl = document.getElementById('sTanggalKunci');
+      if (tkEl) tkEl.value = s.tanggalKunciKelas || '';
+      updateLockUiState(s.tanggalKunciKelas || '');
 
       renderClassTable();
       populateGradeClassSelect();
@@ -1080,8 +1123,9 @@
             </td>
             <td>${stTag}</td>
             <td>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="openEditClass('${esc(c.id)}')">Edit</button>
+                <button class="btn btn-danger-outline btn-sm" onclick="deleteClassConfirm('${esc(c.id)}', '${esc(c.nama)}', ${c.terdaftar || 0})">Hapus</button>
                 <button class="btn btn-indigo btn-sm" onclick="jumpToGrading('${esc(c.id)}')">Nilai</button>
               </div>
             </td>
@@ -1710,9 +1754,53 @@
       if (durInp) durInp.value = daysCount + ' hari';
     }
 
+    
+    function isAdminScheduleLocked() {
+      const lockDate = String((DATA && DATA.settings && DATA.settings.tanggalKunciKelas) || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(lockDate)) return false;
+      const now = new Date();
+      const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      return today >= lockDate;
+    }
+
+    function updateLockUiState(lockDate) {
+      const locked = isAdminScheduleLocked();
+      const banner = document.getElementById('classLockBanner');
+      const txt = document.getElementById('classLockText');
+      const hint = document.getElementById('lockStatusHint');
+      const addBtn = document.querySelector('button[onclick="openAddClassModal()"]');
+      if (banner && txt) {
+        if (locked) {
+          banner.style.display = 'flex';
+          txt.textContent = 'Pilihan kelas mahasiswa terkunci permanen sejak ' + lockDate + ' (mahasiswa tidak bisa batal/ganti kelas). Admin tetap bisa mengedit jadwal darurat.';
+        } else {
+          banner.style.display = 'none';
+        }
+      }
+      if (addBtn) addBtn.disabled = false;
+      if (hint) {
+        if (locked) hint.textContent = 'Status: TERKUNCI PERMANEN sejak ' + lockDate + '.';
+        else if (lockDate) hint.textContent = 'Status: Terbuka sekarang, akan terkunci permanen mulai ' + lockDate + '.';
+        else hint.textContent = 'Mulai tanggal ini, mahasiswa tidak bisa membatalkan atau mengganti kelas lagi (permanen). Admin tetap bisa mengubah jadwal jika instruktur berhalangan.';
+      }
+    }
+
+    async function deleteClassConfirm(id, nama, terdaftar) {
+      
+      const warn = terdaftar > 0 ? ('\nPERHATIAN: Sudah ada ' + terdaftar + ' mahasiswa terdaftar di kelas ini!') : '';
+      if (!confirm('Hapus kelas ' + id + ' (' + nama + ') secara permanen?' + warn)) return;
+      const res = await window.callStpApi('adminDeleteClass', { adminKey: ADMIN_KEY, idKelas: id });
+      if (res.ok) { DATA = res.data; renderAll(); }
+      showToast(res.message || 'Kelas dihapus');
+    }
+
+    let EC_ORIG = null;
+
     function openEditClass(id) {
       const c = (DATA.classes || []).find(x => x.id === id);
       if (!c) return;
+      const activeCount = (DATA.registrations || []).filter(r => r.idKelas === c.id && (r.statusDaftar === 'TERDAFTAR' || r.statusDaftar === 'WAITLIST')).length;
+      EC_ORIG = { id: c.id, nama: c.nama, kampus: c.kampus, tanggal: c.tanggal || '', ruangan: c.ruangan || '', activeCount };
       document.getElementById('ecTitle').textContent = 'Edit Kelas ' + c.id + ' (' + c.kampus + ')';
       document.getElementById('ecId').value = c.id;
       document.getElementById('ecTanggal').value = c.tanggal;
@@ -1725,7 +1813,43 @@
       document.getElementById('ecKuota').value = c.kuota;
       document.getElementById('ecSasaran').value = c.sasaran;
       document.getElementById('ecStatus').value = c.statusBuka;
+      document.getElementById('ecChangeNote').value = '';
+      document.getElementById('ecNotifyEmail').checked = false;
+      document.getElementById('ecParticipantInfo').textContent = activeCount + ' peserta aktif';
       document.getElementById('editClassModal').classList.add('open');
+    }
+
+    function copyScheduleWaBroadcast() {
+      if (!EC_ORIG) return;
+      const newTgl = document.getElementById('ecTanggal').value || '-';
+      const newRng = document.getElementById('ecRuangan').value.trim() || 'Menyusul';
+      const oldTgl = EC_ORIG.tanggal || '-';
+      const oldRng = EC_ORIG.ruangan || 'Menyusul';
+      const note = document.getElementById('ecChangeNote').value.trim();
+      const lines = [
+        '*[INFORMASI PERUBAHAN JADWAL STP FEB UNAND 2027]*',
+        '',
+        'Halo rekan-rekan peserta *' + EC_ORIG.nama + '* (' + EC_ORIG.id + ', Kampus ' + EC_ORIG.kampus + '),',
+        '',
+        'Disampaikan bahwa terdapat pembaruan jadwal pelatihan sebagai berikut:',
+        '• Jadwal lama: ' + oldTgl + ' (' + oldRng + ')',
+        '• Jadwal baru: *' + newTgl + '* (' + newRng + ')'
+      ];
+      if (note) lines.push('• Keterangan: ' + note);
+      lines.push('');
+      lines.push('Tiket QR absensi dan tautan kalender di halaman Profil sudah otomatis mengikuti jadwal terbaru.');
+      lines.push('Cek detailnya di: https://stp-feb-unand.vercel.app');
+      lines.push('');
+      lines.push('Terima kasih,');
+      lines.push('Panitia STP FEB UNAND 2027');
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Teks pengumuman WA berhasil disalin! Siap ditempel ke grup.')).catch(() => {
+          window.prompt('Salin teks pengumuman WA berikut:', text);
+        });
+      } else {
+        window.prompt('Salin teks pengumuman WA berikut:', text);
+      }
     }
 
     async function saveClassEdit(e) {
@@ -1739,10 +1863,16 @@
         ruangan: document.getElementById('ecRuangan').value,
         kuota: Number(document.getElementById('ecKuota').value),
         sasaran: document.getElementById('ecSasaran').value,
-        statusBuka: document.getElementById('ecStatus').value
+        statusBuka: document.getElementById('ecStatus').value,
+        notifyParticipants: document.getElementById('ecNotifyEmail').checked,
+        changeNote: document.getElementById('ecChangeNote').value.trim()
       });
       btn.disabled = false;
-      if (res.ok) { DATA = res.data; renderAll(); closeModal('editClassModal'); }
+      if (res.ok) {
+        DATA = res.data;
+        renderAll();
+        closeModal('editClassModal');
+      }
       showToast(res.message || 'Selesai');
     }
 
@@ -1837,7 +1967,9 @@
         kirimEmailOtomatis: document.getElementById('sEmailAuto').checked,
         pesanPengumuman: document.getElementById('sPengumuman').value,
         kontakPanitia: document.getElementById('sKontak').value,
-        panitiaPassword: document.getElementById('sPanitiaPass').value.trim()
+        panitiaPassword: document.getElementById('sPanitiaPass').value.trim(),
+        tanggalKunciKelas: (document.getElementById('sTanggalKunci') ? document.getElementById('sTanggalKunci').value : ''),
+        linkSaluranWa: (document.getElementById('sLinkSaluranWa') ? document.getElementById('sLinkSaluranWa').value.trim() : '')
       });
       btn.disabled = false;
       if (res.ok) { DATA = res.data; renderAll(); }

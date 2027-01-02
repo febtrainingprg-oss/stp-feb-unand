@@ -2389,6 +2389,58 @@
     .card.card-locked .topic-badge { background: #E2E8F0 !important; color: #64748B !important; }
     .card.card-locked .bar-fill { background: #94A3B8 !important; }
 
+  
+    /* === v10.7 Fix Hero Title Clipping === */
+    .hero-minimal .hero-title, .hero-minimal .hero-title .mask-line {
+      overflow: visible !important;
+      max-width: 100%;
+    }
+    .hero-minimal .hero-title .mask-line {
+      padding-bottom: 0.08em;
+    }
+    @media (max-width: 760px) {
+      .hero-minimal .hero-title {
+        font-size: clamp(28px, 8.2vw, 40px) !important;
+        line-height: 1.15 !important;
+        word-break: break-word;
+      }
+    }
+
+  
+    .ticket-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .btn-cal-add {
+      background: #EEF2FF !important;
+      color: #1E3A8A !important;
+      border: 1px solid #C7D2FE !important;
+      font-weight: 700 !important;
+    }
+    .btn-cal-add:hover { background: #E0E7FF !important; }
+    .btn-cancel-cls {
+      background: #FFF1F2 !important;
+      color: #BE123C !important;
+      border: 1px solid #FECDD3 !important;
+      font-weight: 700 !important;
+    }
+    .btn-cancel-cls:hover { background: #FFE4E6 !important; }
+    .perm-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748B;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
   </style>
 </head>
 <body>
@@ -2412,7 +2464,7 @@
           <span class="roll-wrap"><span>Program Pelatihan</span><span>Program Pelatihan</span></span>
         </button>
         <button class="nav-item roll-trigger" id="navPassport" onclick="switchView('passport')">
-          <span class="roll-wrap"><span>Competency Passport</span><span>Competency Passport</span></span>
+          <span class="roll-wrap"><span>Profil</span><span>Profil</span></span>
         </button>
       </nav>
 
@@ -2441,7 +2493,7 @@
     <div class="drawer-links">
       <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('home')">Beranda</button>
       <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('catalog')">Program Pelatihan</button>
-      <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('passport')">Competency Passport</button>
+      <button class="drawer-link" onclick="toggleMobileDrawer(false); switchView('passport')">Profil</button>
     </div>
     <div id="mobileAuthArea" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
   </div>
@@ -2466,7 +2518,7 @@
                 <span class="roll-wrap"><span>Bingung Pilih Kelas? Cek di Sini</span><span>Bingung Pilih Kelas? Cek di Sini</span></span>
               </button>
               <button class="btn btn-cta-passport btn-lg roll-trigger" onclick="openPassportOrAuth()">
-                <span class="roll-wrap"><span>Competency Passport</span><span>Competency Passport</span></span>
+                <span class="roll-wrap"><span>Profil</span><span>Profil</span></span>
               </button>
             </div>
           </div>
@@ -2695,7 +2747,7 @@
             <div class="step-row">
               <div class="step-num">03</div>
               <div class="step-title">Simpan kode tiket dan QR absensi</div>
-              <div class="step-desc">Kode tiket dan QR Code langsung muncul di layar dan tersimpan di Competency Passport, tanpa perlu menunggu email masuk.</div>
+              <div class="step-desc">Kode tiket dan QR Code langsung muncul di layar dan tersimpan di halaman Profil, tanpa perlu menunggu email masuk.</div>
             </div>
             <div class="step-row">
               <div class="step-num">04</div>
@@ -2731,7 +2783,7 @@
             </details>
             <details class="faq-item">
               <summary>Bagaimana cara absensi saat hari pelaksanaan pelatihan?</summary>
-              <div class="faq-body">Buka halaman Competency Passport atau Katalog Kelas di HP kamu, lalu tunjukkan QR Code tiketmu ke panitia di pintu masuk untuk langsung dipindai pada Hari 1 dan Hari 2.</div>
+              <div class="faq-body">Buka halaman Profil atau Katalog Kelas di HP kamu, lalu tunjukkan QR Code tiketmu ke panitia di pintu masuk untuk langsung dipindai pada Hari 1 dan Hari 2.</div>
             </details>
             <details class="faq-item">
               <summary>Kapan FEB Competency Passport resmi bisa dicetak?</summary>
@@ -2821,7 +2873,7 @@
         <div class="container subpage-head">
           <div>
             <div class="ed-kicker">Rekam Jejak Resmi</div>
-            <h1>FEB Competency Passport</h1>
+            <h1>Profil Mahasiswa</h1>
             <p>Pantau tiket kelas, kode QR absensi, persentase kehadiran, nilai proyek instruktur, dan transkrip kompetensi Anda</p>
           </div>
           <button class="btn btn-outline btn-sm roll-trigger" onclick="switchView('catalog')">
@@ -2833,7 +2885,7 @@
       <div class="container passport-body">
         <div id="passportGate" class="passport-gate">
           <img src="assets/logo-unand.png" alt="Logo Universitas Andalas" />
-          <h3>Masuk ke Competency Passport</h3>
+          <h3>Masuk ke Profil Mahasiswa</h3>
           <p>Gunakan NIM dan kata sandi Anda untuk membuka QR absensi, memantau hasil penilaian instruktur, serta mencetak transkrip PDF resmi</p>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="openAuthModal('login')">Masuk dengan NIM</button>
@@ -2846,7 +2898,7 @@
             <div class="passport-id">
               <img src="assets/logo-unand.png" alt="Logo Unand" />
               <div>
-                <div class="eyebrow" id="pCampusEyebrow">FEB COMPETENCY PASSPORT · KAMPUS PADANG</div>
+                <div class="eyebrow" id="pCampusEyebrow">PROFIL MAHASISWA · KAMPUS PADANG</div>
                 <h2 id="pNama">-</h2>
                 <div class="sub" id="pMeta">-</div>
               </div>
@@ -2855,6 +2907,7 @@
               <div id="pMandatoryBadge"></div>
               <button class="btn btn-gold btn-sm" id="btnPrintInterim" onclick="printPassport('interim')">Kartu Hasil Sementara (PDF)</button>
               <button class="btn btn-hero-ghost btn-sm" id="btnPrintOfficial" onclick="printPassport('official')" disabled title="FEB Competency Passport resmi terbuka saat Tahun 4">Competency Passport (Terkunci · Tahun 4)</button>
+              <button class="btn btn-hero-ghost btn-sm" onclick="openEditProfileModal()">Edit Profil</button>
               <button class="btn btn-hero-ghost btn-sm" onclick="openChangePassModal()">Ganti Kata Sandi</button>
             </div>
           </div>
@@ -2876,6 +2929,16 @@
               <span>Daftar Pelatihan Baru</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
+          </div>
+
+          <div id="profilWaChannelBar" style="display:none; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:14px; padding:14px 18px; margin-bottom:20px; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13.5px; font-weight:700; color:#166534;">Saluran WhatsApp Resmi STP FEB UNAND</div>
+              <div style="font-size:12.5px; color:#15803D; margin-top:2px;">Aktifkan lonceng notifikasi di saluran agar langsung tahu jika ada perubahan jadwal atau ruangan.</div>
+            </div>
+            <a id="profilWaChannelLink" href="#" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:7px; padding:9px 15px; border-radius:10px; background:#15803D; color:#FFFFFF; font-size:12.5px; font-weight:700; text-decoration:none; white-space:nowrap;">
+              <span>Gabung Saluran WA</span>
+            </a>
           </div>
 
           <div id="pathwaySection" class="pathway-box" style="display:none;"></div>
@@ -2932,7 +2995,12 @@
           <span style="font-size:12.5px;" id="footerContact">Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program 2027</span>
         </div>
       </div>
-      
+      <div id="footerWaChannelWrap" style="display:none;">
+        <a id="footerWaChannelLink" href="#" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); color:#FFFFFF; font-size:12.5px; font-weight:600; text-decoration:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Saluran Info WhatsApp STP</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -3038,8 +3106,46 @@
         <img id="receiptQr" alt="QR Code Absensi" style="width:176px;height:176px;margin:0 auto 12px;display:block;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;" />
         <div class="alert-ok" id="emailSentNote" style="text-align:left;"></div>
         <div class="summary-box" style="text-align:left;" id="receiptDetail"></div>
-        <button class="btn btn-primary btn-full" onclick="closeConfirmModal(); switchView('passport');">Lihat di Competency Passport Saya</button>
+        <div id="receiptWaChannelBox" style="display:none; text-align:left; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:12px 14px; margin:12px 0;">
+          <div style="font-size:13px; font-weight:700; color:#166534; margin-bottom:4px;">Gabung Saluran Info Resmi STP</div>
+          <p style="font-size:12px; color:#15803D; margin:0 0 10px; line-height:1.45;">Info perubahan jadwal, ruangan, dan pengingat H-1 dibagikan langsung lewat Saluran WhatsApp resmi (satu arah dan tidak berisik).</p>
+          <a id="receiptWaChannelLink" href="#" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px 14px; border-radius:10px; background:#15803D; color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Ikuti Saluran WhatsApp STP</span>
+          </a>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="closeConfirmModal(); switchView('passport');">Lihat di Profil Saya</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PROFIL MAHASISWA -->
+  <div class="modal-backdrop" id="editProfileModal" onclick="if(event.target===this) closeEditProfileModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeEditProfileModal()" aria-label="Tutup">&times;</button>
+      <h2 class="serif" style="font-size:24px; font-weight:600; margin-bottom:6px;">Edit Profil Mahasiswa</h2>
+      <p id="epNimInfo" style="font-size:13px; color:var(--muted); margin-bottom:14px;">NIM dan program studi mengikuti data akademik otomatis.</p>
+      <div class="alert-err" id="epError"></div>
+      <div class="alert-ok" id="epSuccess"></div>
+      <form id="editProfileForm" onsubmit="handleEditProfile(event)">
+        <div class="form-group">
+          <label for="epNama">Nama Lengkap</label>
+          <input type="text" id="epNama" required minlength="3" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="epEmail">Email Kampus / Aktif</label>
+          <input type="email" id="epEmail" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="epWa">Nomor WhatsApp Aktif</label>
+          <input type="tel" id="epWa" required minlength="9" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin:-4px 0 14px; line-height:1.5;">Email dan nomor WhatsApp ini dipakai untuk reset kata sandi serta informasi apabila jadwal kelas berubah.</p>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeEditProfileModal()">Tutup</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="epBtn">Simpan Profil</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3078,7 +3184,7 @@
   <script>
     let ALL_CLASSES = [];
     let SETTINGS = {
-      tahunAkademikDasar: 2026, modePrioritas: true, modeAksesKelas: 'TRANSISI_2026', wajibEmailUnand: true, kirimEmailOtomatis: true,
+      tahunAkademikDasar: 2026, modePrioritas: true, modeAksesKelas: 'TRANSISI_2026', tanggalKunciKelas: '', wajibEmailUnand: true, kirimEmailOtomatis: true,
       pesanPengumuman: 'Pendaftaran Student Training Program FEB Universitas Andalas 2027 dibuka untuk Kampus Padang dan Kampus Payakumbuh',
       kontakPanitia: 'Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program 2027'
     };
@@ -3134,10 +3240,13 @@
     }
 
     /* ===== SMOOTH FULL-PAGE VIEW TRANSITION (POLA A) ===== */
-    function switchView(target) {
+    function switchView(target, fromPopstate) {
       if (target === ACTIVE_VIEW) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
+      }
+      if (!fromPopstate) {
+        try { history.pushState({ view: target }, '', '#' + (target === 'passport' ? 'profil' : target)); } catch (he) {}
       }
       const viewMap = { home: 'homeView', catalog: 'catalogView', passport: 'passportView', assessment: 'assessmentView' };
       const navMap = { home: 'navHome', catalog: 'navCatalog', passport: 'navPassport' };
@@ -3294,6 +3403,75 @@
     }
 
     
+    
+    function isStudentClassLocked() {
+      const lockDate = String((SETTINGS && SETTINGS.tanggalKunciKelas) || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(lockDate)) return false;
+      const now = new Date();
+      const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      return today >= lockDate;
+    }
+
+    function buildGoogleCalendarUrl(nama, tanggal, ruangan, kodeTiket) {
+      const info = parseClassDates(tanggal);
+      const yM = String(tanggal || '').match(/(202\d)/);
+      const yr = yM ? parseInt(yM[1], 10) : 2027;
+      let datesParam = '';
+      if (info.month >= 0 && info.days.length) {
+        const pad = n => String(n).padStart(2, '0');
+        const d1 = info.days[0];
+        const d2 = info.days[info.days.length - 1];
+        datesParam = `${yr}${pad(info.month + 1)}${pad(d1)}T080000/${yr}${pad(info.month + 1)}${pad(d2)}T160000`;
+      }
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: '[STP FEB UNAND] ' + nama,
+        details: 'Kode Tiket: ' + kodeTiket + '\nTunjukkan QR Absensi di halaman Profil Portal STP FEB UNAND saat registrasi ulang.',
+        location: ruangan || 'Kampus FEB Universitas Andalas',
+        ctz: 'Asia/Jakarta'
+      });
+      if (datesParam) params.set('dates', datesParam);
+      return 'https://calendar.google.com/calendar/render?' + params.toString();
+    }
+
+    function openAutoSyncCalendar() {
+      if (!CURRENT_USER || !CURRENT_USER.nim) return;
+      const apiBase = (window.STP_API_URL || '').trim();
+      if (!apiBase) {
+        alert('Tautan sinkronisasi kalender otomatis aktif setelah portal terhubung ke Apps Script.');
+        return;
+      }
+      const icsUrl = apiBase + '?action=calendarIcs&nim=' + encodeURIComponent(CURRENT_USER.nim);
+      const webcalUrl = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(icsUrl.replace(/^https?:\/\//, 'webcal://'));
+      window.open(webcalUrl, '_blank', 'noopener');
+    }
+
+    async function cancelMyClass(kodeTiket, namaKelas) {
+      if (!CURRENT_USER) return;
+      if (isStudentClassLocked()) {
+        alert('Pilihan kelas sudah permanen sejak ' + SETTINGS.tanggalKunciKelas + ' dan tidak dapat dibatalkan.');
+        return;
+      }
+      if (!confirm('Batalkan pendaftaran kelas "' + namaKelas + '"?\n\nKuota akan dikembalikan dan kamu bisa langsung memilih pelatihan lain.')) return;
+      try {
+        const res = await window.callStpApi('studentCancelRegistration', {
+          nim: CURRENT_USER.nim,
+          kodeTiket: kodeTiket
+        });
+        if (!res || !res.ok) {
+          alert((res && res.message) ? res.message : 'Gagal membatalkan kelas.');
+          return;
+        }
+        if (res.classes) ALL_CLASSES = res.classes;
+        if (res.passport) CURRENT_PASSPORT = res.passport;
+        applySettingsAndRender();
+        renderPassport();
+        alert(res.message || 'Kelas berhasil dibatalkan.');
+      } catch (err) {
+        alert('Gagal membatalkan kelas: ' + err.message);
+      }
+    }
+
     function formatAttendancePct(val) {
       if (val === null || val === undefined || val === '' || val === '-') return '-';
       const s = String(val).trim();
@@ -3471,6 +3649,7 @@
     function applySettingsAndRender() {
       document.getElementById('announcementText').textContent = SETTINGS.pesanPengumuman;
       document.getElementById('footerContact').textContent = SETTINGS.kontakPanitia;
+      syncWaChannelUi();
       document.getElementById('statMode').textContent = SETTINGS.modePrioritas ? 'Prioritas 1x' : 'Umum';
       document.getElementById('emailHint').textContent = SETTINGS.wajibEmailUnand ? 'Wajib @student.unand.ac.id' : 'Masukkan email aktif Anda';
       updateStats();
@@ -3512,7 +3691,7 @@
 
     /* ===== AUTH & MODAL CONTROLS ===== */
     function openAuthModal(tab) {
-      document.getElementById('authModal').classList.add('open');
+      document.getElementById('authModal').classList.add('open'); try { history.pushState({ view: ACTIVE_VIEW, modal: true }, ''); } catch(he) {}
       setAuthTab(tab || 'login');
     }
     function closeAuthModal() { document.getElementById('authModal').classList.remove('open'); }
@@ -3950,7 +4129,7 @@
       gate.style.display = 'none'; content.style.display = 'block';
 
       const s = CURRENT_USER, p = CURRENT_PASSPORT || { items: [], summary: {} }, sum = p.summary || {};
-      document.getElementById('pCampusEyebrow').textContent = `FEB COMPETENCY PASSPORT · KAMPUS ${s.kampus.toUpperCase()}`;
+      document.getElementById('pCampusEyebrow').textContent = `PROFIL MAHASISWA · KAMPUS ${s.kampus.toUpperCase()}`;
       document.getElementById('pNama').textContent = s.nama;
       document.getElementById('pMeta').textContent = `${s.nim} · ${s.prodi} · ${s.tahunStudi} (Angkatan ${s.angkatan}, Jalur ${s.jalurMasuk})`;
       document.getElementById('pMandatoryBadge').innerHTML = sum.wajib2027Terpenuhi
@@ -4008,6 +4187,7 @@
               <div><div class="m-l">Predikat Capaian</div><div class="m-v">${esc(it.predikat)}</div></div>
             </div>
             ${it.catatanInstruktur ? `<div class="inst-note"><strong>Catatan Instruktur:</strong> ${esc(it.catatanInstruktur)}</div>` : ''}
+            ${(it.statusDaftar === 'WAITLIST' && !isStudentClassLocked()) ? `<div class="ticket-actions-row"><button class="btn btn-cancel-cls btn-sm" onclick="cancelMyClass('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}')">Batalkan Daftar Tunggu</button></div>` : ''}
             ${it.statusDaftar === 'TERDAFTAR' ? `
               <div class="passport-qr-box">
                 <img class="passport-qr-thumb" src="${getQrImgUrl(it.kodeTiket, 220)}" onerror="this.onerror=null;this.src='${getQrFallbackUrl(it.kodeTiket, 220)}';" alt="QR Absensi ${esc(it.kodeTiket)}" title="Klik untuk memperbesar QR" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan)}')" />
@@ -4016,7 +4196,14 @@
                   <div class="passport-qr-code">${esc(it.kodeTiket)}</div>
                   <div class="passport-qr-hint">Tunjukkan langsung ke panitia saat masuk ruangan tanpa perlu membuka email</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-outline btn-sm" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan)}')">Perbesar QR</button>
+                    <div class="ticket-actions-row">
+                    <button class="btn btn-outline btn-sm" onclick="openQrModal('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}', '${esc(it.tanggal)} · ${esc(it.ruangan || 'Ruangan menyusul')}')">Perbesar QR</button>
+                    <a class="btn btn-cal-add btn-sm" href="${buildGoogleCalendarUrl(it.namaPelatihan, it.tanggal, it.ruangan, it.kodeTiket)}" target="_blank" rel="noopener">Tambah ke Google Calendar</a>
+                    <button class="btn btn-outline btn-sm" onclick="openAutoSyncCalendar()" title="Sinkronisasi otomatis jika jadwal berubah">Sync Kalender Otomatis</button>
+                    ${(it.statusLulus !== 'LULUS' && !isStudentClassLocked())
+                      ? `<button class="btn btn-cancel-cls btn-sm" onclick="cancelMyClass('${esc(it.kodeTiket)}', '${esc(it.namaPelatihan)}')">Batalkan / Ganti Kelas</button>`
+                      : (isStudentClassLocked() ? `<span class="perm-lock-pill">Permanen · Tidak Dapat Diubah</span>` : '')}
+                  </div>
                     ${it.linkSertifikat ? `<a href="${esc(it.linkSertifikat)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Unduh Sertifikat</a>` : ''}
                   </div>
                 </div>
@@ -4062,7 +4249,7 @@
         <div><strong>Nama dan NIM:</strong> ${esc(CURRENT_USER.nama)} (${esc(CURRENT_USER.nim)})</div>
         <div><strong>Kampus dan Prodi:</strong> Kampus ${esc(CURRENT_USER.kampus)}, ${esc(CURRENT_USER.prodi)}</div>
         <div><strong>Tahun Studi:</strong> ${esc(CURRENT_USER.tahunStudi)} (Angkatan ${CURRENT_USER.angkatan}, ${esc(CURRENT_USER.jalurMasuk)})</div>`;
-      document.getElementById('confirmModal').classList.add('open');
+      document.getElementById('confirmModal').classList.add('open'); pushModalHistory_();
     }
     function closeConfirmModal() { document.getElementById('confirmModal').classList.remove('open'); SELECTED_CLASS = null; }
 
@@ -4083,7 +4270,22 @@
       }
     }
 
+        function syncWaChannelUi() {
+      const url = String((SETTINGS && SETTINGS.linkSaluranWa) || '').trim();
+      const valid = /^https?:\/\//i.test(url);
+      const rBox = document.getElementById('receiptWaChannelBox');
+      const rLink = document.getElementById('receiptWaChannelLink');
+      if (rBox && rLink) { rBox.style.display = valid ? 'block' : 'none'; if (valid) rLink.href = url; }
+      const pBar = document.getElementById('profilWaChannelBar');
+      const pLink = document.getElementById('profilWaChannelLink');
+      if (pBar && pLink) { pBar.style.display = valid ? 'flex' : 'none'; if (valid) pLink.href = url; }
+      const fWrap = document.getElementById('footerWaChannelWrap');
+      const fLink = document.getElementById('footerWaChannelLink');
+      if (fWrap && fLink) { fWrap.style.display = valid ? 'block' : 'none'; if (valid) fLink.href = url; }
+    }
+
     function showReceipt(t) {
+      syncWaChannelUi();
       document.getElementById('confirmBody').style.display = 'none';
       document.getElementById('receiptBody').style.display = 'block';
       document.getElementById('receiptHeadline').textContent = t.statusDaftar === 'WAITLIST' ? 'Masuk Daftar Tunggu' : 'Pendaftaran Berhasil';
@@ -4094,7 +4296,7 @@
         en.innerHTML = 'Bukti tiket pendaftaran telah dikirim ke <strong>' + esc(t.email || CURRENT_USER.email) + '</strong>';
         en.style.display = 'block';
       } else if (t.emailQueued) {
-        en.innerHTML = 'QR Code Anda sudah aktif di layar ini dan di <strong>FEB Competency Passport</strong>. Salinan email masuk antrean pengiriman otomatis ke <strong>' + esc(t.email || CURRENT_USER.email) + '</strong>';
+        en.innerHTML = 'QR Code Anda sudah aktif di layar ini dan di halaman <strong>Profil</strong> Anda. Salinan email masuk antrean pengiriman otomatis ke <strong>' + esc(t.email || CURRENT_USER.email) + '</strong>';
         en.style.display = 'block';
       } else {
         en.style.display = 'none';
@@ -4102,11 +4304,52 @@
       document.getElementById('receiptDetail').innerHTML = `<div><strong>Status:</strong> ${esc(t.statusDaftar)}</div><div><strong>Pelatihan:</strong> ${esc(t.kelas)}</div><div><strong>Jadwal dan Ruang:</strong> ${esc(t.tanggal)}, ${esc(t.ruangan)}</div>`;
     }
 
+    function openEditProfileModal() {
+      if (!CURRENT_USER) return;
+      document.getElementById('epError').style.display = 'none';
+      document.getElementById('epSuccess').style.display = 'none';
+      document.getElementById('epNimInfo').textContent = `${CURRENT_USER.nim} · ${CURRENT_USER.prodi} · Kampus ${CURRENT_USER.kampus}`;
+      document.getElementById('epNama').value = CURRENT_USER.nama || '';
+      document.getElementById('epEmail').value = CURRENT_USER.email || '';
+      document.getElementById('epWa').value = String(CURRENT_USER.wa || '').replace(/^'/, '');
+      document.getElementById('editProfileModal').classList.add('open'); pushModalHistory_();
+    }
+    function closeEditProfileModal() { document.getElementById('editProfileModal').classList.remove('open'); }
+    async function handleEditProfile(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('epError'), okBox = document.getElementById('epSuccess'), btn = document.getElementById('epBtn');
+      errBox.style.display = 'none'; okBox.style.display = 'none'; btn.disabled = true;
+      try {
+        const res = await window.callStpApi('studentUpdateProfile', {
+          nim: CURRENT_USER.nim,
+          nama: document.getElementById('epNama').value.trim(),
+          email: document.getElementById('epEmail').value.trim(),
+          wa: document.getElementById('epWa').value.trim()
+        });
+        if (!res.ok) { errBox.textContent = res.message || 'Gagal memperbarui profil.'; errBox.style.display = 'block'; return; }
+        if (res.student) {
+          CURRENT_USER = Object.assign({}, CURRENT_USER, res.student);
+        } else {
+          CURRENT_USER.nama = document.getElementById('epNama').value.trim();
+          CURRENT_USER.email = document.getElementById('epEmail').value.trim();
+          CURRENT_USER.wa = document.getElementById('epWa').value.trim();
+        }
+        const navPill = document.getElementById('navUserName');
+        if (navPill) navPill.textContent = CURRENT_USER.nama;
+        renderPassportView();
+        okBox.textContent = res.message || 'Profil berhasil diperbarui.';
+        okBox.style.display = 'block';
+      } catch (err) {
+        errBox.textContent = err.message || 'Terjadi gangguan koneksi.';
+        errBox.style.display = 'block';
+      } finally { btn.disabled = false; }
+    }
+
     function openChangePassModal() {
       document.getElementById('changePassForm').reset();
       document.getElementById('cpError').style.display = 'none';
       document.getElementById('cpSuccess').style.display = 'none';
-      document.getElementById('changePassModal').classList.add('open');
+      document.getElementById('changePassModal').classList.add('open'); pushModalHistory_();
     }
     function closeChangePassModal() { document.getElementById('changePassModal').classList.remove('open'); }
     async function handleChangePassword(e) {
@@ -4131,41 +4374,426 @@
       return m ? parseInt(m[0], 10) >= 4 : false;
     }
 
+    function getCompetencyDesc_(namaPelatihan) {
+      const n = String(namaPelatihan || '').toLowerCase();
+      if (n.includes('basic office') || n.includes('spreadsheet')) return 'Pengolahan dokumen bisnis, struktur tabel, rumus logika, dan dasar produktivitas perkantoran.';
+      if (n.includes('advanced excel')) return 'Olah data multi-tabel dengan PivotTable, fungsi lanjutan, dan otomasi laporan bisnis.';
+      if (n.includes('applied project') && n.includes('analytics')) return 'Sintesis data dan model analitik menjadi rekomendasi strategis bagi keputusan manajemen.';
+      if (n.includes('business data analytics') || n.includes('data analytics')) return 'Analisis data bisnis, pembersihan dataset, dan visualisasi dashboard interaktif.';
+      if (n.includes('financial reporting') || n.includes('accounting')) return 'Penyusunan laporan keuangan terstruktur dan analitik data akuntansi berbasis kasus.';
+      if (n.includes('financial literacy') || n.includes('keuangan')) return 'Pengelolaan keuangan personal, evaluasi instrumen investasi, dan literasi risiko finansial.';
+      if (n.includes('financial modeling') || n.includes('pemodelan')) return 'Proyeksi keuangan dinamis, uji sensitivitas, dan evaluasi kelayakan bisnis.';
+      if (n.includes('presentasi') || n.includes('komunikasi') || n.includes('public speaking')) return 'Penyusunan struktur pesan persuasif, desain visual efektif, dan teknik penyampaian profesional.';
+      if (n.includes('digital marketing') || n.includes('pemasaran')) return 'Perencanaan kampanye digital, analisis audiens, dan pengukuran kinerja pemasaran.';
+      if (n.includes('project management')) return 'Perencanaan ruang lingkup proyek, penjadwalan, pengelolaan risiko, dan koordinasi tim.';
+      if (n.includes('hr') || n.includes('leadership') || n.includes('kepemimpinan')) return 'Pengelolaan talenta, dinamika tim kerja, dan pengambilan keputusan manajerial.';
+      if (n.includes('riset') || n.includes('statistik') || n.includes('spss') || n.includes('stata') || n.includes('eviews')) return 'Pengolahan data penelitian empiris, pengujian hipotesis statistik, dan interpretasi hasil riset.';
+      return 'Penguasaan kompetensi terapan sesuai kurikulum Student Training Program (STP) FEB UNAND.';
+    }
+
+    function formatPredikatDiploma_(predikat, nilai) {
+      const p = String(predikat || '').trim();
+      if (p && p !== '-') {
+        if (/sangat kompeten/i.test(p)) return 'Sangat Kompeten<br/>(A)';
+        if (/cukup kompeten/i.test(p)) return 'Cukup Kompeten<br/>(B)';
+        if (/kompeten/i.test(p)) return 'Kompeten<br/>(B+)';
+        return esc(p);
+      }
+      const num = parseFloat(String(nilai || '').replace(',', '.'));
+      if (!isNaN(num)) {
+        if (num >= 85) return 'Sangat Kompeten<br/>(A)';
+        if (num >= 75) return 'Kompeten<br/>(B+)';
+        if (num >= 65) return 'Cukup Kompeten<br/>(B)';
+      }
+      return 'Terdaftar';
+    }
+
     function printPassport(mode) {
       if (!CURRENT_USER || !CURRENT_PASSPORT) return;
       const docMode = mode === 'official' ? 'official' : 'interim';
       const s = CURRENT_USER, items = CURRENT_PASSPORT.items || [], sum = CURRENT_PASSPORT.summary || {};
       if (docMode === 'official' && !isPassportUnlocked_(s)) return;
       const isOfficial = docMode === 'official';
-      const docTitle = isOfficial ? 'FEB COMPETENCY PASSPORT' : 'KARTU HASIL SEMENTARA PELATIHAN (STP)';
-      const docSub = isOfficial
-        ? 'Dokumen Resmi Rekapitulasi Kompetensi Akhir Mahasiswa (Tahun 4+)'
-        : 'Dokumen Sementara Progres Pelatihan · FEB Competency Passport Resmi Terbuka pada Tahun 4';
-      const docFileTitle = isOfficial ? ('FEB Competency Passport ' + s.nim) : ('Kartu Hasil Sementara STP ' + s.nim);
-      const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      const logoAbs = new URL('assets/logo-unand.png', window.location.href).href;
-      const rowsHtml = items.length ? items.map((it, i) => `
-        <tr><td style="text-align:center;">${i + 1}</td><td><strong>${esc(it.namaPelatihan)}</strong><br/><span style="font-size:10.5px;color:#555;">${esc(formatTahun(it.tahap))} · Tiket ${esc(it.kodeTiket)}</span></td><td>${esc(it.tanggal)}<br/><span style="font-size:10.5px;color:#555;">${esc(it.ruangan)}</span></td><td style="text-align:center;">${esc(it.kehadiran)}</td><td style="text-align:center;font-weight:bold;">${esc(it.nilaiProyek)}</td><td style="text-align:center;">${esc(it.predikat)}</td><td style="text-align:center;font-weight:bold;">${esc(it.statusLulus)}</td></tr>
-      `).join('') : '<tr><td colspan="7" style="text-align:center;padding:18px;">Belum ada riwayat pelatihan</td></tr>';
+      const logoSrc = document.querySelector('.brand img') ? document.querySelector('.brand img').src : '';
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const serialSeq = String(s.nim || '001').slice(-3).padStart(3, '0');
+      const docNumber = 'NO. ' + serialSeq + '/STP-FEB/UNAND/2027';
 
-      const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${esc(docFileTitle)}</title>
-      <style>@page{size:A4;margin:16mm;}body{font-family:Arial,sans-serif;color:#111;line-height:1.45;margin:0;}.kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #0B3D26;padding-bottom:10px;margin-bottom:16px;}.kop img{height:64px;}.kop .univ{font-size:12px;font-weight:bold;color:#0B3D26;letter-spacing:0.6px;}.kop .fak{font-size:16px;font-weight:800;color:#111;margin:2px 0;}.kop .sub{font-size:11px;color:#444;}.title{text-align:center;margin:12px 0 16px;}.title h2{font-size:15.5px;margin:0;color:#0B3D26;letter-spacing:0.6px;}.bio{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px;}.bio td{padding:3px 5px;}table.data{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px;}table.data th,table.data td{border:1px solid #374151;padding:6px 5px;}table.data th{background:#0B3D26;color:#fff;}.summary{display:flex;justify-content:space-between;background:#F6F7F5;border:1px solid #D1D5DB;padding:9px 12px;font-size:11.5px;margin-bottom:24px;}.sign-wrap{display:flex;justify-content:flex-end;}.sign-box{width:270px;font-size:12px;}.sp{height:58px;}.no-print{text-align:right;margin-bottom:10px;}@media print{.no-print{display:none;}}</style></head><body>
-      <div class="no-print"><button onclick="window.print()" style="padding:8px 16px;background:#0B3D26;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Cetak / Simpan PDF</button></div>
-      <div class="kop"><img src="${logoAbs}" alt="Unand"/><div><div class="univ">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI · UNIVERSITAS ANDALAS</div><div class="fak">FAKULTAS EKONOMI DAN BISNIS</div><div class="sub">Kampus Limau Manis Padang dan Kampus II Payakumbuh · Student Training Program</div></div></div>
-      <div class="title"><h2>${docTitle}</h2><div style="font-size:11px;color:#555;margin-top:4px;">${docSub}</div></div>
-      <table class="bio">
-        <tr><td>Nama Mahasiswa</td><td>: <strong>${esc(s.nama)}</strong></td><td>Kampus</td><td>: <strong>Kampus ${esc(s.kampus)}</strong></td></tr>
-        <tr><td>NIM</td><td>: <strong>${esc(s.nim)}</strong></td><td>Program Studi</td><td>: <strong>${esc(s.prodi)}</strong></td></tr>
-        <tr><td>Angkatan dan Jalur</td><td>: <strong>${s.angkatan} (${esc(s.jalurMasuk)})</strong></td><td>Tahun Studi</td><td>: <strong>${esc(s.tahunStudi)}</strong></td></tr>
-      </table>
-      <table class="data"><thead><tr><th>No</th><th>Pelatihan dan Tahap</th><th>Jadwal dan Ruang</th><th>Hadir</th><th>Nilai</th><th>Predikat</th><th>Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-      <div class="summary"><div>Total Diikuti: <strong>${sum.totalDiikuti || 0}</strong></div><div>Lulus: <strong>${sum.totalLulus || 0}</strong></div><div>Rata-Rata Nilai: <strong>${sum.rataNilai}</strong></div><div>Tanggal Cetak: <strong>${today}</strong></div></div>
-      <div class="sign-wrap"><div class="sign-box"><div>Padang, ${today}</div><div>Mengetahui,</div><div><strong>Manajer Pendidikan, Kemahasiswaan dan Alumni FEB Unand</strong></div><div class="sp"></div><div>(..........................................................)</div></div></div>
-      <script>window.onload=function(){setTimeout(function(){window.print();},300);};</scr` + `ipt></body></html>`;
-      const win = window.open('', '_blank', 'width=920,height=720');
-      if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+      if (isOfficial) {
+        // FORMAT RESMI 2 HALAMAN A4 PORTRAIT MENGIKUTI TEMPLATE STUDENT COMPETENCY PASSPORT FEB UNAND
+        const activeItems = items.filter(it => it.statusDaftar !== 'BATAL');
+        const numericScores = activeItems
+          .map(it => parseFloat(String(it.nilaiProyek || '').replace(',', '.')))
+          .filter(v => !isNaN(v) && v > 0);
+        const avgNum = numericScores.length
+          ? (numericScores.reduce((a, b) => a + b, 0) / numericScores.length)
+          : null;
+        const avgDisplay = avgNum !== null ? avgNum.toFixed(1).replace('.', ',') : '-';
+        const finalPredikat = avgNum === null
+          ? 'Dalam Proses'
+          : (avgNum >= 85 ? 'Sangat Kompeten (A)' : (avgNum >= 75 ? 'Kompeten (B+)' : 'Cukup Kompeten (B)'));
+        const totalJp = activeItems.length * 16;
+
+        const rowsHtml = activeItems.length ? activeItems.map((it) => {
+          const tahapLabel = formatTahun(it.tahap || '');
+          const desc = getCompetencyDesc_(it.namaPelatihan);
+          const nilaiText = (it.nilaiProyek !== undefined && it.nilaiProyek !== null && String(it.nilaiProyek).trim() !== '' && String(it.nilaiProyek).trim() !== '-')
+            ? esc(String(it.nilaiProyek))
+            : '-';
+          const predHtml = formatPredikatDiploma_(it.predikat, it.nilaiProyek);
+          return `
+            <tr>
+              <td class="col-tahap">
+                <strong>${esc(tahapLabel)}</strong>
+                <div class="sub-meta">${esc(it.tanggal || '2027')} &bull; 16 JP</div>
+              </td>
+              <td class="col-pelatihan">
+                <strong>${esc(it.namaPelatihan)}</strong>
+              </td>
+              <td class="col-komp">${esc(desc)}</td>
+              <td class="col-nilai">${nilaiText}</td>
+              <td class="col-pred">${predHtml}</td>
+            </tr>`;
+        }).join('') : `
+          <tr>
+            <td colspan="5" style="text-align:center; padding:28px 10px; color:#64748B;">Belum ada riwayat pelatihan yang tercatat.</td>
+          </tr>`;
+
+        const meshTopRight = `<svg class="mesh-tr" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(255,255,255,0.14)" stroke-width="0.9"><line x1="20" y1="0" x2="280" y2="110"/><line x1="60" y1="0" x2="280" y2="95"/><line x1="100" y1="0" x2="280" y2="80"/><line x1="140" y1="0" x2="280" y2="65"/><line x1="180" y1="0" x2="280" y2="50"/><line x1="0" y1="20" x2="280" y2="140"/><line x1="0" y1="55" x2="280" y2="175"/><line x1="120" y1="0" x2="0" y2="210"/><line x1="165" y1="0" x2="35" y2="240"/><line x1="210" y1="0" x2="75" y2="255"/><line x1="255" y1="0" x2="120" y2="260"/><line x1="280" y1="25" x2="165" y2="260"/><line x1="280" y1="70" x2="205" y2="260"/></g></svg>`;
+        const meshBottomLeft = `<svg class="mesh-bl" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(255,255,255,0.14)" stroke-width="0.9"><line x1="0" y1="20" x2="160" y2="320"/><line x1="0" y1="60" x2="135" y2="320"/><line x1="0" y1="100" x2="110" y2="320"/><line x1="0" y1="140" x2="85" y2="320"/><line x1="0" y1="180" x2="60" y2="320"/><line x1="0" y1="220" x2="35" y2="320"/><line x1="0" y1="260" x2="200" y2="120"/><line x1="0" y1="295" x2="220" y2="155"/><line x1="0" y1="320" x2="240" y2="185"/><line x1="35" y1="320" x2="255" y2="215"/><line x1="75" y1="320" x2="260" y2="245"/></g></svg>`;
+
+        const w = window.open('', '_blank', 'width=860,height=1120');
+        w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+        <title>Student Competency Passport - ${esc(s.nim)}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 portrait; margin: 0; }
+          * { box-sizing: border-box; }
+          html, body {
+            margin: 0; padding: 0; background: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            color: #1E293B;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          .sheet {
+            position: relative;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto 12px;
+            background: #08244D;
+            padding: 13mm 12mm;
+            overflow: hidden;
+            page-break-after: always;
+            break-after: page;
+          }
+          .sheet:last-of-type {
+            page-break-after: auto;
+            break-after: auto;
+            margin-bottom: 0;
+          }
+          @media print {
+            body { background: #08244D; }
+            .sheet { margin: 0; box-shadow: none; }
+          }
+          .mesh-tr { position: absolute; top: 0; right: 0; width: 78mm; height: 72mm; pointer-events: none; z-index: 1; }
+          .mesh-bl { position: absolute; bottom: 0; left: 0; width: 70mm; height: 92mm; pointer-events: none; z-index: 1; }
+          .paper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            background: #FFFFFF;
+            padding: 3.2mm;
+          }
+          .frame-outer {
+            width: 100%;
+            height: 100%;
+            border: 2.4px solid #0B2850;
+            padding: 1.6mm;
+          }
+          .frame-inner {
+            width: 100%;
+            height: 100%;
+            border: 0.9px solid #0B2850;
+            padding: 20mm 16mm 16mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+
+          /* PAGE 1: COVER SERTIFIKAT */
+          .p1-top { text-align: center; margin-top: 8mm; }
+          .p1-title {
+            font-family: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+            font-size: 30pt;
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: 0.8px;
+            color: #0B2850;
+            margin: 0;
+            text-transform: uppercase;
+          }
+          .p1-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 10pt;
+            font-weight: 600;
+            letter-spacing: 2.6px;
+            color: #475569;
+            margin-top: 5mm;
+            line-height: 1.65;
+            text-transform: uppercase;
+          }
+          .p1-no {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 10pt;
+            font-weight: 600;
+            letter-spacing: 2.4px;
+            color: #475569;
+            margin-top: 1mm;
+          }
+
+          .p1-mid { text-align: center; margin: 6mm 0; }
+          .presented {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-style: italic;
+            font-size: 10.5pt;
+            color: #475569;
+            margin-bottom: 5mm;
+          }
+          .student-name {
+            font-family: 'Great Vibes', 'Brush Script MT', cursive;
+            font-size: 38pt;
+            line-height: 1.18;
+            color: #0B2850;
+            margin: 0 0 6mm;
+            font-weight: 400;
+          }
+          .student-meta {
+            font-size: 10pt;
+            color: #334155;
+            letter-spacing: 0.2px;
+            margin-bottom: 7mm;
+          }
+          .attest-id, .attest-en {
+            font-size: 10pt;
+            line-height: 1.6;
+            color: #334155;
+            max-width: 136mm;
+            margin: 0 auto 4.5mm;
+          }
+          .date-line {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #0B2850;
+            margin-top: 14mm;
+          }
+
+          .p1-sigs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18mm;
+            text-align: center;
+            margin-bottom: 8mm;
+          }
+          .sig-space { height: 18mm; }
+          .sig-name {
+            font-size: 10pt;
+            font-weight: 700;
+            color: #0B2850;
+            margin-bottom: 2.5mm;
+          }
+          .sig-role-id { font-size: 8.8pt; color: #475569; line-height: 1.45; }
+          .sig-role-en { font-size: 8.5pt; color: #64748B; line-height: 1.45; }
+
+          /* PAGE 2: TRANSKRIP KOMPETENSI */
+          .p2-inner { padding: 15mm 12mm 13mm; }
+          .p2-head { text-align: center; margin-bottom: 8mm; }
+          .p2-title {
+            font-family: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+            font-size: 23pt;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #0B2850;
+            margin: 0;
+            text-transform: uppercase;
+          }
+          .p2-sub1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 9pt;
+            font-weight: 600;
+            letter-spacing: 2.1px;
+            color: #475569;
+            margin-top: 3mm;
+            line-height: 1.55;
+            text-transform: uppercase;
+          }
+          .p2-sub2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 8.8pt;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #475569;
+            margin-top: 1.5mm;
+            text-transform: uppercase;
+          }
+
+          table.transcript {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4mm;
+          }
+          table.transcript thead th {
+            text-align: left;
+            font-size: 8.5pt;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #0B2850;
+            padding: 0 6px 6px 0;
+            border-bottom: 1.2px solid #94A3B8;
+            text-transform: uppercase;
+          }
+          table.transcript thead th.th-komp { color: #475569; font-weight: 600; }
+          table.transcript thead th.th-nilai { color: #B47B1B; text-align: center; padding-right: 6px; }
+          table.transcript thead th.th-pred { text-align: center; padding-right: 0; }
+
+          table.transcript tbody td {
+            vertical-align: top;
+            padding: 11px 8px 11px 0;
+            font-size: 9pt;
+            line-height: 1.48;
+            color: #334155;
+          }
+          .col-tahap { width: 17%; color: #0B2850; }
+          .col-tahap strong { color: #0B2850; display: block; }
+          .sub-meta { font-size: 8pt; color: #334155; font-weight: 600; margin-top: 2px; }
+          .col-pelatihan { width: 25%; color: #0B2850; }
+          .col-pelatihan strong { color: #0B2850; }
+          .col-komp { width: 35%; color: #334155; }
+          .col-nilai { width: 9%; text-align: center; font-weight: 700; color: #B47B1B; font-size: 10pt; }
+          .col-pred { width: 14%; text-align: center; font-weight: 700; color: #0B2850; font-size: 8.8pt; padding-right: 0 !important; }
+
+          .p2-foot { text-align: center; margin-top: auto; padding-top: 10mm; }
+          .p2-summary {
+            font-size: 10.2pt;
+            font-weight: 700;
+            color: #0B2850;
+            margin-bottom: 5mm;
+          }
+          .p2-scale {
+            font-size: 8.5pt;
+            color: #64748B;
+            margin-bottom: 7mm;
+          }
+          .p2-verify {
+            font-size: 8.5pt;
+            font-style: italic;
+            color: #64748B;
+          }
+        </style></head><body>
+
+        <!-- HALAMAN 1: SERTIFIKAT / COVER -->
+        <section class="sheet">
+          ${meshTopRight}
+          ${meshBottomLeft}
+          <div class="paper">
+            <div class="frame-outer">
+              <div class="frame-inner">
+                <div class="p1-top">
+                  <h1 class="p1-title">STUDENT COMPETENCY<br/>PASSPORT</h1>
+                  <div class="p1-sub">PASPOR KOMPETENSI MAHASISWA &bull; FEB UNIVERSITAS ANDALAS</div>
+                  <div class="p1-no">${docNumber}</div>
+                </div>
+
+                <div class="p1-mid">
+                  <div class="presented">Diberikan kepada &bull; Presented to</div>
+                  <div class="student-name">${esc(s.nama)}</div>
+                  <div class="student-meta">NIM ${esc(s.nim)} &bull; ${esc(s.prodi)} &bull; Angkatan ${esc(s.angkatan)}</div>
+                  <p class="attest-id">Telah menyelesaikan rangkaian Student Training Program (STP) secara berjenjang di Fakultas Ekonomi dan Bisnis Universitas Andalas, dengan rincian kompetensi dan predikat tercantum pada halaman belakang.</p>
+                  <p class="attest-en">Has successfully completed the progressive Student Training Program (STP) at the Faculty of Economics and Business, Universitas Andalas, with competency details and grades listed on the reverse side.</p>
+                  <div class="date-line">Padang, ${todayStr}</div>
+                </div>
+
+                <div class="p1-sigs">
+                  <div>
+                    <div class="sig-space"></div>
+                    <div class="sig-name">Nama Lengkap &amp; Gelar</div>
+                    <div class="sig-role-id">Dekan FEB UNAND</div>
+                    <div class="sig-role-en">Dean of FEB Universitas Andalas</div>
+                  </div>
+                  <div>
+                    <div class="sig-space"></div>
+                    <div class="sig-name">Nama Lengkap &amp; Gelar</div>
+                    <div class="sig-role-id">Direktur Program STP</div>
+                    <div class="sig-role-en">Director of Student Training Program</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 2: TRANSKRIP KOMPETENSI -->
+        <section class="sheet">
+          ${meshTopRight}
+          ${meshBottomLeft}
+          <div class="paper">
+            <div class="frame-outer">
+              <div class="frame-inner p2-inner">
+                <div>
+                  <div class="p2-head">
+                    <h2 class="p2-title">TRANSKRIP KOMPETENSI</h2>
+                    <div class="p2-sub1">${esc(String(s.nama || '').toUpperCase())} &bull; NIM ${esc(s.nim)} &bull; ${docNumber}</div>
+                    <div class="p2-sub2">${esc(String(s.prodi || '').toUpperCase())} &bull; KAMPUS ${esc(String(s.kampus || '').toUpperCase())} &bull; STP FEB UNAND</div>
+                  </div>
+
+                  <table class="transcript">
+                    <thead>
+                      <tr>
+                        <th>TAHAP</th>
+                        <th>PELATIHAN</th>
+                        <th class="th-komp">KOMPETENSI DIKUASAI</th>
+                        <th class="th-nilai">NILAI</th>
+                        <th class="th-pred">PREDIKAT</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>
+
+                <div class="p2-foot">
+                  <div class="p2-summary">${activeItems.length} Pelatihan &bull; ${totalJp} JP &bull; Rata-rata ${avgDisplay} &bull; Predikat Akhir: ${esc(finalPredikat)}</div>
+                  <div class="p2-scale">Skala Predikat: 85-100 Sangat Kompeten (A) &bull; 75-84 Kompeten (B+) &bull; 65-74 Cukup Kompeten (B)</div>
+                  <div class="p2-verify">Verifikasi Digital: stp-feb-unand.vercel.app &bull; Student Training Program FEB Universitas Andalas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <script>
+          window.onload = function () {
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(function () { setTimeout(function () { window.print(); }, 250); });
+            } else {
+              setTimeout(function () { window.print(); }, 500);
+            }
+          };
+        <\/script></body></html>`);
+        w.document.close();
+        return;
+      }
+
+      // FORMAT KARTU HASIL SEMENTARA (PORTRAIT)
+      const docTitle = 'KARTU HASIL SEMENTARA PELATIHAN (STP)';
+      const docSub = 'Dokumen Sementara Progres Pelatihan · FEB Competency Passport Resmi Terbuka pada Tahun 4';
+      const rows = items.map((it, i) => `<tr><td>${i + 1}</td><td><strong>${esc(it.namaPelatihan)}</strong><br/><span style="font-size:10px;color:#666;">${esc(formatTahun(it.tahap))} · ${esc(it.kodeTiket)}</span></td><td>${esc(it.tanggal)}</td><td>${esc(formatAttendancePct(it.kehadiran))}</td><td>${esc(it.nilaiProyek)}</td><td>${esc(it.predikat)}</td><td><strong>${esc(it.statusLulus)}</strong></td></tr>`).join('');
+      const w = window.open('', '_blank', 'width=920,height=740');
+      w.document.write(`<!DOCTYPE html><html><head><title>Kartu Hasil Sementara STP ${esc(s.nim)}</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#111;} .kop{display:flex;align-items:center;gap:14px;border-bottom:3px solid #0B3D26;padding-bottom:12px;margin-bottom:18px;} .kop img{height:58px;} h1{margin:0;font-size:17px;color:#0B3D26;} .sub{font-size:12px;color:#444;} .title{text-align:center;margin:16px 0;} .title h2{margin:0;font-size:15px;letter-spacing:0.6px;} table.bio{width:100%;margin-bottom:16px;font-size:12px;} table.bio td{padding:3px 6px;} table.data{width:100%;border-collapse:collapse;font-size:11.5px;} table.data th,table.data td{border:1px solid #bbb;padding:7px;text-align:left;} table.data th{background:#0B3D26;color:#fff;} .foot{margin-top:26px;font-size:11px;color:#555;display:flex;justify-content:space-between;}</style></head><body><div class="kop">${logoSrc ? `<img src="${logoSrc}"/>` : ''}<div><h1>FAKULTAS EKONOMI DAN BISNIS UNIVERSITAS ANDALAS</h1><div class="sub">Student Training Program (STP) 2027 · Kampus Padang dan Kampus Payakumbuh</div></div></div><div class="title"><h2>${docTitle}</h2><div style="font-size:11px;color:#555;margin-top:4px;">${docSub}</div></div><table class="bio"><tr><td>Nama Mahasiswa</td><td>: <strong>${esc(s.nama)}</strong></td><td>NIM</td><td>: <strong>${esc(s.nim)}</strong></td></tr><tr><td>Kampus</td><td>: <strong>${esc(s.kampus)}</strong></td><td>Program Studi</td><td>: <strong>${esc(s.prodi)}</strong></td></tr><tr><td>Angkatan</td><td>: <strong>${esc(s.angkatan)} (${esc(s.jalurMasuk)})</strong></td><td>Tahun Studi</td><td>: <strong>${esc(s.tahunStudi)}</strong></td></tr></table><table class="data"><thead><tr><th>No</th><th>Pelatihan dan Tahun</th><th>Jadwal</th><th>Kehadiran</th><th>Nilai</th><th>Predikat</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="7" style="text-align:center;">Belum ada riwayat pelatihan.</td></tr>'}</tbody></table><div class="foot"><div>Dicetak dari Portal STP FEB UNAND · ${todayStr}</div><div>Total Lulus: <strong>${sum.totalLulus || 0}</strong></div></div><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      w.document.close();
     }
-
     function getQrImgUrl(kode, size) {
       const s = size || 240;
       return 'https://api.qrserver.com/v1/create-qr-code/?size=' + s + 'x' + s + '&margin=8&data=' + encodeURIComponent(kode);
@@ -4180,7 +4808,7 @@
       const img = document.getElementById('qrModalImg');
       img.onerror = function() { this.onerror = null; this.src = getQrFallbackUrl(kode, 240); };
       img.src = getQrImgUrl(kode, 240);
-      document.getElementById('qrModal').classList.add('open');
+      document.getElementById('qrModal').classList.add('open'); try { history.pushState({ view: ACTIVE_VIEW, modal: true }, ''); } catch(he) {}
     }
 
     function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -4951,6 +5579,34 @@
       window.addEventListener('resize', updateScrollMood, { passive: true });
       updateScrollMood();
     })();
+
+    // Tangani tombol Kembali (Back) di HP sejak halaman pertama kali dimuat
+    function pushModalHistory_() {
+      try { history.pushState({ view: ACTIVE_VIEW, modal: true }, ''); } catch (he) {}
+    }
+
+    try {
+      if (!history.state || !history.state.view) {
+        history.replaceState({ view: 'home' }, '', '#home');
+      }
+    } catch (he) {}
+
+    window.addEventListener('popstate', function (e) {
+      const openModal = document.querySelector('.modal-backdrop.open');
+      if (openModal) {
+        openModal.classList.remove('open');
+        return;
+      }
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer && drawer.classList.contains('open')) {
+        toggleMobileDrawer(false);
+        return;
+      }
+      const prevView = (e.state && e.state.view) ? e.state.view : 'home';
+      if (prevView !== ACTIVE_VIEW) {
+        switchView(prevView, true);
+      }
+    });
 
     initApp();
   </script>
