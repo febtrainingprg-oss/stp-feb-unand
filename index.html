@@ -3532,6 +3532,213 @@
       }
     }
 
+  
+    /* ==================== UNIFIED BUTTON PRECISION SYSTEM (DESKTOP & MOBILE v10.6) ==================== */
+    #homeView .btn,
+    #siteHeader .btn {
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      gap: 8px !important;
+      border-radius: 12px !important;
+      border-width: 1px !important;
+      border-style: solid !important;
+      line-height: 1.25 !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      vertical-align: middle !important;
+      text-decoration: none !important;
+      min-height: 44px !important;
+      padding: 10px 20px !important;
+      font-size: 13.5px !important;
+    }
+
+    #homeView .btn.btn-lg {
+      min-height: 50px !important;
+      padding: 12px 24px !important;
+      font-size: 14.5px !important;
+      border-radius: 12px !important;
+    }
+
+    #homeView .btn.btn-sm,
+    #siteHeader .btn.btn-sm {
+      min-height: 40px !important;
+      padding: 8px 16px !important;
+      font-size: 13px !important;
+      border-radius: 10px !important;
+    }
+
+    /* Fix roll-wrap vertical centering so text never sits high/low or clips */
+    #homeView .btn .roll-wrap,
+    #siteHeader .btn .roll-wrap {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.25 !important;
+      vertical-align: middle !important;
+    }
+
+    /* Desktop (> 760px): Crisp single-row uniform heights & zero wrap distortion */
+    @media (min-width: 761px) {
+      #siteHeader .nav-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+      }
+      #siteHeader .nav-actions .btn {
+        min-height: 38px !important;
+        padding: 8px 18px !important;
+        white-space: nowrap !important;
+      }
+
+      #homeView .hero-cta-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: auto !important;
+      }
+      #homeView .hero-cta-row .btn {
+        width: auto !important;
+        white-space: nowrap !important;
+        min-height: 50px !important;
+        padding: 12px 24px !important;
+        flex-shrink: 0 !important;
+      }
+
+      #homeView .notice-inner > div:last-child {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      #homeView .notice-inner .btn {
+        min-height: 38px !important;
+        padding: 8px 16px !important;
+        white-space: nowrap !important;
+      }
+
+      #homeView .guide-pdf-actions {
+        display: flex !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      #homeView .guide-pdf-actions .btn {
+        min-height: 44px !important;
+        padding: 10px 18px !important;
+        white-space: nowrap !important;
+      }
+
+      #homeView .guide-rules-bar .btn {
+        min-height: 42px !important;
+        padding: 9px 18px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      #homeView .closing-banner {
+        grid-template-columns: 1fr auto !important;
+        gap: 32px !important;
+      }
+      #homeView .closing-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+      }
+      #homeView .closing-actions .btn {
+        width: auto !important;
+        min-height: 48px !important;
+        padding: 11px 20px !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    /* Mobile (<= 760px): Symmetrical full-width precision stacks, zero lopsided heights or roll-wrap clipping */
+    @media (max-width: 760px) {
+      #homeView .btn .roll-wrap {
+        overflow: visible !important;
+      }
+      #homeView .btn .roll-wrap span:last-child {
+        display: none !important;
+      }
+      #homeView .btn:hover .roll-wrap span:first-child {
+        transform: none !important;
+      }
+
+      #homeView .hero-cta-row {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+      #homeView .hero-cta-row .btn,
+      #homeView .hero-cta-row .btn-special-daftar,
+      #homeView .hero-cta-row .btn-cta-rekomendasi,
+      #homeView .hero-cta-row .btn-cta-passport {
+        grid-column: auto !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px 18px !important;
+        font-size: 14.5px !important;
+        border-radius: 12px !important;
+        white-space: normal !important;
+      }
+
+      #homeView .notice-inner > div:last-child {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      #homeView .notice-inner .btn {
+        width: 100% !important;
+        min-height: 42px !important;
+        padding: 9px 12px !important;
+        font-size: 13px !important;
+      }
+
+      #homeView .guide-pdf-actions {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      #homeView .guide-pdf-actions .btn {
+        width: 100% !important;
+        min-height: 46px !important;
+        padding: 11px 16px !important;
+        font-size: 14px !important;
+      }
+
+      #homeView .guide-rules-bar .btn {
+        width: 100% !important;
+        min-height: 46px !important;
+        padding: 11px 16px !important;
+        font-size: 14px !important;
+      }
+
+      #homeView .closing-actions {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      #homeView .closing-actions .btn {
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px 18px !important;
+        font-size: 14.5px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
