@@ -3741,6 +3741,132 @@
 
     /* v10.8: Anchor offset for sticky navbar */
     #panduanSection, #kalenderSection { scroll-margin-top: 78px; }
+    /* v10.13: Disable text-rolling slide (.roll-wrap) & keep pure elegant tuing-tuing bubble motion */
+    .roll-wrap,
+    #siteHeader .btn .roll-wrap,
+    #homeView .btn .roll-wrap,
+    .btn .roll-wrap {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: auto !important;
+      overflow: visible !important;
+      position: relative !important;
+    }
+    .roll-wrap span:first-child,
+    .roll-trigger:hover .roll-wrap span:first-child,
+    .btn:hover .roll-wrap span:first-child,
+    #homeView .btn:hover .roll-wrap span:first-child,
+    #siteHeader .btn:hover .roll-wrap span:first-child {
+      transform: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      position: static !important;
+      display: inline-block !important;
+    }
+    .roll-wrap span:last-child,
+    .roll-trigger:hover .roll-wrap span:last-child,
+    .btn:hover .roll-wrap span:last-child,
+    #homeView .btn:hover .roll-wrap span:last-child,
+    #siteHeader .btn:hover .roll-wrap span:last-child {
+      display: none !important;
+    }
+
+    body .btn:not(:disabled):not(.btn-disabled),
+    body .seg-btn,
+    body .pill,
+    body .cal-month-btn,
+    body .cal-campus-btn,
+    body .assess-opt,
+    body .scale-btn,
+    body .target-chip {
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+      transform-origin: center center;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.26s ease,
+                  background-color 0.22s ease,
+                  border-color 0.22s ease,
+                  color 0.22s ease;
+    }
+
+    @keyframes stpBubbleHoverWobble {
+      0%   { transform: scale(1, 1); }
+      32%  { transform: scale(1.055, 0.945); }
+      62%  { transform: scale(0.978, 1.032); }
+      84%  { transform: scale(1.022, 0.992); }
+      100% { transform: scale(1.015, 1.015); }
+    }
+    @keyframes stpBubblePopBounce {
+      0%   { transform: scale(1.065, 0.87); }
+      36%  { transform: scale(0.94, 1.065); }
+      66%  { transform: scale(1.03, 0.98); }
+      86%  { transform: scale(0.994, 1.008); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @media (hover: hover) {
+      body .btn:not(:disabled):not(.btn-disabled):hover,
+      body .seg-btn:hover,
+      body .pill:hover,
+      body .cal-month-btn:hover,
+      body .cal-campus-btn:hover,
+      body .target-chip:hover {
+        animation: stpBubbleHoverWobble 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+      }
+    }
+
+    body .btn:not(:disabled):not(.btn-disabled):active,
+    body .btn:not(:disabled):not(.btn-disabled).stp-bubble-press,
+    body .seg-btn:active,
+    body .seg-btn.stp-bubble-press,
+    body .pill:active,
+    body .pill.stp-bubble-press,
+    body .cal-month-btn:active,
+    body .cal-month-btn.stp-bubble-press,
+    body .cal-campus-btn:active,
+    body .cal-campus-btn.stp-bubble-press,
+    body .assess-opt:active,
+    body .assess-opt.stp-bubble-press,
+    body .scale-btn:active,
+    body .scale-btn.stp-bubble-press,
+    body .target-chip:active,
+    body .target-chip.stp-bubble-press {
+      animation: none !important;
+      transform: scale(1.065, 0.87) !important;
+      transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.4, 1) !important;
+    }
+
+    body .stp-bubble-pop {
+      animation: stpBubblePopBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .btn-bubble-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.95;
+      border: 1.5px solid rgba(255, 255, 255, 0.62);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.18) 54%, rgba(255, 255, 255, 0) 74%);
+      animation: stpBubbleRipple 0.54s cubic-bezier(0.2, 0.9, 0.32, 1) forwards;
+      z-index: 3;
+    }
+    .btn-bubble-ripple.ripple-dark {
+      border: 1.5px solid rgba(11, 40, 80, 0.26);
+      background: radial-gradient(circle, rgba(11, 40, 80, 0.18) 0%, rgba(11, 40, 80, 0.07) 55%, rgba(11, 40, 80, 0) 76%);
+    }
+    @keyframes stpBubbleRipple {
+      0%   { transform: translate(-50%, -50%) scale(0.08); opacity: 0.95; }
+      60%  { opacity: 0.48; }
+      100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body .stp-bubble-pop, .btn-bubble-ripple { animation: none !important; }
+      body .btn:hover, body .btn:active, body .stp-bubble-press { animation: none !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -7161,6 +7287,52 @@
     });
 
     initApp();
+    /* ===== JELLY-BUBBLE SQUISH & RING RIPPLE (v10.12) ===== */
+    (function initBubbleButtons() {
+      const SELECTOR = '.btn:not(:disabled):not(.btn-disabled), .seg-btn, .pill, .cal-month-btn, .cal-campus-btn, .assess-opt, .scale-btn, .target-chip';
+      const LIGHT_CLASSES = ['btn-outline', 'btn-hero-light', 'seg-btn', 'pill', 'cal-month-btn', 'cal-campus-btn', 'assess-opt', 'scale-btn', 'target-chip'];
+      let activeBtn = null;
+
+      document.addEventListener('pointerdown', function(e) {
+        if (e.button && e.button !== 0) return;
+        const btn = e.target.closest(SELECTOR);
+        if (!btn || btn.disabled) return;
+        activeBtn = btn;
+        btn.classList.remove('stp-bubble-pop');
+        btn.classList.add('stp-bubble-press');
+
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.9;
+        const x = (typeof e.clientX === 'number' && e.clientX > 0) ? (e.clientX - rect.left) : (rect.width / 2);
+        const y = (typeof e.clientY === 'number' && e.clientY > 0) ? (e.clientY - rect.top) : (rect.height / 2);
+
+        const ripple = document.createElement('span');
+        const isLight = LIGHT_CLASSES.some(c => btn.classList.contains(c)) && !btn.classList.contains('active') && !btn.classList.contains('selected');
+        ripple.className = 'btn-bubble-ripple' + (isLight ? ' ripple-dark' : '');
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        btn.appendChild(ripple);
+
+        const cleanup = () => { if (ripple.parentNode) ripple.remove(); };
+        ripple.addEventListener('animationend', cleanup, { once: true });
+        setTimeout(cleanup, 650);
+      }, { passive: true });
+
+      function releaseBubble() {
+        if (!activeBtn) return;
+        const target = activeBtn;
+        activeBtn = null;
+        target.classList.remove('stp-bubble-press');
+        target.classList.remove('stp-bubble-pop');
+        void target.offsetWidth;
+        target.classList.add('stp-bubble-pop');
+        setTimeout(() => target.classList.remove('stp-bubble-pop'), 500);
+      }
+      document.addEventListener('pointerup', releaseBubble, { passive: true });
+      document.addEventListener('pointercancel', releaseBubble, { passive: true });
+    })();
   </script>
 </body>
 </html>
