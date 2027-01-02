@@ -3124,6 +3124,197 @@
     }
     .cm-cta { border-radius: 11px !important; padding: 11px 18px !important; }
 
+  
+    /* === v10.13 MOBILE-ONLY NATIVE-APP EDITORIAL UPGRADE (DESKTOP 100% TIDAK BERUBAH) === */
+    .mobile-bottom-dock { display: none; }
+
+    @media (max-width: 768px) {
+      /* 1. Pastikan gradasi warna scroll tampil hidup & mulus di HP (Android/iOS kadang mengabaikan background-attachment:fixed) */
+      body,
+      body[data-scroll-mood] {
+        background-attachment: scroll !important;
+        padding-bottom: 86px !important;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(180deg, var(--scroll-bg, rgb(214, 229, 255)) 0%, var(--scroll-bg-2, rgb(232, 230, 235)) 100%);
+      }
+
+      /* 2. Hero Mobile: Proporsi poster dramatis + tombol 1 utama penuh & 2 sejajar nyaman di jempol */
+      .hero-minimal {
+        min-height: 82svh !important;
+        padding: 108px 0 42px !important;
+        display: flex !important;
+        align-items: flex-end !important;
+      }
+      .hero-minimal .hero-title {
+        font-size: clamp(34px, 10.2vw, 44px) !important;
+        line-height: 1.16 !important;
+        margin-bottom: 14px !important;
+      }
+      .hero-minimal .hero-lead {
+        font-size: 14.5px !important;
+        line-height: 1.58 !important;
+        margin-bottom: 22px !important;
+      }
+      .hero-cta-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+      .hero-cta-row .btn-special-daftar {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 15px 18px !important;
+        font-size: 15px !important;
+      }
+      .hero-cta-row .btn-cta-rekomendasi,
+      .hero-cta-row .btn-cta-passport {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 12px 10px !important;
+        font-size: 12.5px !important;
+        text-align: center !important;
+      }
+
+      /* 3. Kalender Mobile: Pita bulan 1 baris geser horizontal (swipeable) + tampilan padat ala aplikasi */
+      .cal-controls {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 14px 14px 12px !important;
+        gap: 10px !important;
+      }
+      .cal-months {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 7px !important;
+        padding-bottom: 2px;
+      }
+      .cal-months::-webkit-scrollbar { display: none; }
+      .cal-month-btn {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+      }
+      .cal-campus-filter {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+      .cal-campus-btn {
+        text-align: center !important;
+        justify-content: center !important;
+      }
+
+      /* 4. Kurikulum 3 Tahun Mobile: Carousel Geser Horizontal (Swipeable Snap Cards) dengan kartu berikutnya mengintip! */
+      .curr-ledger {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 26px -16px 0 !important;
+        padding: 4px 16px 14px !important;
+      }
+      .curr-ledger::-webkit-scrollbar { display: none; }
+      .curr-col {
+        flex: 0 0 84vw !important;
+        max-width: 330px !important;
+        scroll-snap-align: start;
+        border-radius: 20px !important;
+        border: 1px solid rgba(15, 23, 42, 0.1) !important;
+        padding: 22px 20px !important;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      }
+      .curr-col:nth-child(1) { background: rgba(238, 245, 255, 0.92) !important; }
+      .curr-col:nth-child(2) { background: rgba(255, 249, 232, 0.92) !important; }
+      .curr-col:nth-child(3) { background: rgba(234, 251, 244, 0.92) !important; }
+      .curr-col::before { display: none !important; }
+
+      /* 5. Empat Rumpun Mobile: Kartu kaca berwarna aksen kiri agar hidup & tidak datar */
+      .track-list {
+        border-top: none !important;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .track-row {
+        background: rgba(255, 255, 255, 0.76) !important;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        border-left-width: 4px !important;
+        border-radius: 16px !important;
+        padding: 15px 14px !important;
+        grid-template-columns: 30px 1fr 18px !important;
+        gap: 10px !important;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      }
+      .track-row:nth-child(1) { border-left-color: #1D4ED8 !important; }
+      .track-row:nth-child(2) { border-left-color: #C2410C !important; }
+      .track-row:nth-child(3) { border-left-color: #0B4635 !important; }
+      .track-row:nth-child(4) { border-left-color: #7E22CE !important; }
+
+      /* 6. Dual-Campus Monograph Mobile: Angka besar tegas & tombol penuh mudah ditekan */
+      .campus-monograph { border-radius: 20px !important; }
+      .cm-panel { padding: 26px 20px !important; }
+      .cm-stat-val { font-size: 38px !important; }
+      .cm-cta { width: 100% !important; justify-content: center !important; }
+
+      /* 7. Floating Glass Bottom Navigation Dock (Khusus HP, terasa seperti aplikasi native) */
+      .mobile-bottom-dock {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 950;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        padding: 6px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+      }
+      .dock-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 8px 4px;
+        border: none;
+        border-radius: 14px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.7);
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .dock-btn svg { width: 19px; height: 19px; }
+      .dock-btn.active {
+        background: rgba(255, 255, 255, 0.15);
+        color: #FFFFFF;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3768,6 +3959,26 @@
     </div>
   </footer>
 
+  <!-- FLOATING BOTTOM DOCK KHUSUS HP (TIDAK TAMPIL DI LAPTOP/DESKTOP) -->
+  <nav class="mobile-bottom-dock" aria-label="Navigasi Cepat HP">
+    <button class="dock-btn active" id="dockHome" onclick="switchView('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="dock-btn" id="dockCatalog" onclick="switchView('catalog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+      <span>Program</span>
+    </button>
+    <button class="dock-btn" id="dockAssess" onclick="openAssessment()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>Cek Kelas</span>
+    </button>
+    <button class="dock-btn" id="dockPassport" onclick="openPassportOrAuth()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
   <!-- MODAL: MASUK / DAFTAR AKUN / LUPA KATA SANDI -->
   <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal">
@@ -4023,6 +4234,8 @@
       }
       const viewMap = { home: 'homeView', catalog: 'catalogView', passport: 'passportView', assessment: 'assessmentView' };
       const navMap = { home: 'navHome', catalog: 'navCatalog', passport: 'navPassport' };
+      const dockMap = { home: 'dockHome', catalog: 'dockCatalog', assessment: 'dockAssess', passport: 'dockPassport' };
+      Object.keys(dockMap).forEach(k => { const el = document.getElementById(dockMap[k]); if (el) el.classList.toggle('active', k === target); });
       const currentEl = document.getElementById(viewMap[ACTIVE_VIEW]);
       const nextEl = document.getElementById(viewMap[target]);
       const bar = document.getElementById('transitionBar');
