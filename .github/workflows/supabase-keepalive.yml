@@ -1,0 +1,33 @@
+name: Supabase Keep-Alive Ping
+
+on:
+  schedule:
+    - cron: '0 2 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase stp_api
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Secrets belum diisi, skip."
+            exit 0
+          fi
+          if [[ "$SUPABASE_ANON_KEY" == sb_publishable_* ]]; then
+            curl -fsS -X POST "${SUPABASE_URL%/}/rest/v1/rpc/stp_api" \
+              -H "Content-Type: application/json" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" \
+              -d '{"p_action":"getInitialData","p_payload":{}}' > /dev/null
+          else
+            curl -fsS -X POST "${SUPABASE_URL%/}/rest/v1/rpc/stp_api" \
+              -H "Content-Type: application/json" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+              -d '{"p_action":"getInitialData","p_payload":{}}' > /dev/null
+          fi
+          echo "Supabase keep-alive berhasil!"
